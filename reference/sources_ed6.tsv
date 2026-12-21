@@ -1,0 +1,31 @@
+figure	panel	source	columns_filter	script
+ed6	a	data/genomics/profile/metrsl/placement/figure/T1_all_C60_rooted.nwk	main placement tree (LG+C60+F+G (PMSF); all taxa; 11 outgroups; 373 tips; internal labels UFBoot/SH-aLRT), drawn circular, rooted as in the file	src/fig3.py:panel_ed5a
+ed6	a	data/genomics/profile/metrsl/placement/figure/tips.tsv	leaf -> group (MetRS1 / MetRS2 / MetRS-L / NP / outgroup), metrsl_subtype, route_status, display_label, domain, leaf_class, isolate	src/fig3.py:panel_ed5a
+ed6	a	data/genomics/profile/metrsl/placement/figure/key_nodes.tsv	clade supports (support_UFBoot_SHaLRT), leaf counts, monophyly: must equal the drawn tree	src/fig3.py:panel_ed5a
+ed6	a	data/genomics/profile/metrsl/placement/robustness_table.tsv	run table: model, taxon set, n_taxa, root note, immediate sister, supports (UF/SH): must agree	src/fig3.py:panel_ed5a
+ed6	a	data/genomics/profile/metrsl/placement/runs/T1_all.C60.log	IQ-TREE log of the drawn run: UFBoot convergence warning ('bootstrap analysis did not converge'), tree-search iterations, -B / -nm	src/fig3.py:panel_ed5a
+ed6	b	data/genomics/profile/metrsl/placement/robustness_table.tsv	run tables: taxon_set, model, MetRSL_monophyly_UF_SH, MetRS2_MetRSL(_NP)_clade_UF_SH, MetRS1_plus_MetRSL_clade, MetRSL_plus_sister_UF_SH, immediate_sister, placement	src/fig3.py:panel_ed5b
+ed6	b	data/placement_noNP/robustness_noNP.tsv	run tables: taxon_set, model, MetRSL_monophyly_UF_SH, MetRS2_MetRSL(_NP)_clade_UF_SH, MetRS1_plus_MetRSL_clade, MetRSL_plus_sister_UF_SH, immediate_sister, placement	src/fig3.py:panel_ed5b
+ed6	b	data/placement_noNP/runs	<run>.treefile per table row (IQ-TREE, SH-aLRT/UFBoot): MetRS-L split, must equal MetRSL_monophyly_UF_SH	src/fig3.py:panel_ed5b
+ed6	b	data/genomics/profile/metrsl/placement/runs	<run>.treefile per table row (IQ-TREE, SH-aLRT/UFBoot): MetRS-L split, must equal MetRSL_monophyly_UF_SH	src/fig3.py:panel_ed5b
+ed6	b	data/placement_noNP/runs	<run>.log per table row (IQ-TREE): 'WARNING: bootstrap analysis did not converge', 'TREE SEARCH COMPLETED AFTER n ITERATIONS', -B / -nm in the command (last analysis in the log)	src/fig3.py:panel_ed5b
+ed6	b	data/placement_noNP/runs_converge	<run>.log per table row (IQ-TREE): 'WARNING: bootstrap analysis did not converge', 'TREE SEARCH COMPLETED AFTER n ITERATIONS', -B / -nm in the command (last analysis in the log)	src/fig3.py:panel_ed5b
+ed6	b	data/genomics/profile/metrsl/placement/runs	<run>.log per table row (IQ-TREE): 'WARNING: bootstrap analysis did not converge', 'TREE SEARCH COMPLETED AFTER n ITERATIONS', -B / -nm in the command (last analysis in the log)	src/fig3.py:panel_ed5b
+ed6	b	data/placement_noNP/runs_nm1000/T1_noNP.C60.log	superseded first run of T1_noNP.C60 (IQ-TREE log, report, tree file): UFBoot status, logL, MetRS-L's immediate sister	src/fig3.py:panel_ed5b
+ed6	b	data/placement_noNP/runs_nm1000/T1_noNP.C60.iqtree	superseded first run of T1_noNP.C60 (IQ-TREE log, report, tree file): UFBoot status, logL, MetRS-L's immediate sister	src/fig3.py:panel_ed5b
+ed6	b	data/placement_noNP/runs_nm1000/T1_noNP.C60.treefile	superseded first run of T1_noNP.C60 (IQ-TREE log, report, tree file): UFBoot status, logL, MetRS-L's immediate sister	src/fig3.py:panel_ed5b
+ed6	b	data/placement_noNP/runs/T1_noNP.C60.iqtree	current T1_noNP.C60 report: logL (must equal the run table's)	src/fig3.py:panel_ed5b
+ed6	c	data/genomics/profile/core_conv/targeted/metrsl_rer.tsv	within_routeless_median, stem_residuals (MetRSL, MetRS)	src/fig3.py:panel_g
+ed6	c	data/genomics/profile/core_conv/rer_per_gene.tsv	fg_median of the core genes (calibration)	src/fig3.py:panel_g
+ed6	d	cache/struct_d1/d1_summary.json	D1 MetRS-L ESMFold2 model with tRNA^Met (2CSX) and L-Met (1F4L) placed by TM-align superposition; clashes, anticodon distances and the render frame from src/prep_d1.py	src/fig3.py:panel_c
+ed6	d	cache/struct_d1/render_d1.png	D1 MetRS-L ESMFold2 model with tRNA^Met (2CSX) and L-Met (1F4L) placed by TM-align superposition; clashes, anticodon distances and the render frame from src/prep_d1.py	src/fig3.py:panel_c
+ed6	d	data/genomics/struct/metrsl_members/pdb/Bfib_MetRSL.pdb	ESMFold2 single-sequence model of B. fibrisolvens DSM 3071 MetRS-L (WP_242951204.1); pLDDT in B-factors	src/prep_d1.py
+ed6	d	data/genomics/struct/metrsl_members/metrics/Bfib_MetRSL.json	ESMFold2 metrics (pLDDT, pTM)	src/prep_d1.py
+ed6	d	cache/struct_d1/2CSX.cif	RCSB entries 2CSX (A. aeolicus MetRS-tRNA^Met) and 1F4L (E. coli MetRS-Met) used only as superposition templates	src/prep_d1.py
+ed6	d	cache/struct/ecoli_1F4L_A.pdb	RCSB entries 2CSX (A. aeolicus MetRS-tRNA^Met) and 1F4L (E. coli MetRS-Met) used only as superposition templates	src/prep_d1.py
+ed6	d	cache/struct/ecoli_1F4L_Met.pdb	RCSB entries 2CSX (A. aeolicus MetRS-tRNA^Met) and 1F4L (E. coli MetRS-Met) used only as superposition templates	src/prep_d1.py
+ed6	d	data/genomics/profile/metrsl/segments/segment_annotation.tsv	domain bounds of Bfib_MetRSL (structure-based segmentation, as in 3b)	src/prep_d1.py
+ed6	d	data/recomputed/ids/conservation_bfib_sites_public.tsv	conservation of D1 C167/C172/C182/H186 in KASSS-type and KMSKS-type representatives (experiments/src/conservation.py; reference columns with public protein ids)	src/fig3.py:panel_c
+ed6	d	data/experiments/data/ortholog_properties.tsv	cross-check of pLDDT / pTM (experiments package)	src/fig3.py:panel_c
+ed6	d	data/experiments/constructs.tsv	E. coli equivalents stated for the ordered mutants (cross-check of the structural alignment)	src/fig3.py:panel_c
+ed6	d	data/experiments/data/position_map.tsv	per-residue minimum distance to the 1F4L Met (cross-check)	src/fig3.py:panel_c

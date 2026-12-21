@@ -1,0 +1,11 @@
+figure	panel	claim	claim_source	recomputed	agrees	note
+ed5	a	MetRS-L detected in 3 of 4 conditions, within the aaRS range	analysis notes	3/4	True	
+ed5	b	lysrs_inventory.tsv (all domains) reproduced from lysrs_per_genome.tsv.gz	lysrs_inventory.tsv	6 groups identical	True	
+ed5	b	the route-less MetRS-L+ non-MAG row holds the same number of genomes as the audited cultured route-less isolates (the one uncultured flagged genome lacks MetRS-L)	lysrs_inventory.tsv; isolate audit	37 vs 37	True	
+ed5	b	every MetRS-L carrier isolate has a canonical LysRS (383/383)	draft text	strict 381/383; relaxed 383/383	False	383/383 only under the relaxed LysRS call
+ed5	c	R. albus 7: MetRS-L TPM 0.59 x aaRS median; rho with aaRS module 0.80 (analysis notes)	analysis notes	0.59; rho 0.803	True	
+ed5	d	per-run MetRS-L / aaRS-median TPM recomputed from the count tables equals the per-run table	data/omics_results/metatx_fvag_per_run.tsv	20 runs; mismatches []	True	
+ed5	d	in 20 runs with >= 20k reads MetRS-L is 0.54x the aaRS median (IQR 0.44-0.72), rank 19/22; pooled 0.546 (0.433-0.661); CV 0.49 vs 0.62; rho 0.46 (LOO median 0.51) (IQR compared to 2 decimals, table 0.435)	analysis notes	{'n_pass': 20, 'median_ratio': 0.541, 'iqr': [0.435, 0.722], 'rank_median': 19.0, 'pooled_ratio': 0.546, 'pooled_ci': [0.433, 0.661], 'cv': 0.49, 'aaRS_cv_median': 0.617, 'rho_module': 0.46, 'rho_loo_median': 0.51}	True	
+ed5	e	rs18740_partner.tsv presence rows (all domains) reproduced from rs18740_per_genome.tsv.gz	rs18740_partner.tsv	4 rows identical	True	
+ed5	e	RS18740 loss-clade sign test re-run on the per-clade table reproduces the source table (raw isolate flag)	data/genomics/profile/rs18740/loss_clade_test.tsv	{'reliable': '1:1 n=60', 'single': '0:4 n=264'}	True	
+ed5	g	canonical Lys T-boxes have CAA at K in 0/102; MetRS-L T-boxes have AAA/AAG at K in 0	analysis notes	Lys CAA (0, 102); MetRS-L AAA/AAG (0, 228)	True	

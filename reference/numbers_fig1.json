@@ -1,0 +1,1711 @@
+{
+ "a": {
+  "n_routeless_HQ": 546,
+  "chaliotis_quote": {
+   "text": "In all prokaryotes missing GlnRS, Gln incorporation is mediated via a transamidation pathway.",
+   "source": "Chaliotis et al. 2017 NAR 45:1059"
+  }
+ },
+ "b": {
+  "n_routeless_tips": 546,
+  "n_tips": 136646,
+  "loss_clades": 324,
+  "tier_counts": {
+   "single": 265,
+   "multi": 40,
+   "isolate": 19
+  },
+  "ring_counts": {
+   "GatCAB": 67393,
+   "both": 46126,
+   "GlnRS": 19826,
+   "unknown": 2664,
+   "none": 546,
+   "GatDE": 91
+  },
+  "families_labelled": {
+   "Ruminococcaceae": 97,
+   "Bacteriovoracaceae": 71,
+   "UBA1242": 57,
+   "Atopobiaceae": 55,
+   "Lachnospiraceae": 26,
+   "Erysipelotrichaceae": 22,
+   "Oscillospiraceae": 12,
+   "UBA660": 10
+  },
+  "phyla_with_arcs": [
+   "Spirochaetota",
+   "Cyanobacteriota",
+   "Bacillota",
+   "Chloroflexota",
+   "Patescibacteriota",
+   "Actinomycetota",
+   "Planctomycetota",
+   "Verrucomicrobiota",
+   "Bacteroidota",
+   "Acidobacteriota",
+   "Bdellovibrionota",
+   "Desulfobacterota",
+   "Pseudomonadota"
+  ],
+  "phyla_labelled": [
+   "Bacillota",
+   "Actinomycetota",
+   "Bacteroidota",
+   "Pseudomonadota"
+  ],
+  "tier_counts_raw_flag": {
+   "single": 264,
+   "multi": 40,
+   "isolate": 20
+  },
+  "clades_with_axenic_or_prey_independent_isolate": 16,
+  "gatde_like": {
+   "only_call": 91,
+   "only_call_HQ": 29,
+   "only_call_isolates": 0,
+   "any_call": 1482,
+   "routeless_upper_bound": 575
+  }
+ },
+ "c": {
+  "HQ_all_domains": 91415,
+  "HQ_archaea": 3112,
+  "HQ_bacteria_by_route": {
+   "bearing": 87646,
+   "routeless": 546,
+   "unknown_control_failed": 101,
+   "bearing_rescued": 8,
+   "unknown_not_verified": 2
+  },
+  "routeless_HQ": 546,
+  "HQ": 88303,
+  "frac_routeless_HQ_pct": 0.62,
+  "routeless_isolates": 37,
+  "routeless_isolates_raw_flag": 38,
+  "routeless_flagged_uncultured": [
+   "GCF_002464935.1"
+  ],
+  "isolate_audit": {
+   "genomes": 62,
+   "census": 38,
+   "study_set": 47,
+   "both": 23,
+   "tiers": {
+    "cultured_documented": 50,
+    "cultured_inferred": 11,
+    "uncultured_or_single_cell": 1
+   },
+   "culture_modes": {
+    "axenic": 45,
+    "prey-dependent co-culture (BALO)": 13,
+    "facultatively prey-independent (B. stolpii)": 3
+   },
+   "cultured_with_MetRSL": [
+    61,
+    61
+   ],
+   "strains_with_MetRSL": [
+    54,
+    54
+   ],
+   "uncultured": [
+    {
+     "acc": "GCF_002464935.1",
+     "gtdb_species": "Enterovibrio escacola",
+     "ncbi_organism": "Candidatus Enterovibrio escicola",
+     "isolation_source": "escal light organ",
+     "host": "Melanocetus johnsonii",
+     "evidence": "candidatus;light organ;metagenom;symbiont",
+     "metrsl_uniform": false
+    }
+   ]
+  },
+  "n_phyla_with_routeless": 23,
+  "n_families_with_routeless": 115,
+  "families_shown": {
+   "Ruminococcaceae": [
+    97,
+    746,
+    12
+   ],
+   "Bacteriovoracaceae": [
+    71,
+    104,
+    10
+   ],
+   "UBA1242": [
+    57,
+    291,
+    0
+   ],
+   "Atopobiaceae": [
+    55,
+    170,
+    12
+   ],
+   "Lachnospiraceae": [
+    26,
+    2287,
+    3
+   ],
+   "Erysipelotrichaceae": [
+    22,
+    257,
+    0
+   ],
+   "Oscillospiraceae": [
+    12,
+    724,
+    0
+   ],
+   "UBA660": [
+    10,
+    708,
+    0
+   ],
+   "Acutalibacteraceae": [
+    9,
+    884,
+    0
+   ],
+   "Muribaculaceae": [
+    9,
+    413,
+    0
+   ],
+   "CAG-272": [
+    8,
+    252,
+    0
+   ],
+   "Bacteroidaceae": [
+    7,
+    764,
+    0
+   ]
+  },
+  "other_families": [
+   103,
+   163,
+   0
+  ]
+ },
+ "d": {
+  "all": {
+   "isolate": 19,
+   "multi": 40,
+   "single": 265,
+   "ge2": 52,
+   "total": 324
+  },
+  "strict": {
+   "isolate": 19,
+   "multi": 37,
+   "single": 229,
+   "ge2": 49,
+   "total": 285
+  },
+  "all_raw_flag": {
+   "isolate": 20,
+   "multi": 40,
+   "single": 264,
+   "ge2": 52,
+   "total": 324
+  },
+  "strict_raw_flag": {
+   "isolate": 20,
+   "multi": 37,
+   "single": 228,
+   "ge2": 49,
+   "total": 285
+  },
+  "moved_to_single": [
+   {
+    "example": "GCF_002464935.1",
+    "family": "f__Vibrionaceae",
+    "mL_routeless": 0.0
+   }
+  ],
+  "single_with_MetRSL": 81,
+  "single_without_MetRSL": 184,
+  "artifact_rate_without": [
+   59,
+   69,
+   0.855
+  ],
+  "artifact_rate_with": [
+   6,
+   129,
+   0.047
+  ],
+  "corrected_total": {
+   "estimate": 162.9,
+   "lo": 145.2,
+   "hi": 184.7,
+   "ci": "Clopper-Pearson"
+  },
+  "corrected_total_raw_flag": {
+   "estimate": 163.8,
+   "lo": 146.2,
+   "hi": 185.4
+  },
+  "min_species_per_stratum": 10,
+  "stratified": {
+   "phylum": {
+    "estimate": 164.0,
+    "rates": {
+     "no MetRS-L / p__Pseudomonadota (pooled)": "59/69",
+     "MetRS-L / p__Bdellovibrionota_B (pooled)": "6/129",
+     "no MetRS-L / p__Desulfobacterota (pooled)": "59/69",
+     "MetRS-L / p__Myxococcota (pooled)": "6/129",
+     "no MetRS-L / p__Myxococcota (pooled)": "59/69",
+     "MetRS-L / p__Bdellovibrionota": "1/19",
+     "no MetRS-L / p__Acidobacteriota (pooled)": "59/69",
+     "no MetRS-L / p__Bacteroidota": "22/28",
+     "no MetRS-L / p__UBA4055 (pooled)": "59/69",
+     "no MetRS-L / p__Marinisomatota (pooled)": "59/69",
+     "no MetRS-L / p__WOR-3 (pooled)": "59/69",
+     "no MetRS-L / p__Cloacimonadota (pooled)": "59/69",
+     "no MetRS-L / p__Zixibacteria (pooled)": "59/69",
+     "no MetRS-L / p__Verrucomicrobiota (pooled)": "59/69",
+     "no MetRS-L / p__Chlamydiota (pooled)": "59/69",
+     "no MetRS-L / p__Planctomycetota (pooled)": "59/69",
+     "no MetRS-L / p__Elusimicrobiota (pooled)": "59/69",
+     "no MetRS-L / p__Actinomycetota (pooled)": "59/69",
+     "MetRS-L / p__Actinomycetota": "2/21",
+     "no MetRS-L / p__Patescibacteriota (pooled)": "59/69",
+     "no MetRS-L / p__Chloroflexota (pooled)": "59/69",
+     "no MetRS-L / p__Bacillota": "24/26",
+     "MetRS-L / p__Bacillota": "1/86",
+     "no MetRS-L / p__Caldisericota (pooled)": "59/69",
+     "no MetRS-L / p__Spirochaetota (pooled)": "59/69",
+     "MetRS-L / p__Spirochaetota (pooled)": "6/129"
+    },
+    "singletons_own_stratum": 214,
+    "singletons_pooled": 51,
+    "strata_with_own_rate": [
+     "MetRS-L / p__Actinomycetota",
+     "MetRS-L / p__Bacillota",
+     "MetRS-L / p__Bdellovibrionota",
+     "no MetRS-L / p__Bacillota",
+     "no MetRS-L / p__Bacteroidota"
+    ]
+   },
+   "CheckM2 completeness": {
+    "estimate": 162.8,
+    "rates": {
+     "no MetRS-L / 90\u201395%": "39/44",
+     "no MetRS-L / \u226595%": "20/25",
+     "MetRS-L / 90\u201395%": "3/43",
+     "MetRS-L / \u226595%": "3/86"
+    },
+    "singletons_own_stratum": 265,
+    "singletons_pooled": 0,
+    "strata_with_own_rate": [
+     "MetRS-L / 90\u201395%",
+     "MetRS-L / \u226595%",
+     "no MetRS-L / 90\u201395%",
+     "no MetRS-L / \u226595%"
+    ]
+   },
+   "CheckM2 completeness, finer bins": {
+    "estimate": 163.7,
+    "rates": {
+     "no MetRS-L / <93%": "27/29",
+     "no MetRS-L / \u226596%": "17/20",
+     "no MetRS-L / 93\u201396%": "15/20",
+     "MetRS-L / 93\u201396%": "1/23",
+     "MetRS-L / <93%": "3/29",
+     "MetRS-L / \u226596%": "2/77"
+    },
+    "singletons_own_stratum": 265,
+    "singletons_pooled": 0,
+    "strata_with_own_rate": [
+     "MetRS-L / 93\u201396%",
+     "MetRS-L / <93%",
+     "MetRS-L / \u226596%",
+     "no MetRS-L / 93\u201396%",
+     "no MetRS-L / <93%",
+     "no MetRS-L / \u226596%"
+    ]
+   },
+   "leave-one-phylum-out": {
+    "range": [
+     154.2,
+     165.4
+    ],
+    "per_phylum": {
+     "p__Acidobacteriota": 160.6,
+     "p__Actinomycetota": 164.1,
+     "p__Bacillota": 164.8,
+     "p__Bacteroidota": 154.2,
+     "p__Bdellovibrionota": 163.0,
+     "p__Bdellovibrionota_B": 163.5,
+     "p__Caldisericota": 160.6,
+     "p__Desulfobacterota": 163.3,
+     "p__Muiribacteriota": 162.9,
+     "p__Myxococcota": 163.5,
+     "p__Pseudomonadota": 165.4,
+     "p__Spirochaetota": 163.3,
+     "p__Verrucomicrobiota": 163.7,
+     "p__WOR-3": 163.7
+    },
+    "min_at": "p__Bacteroidota",
+    "max_at": "p__Pseudomonadota"
+   },
+   "no MetRS-L split": {
+    "estimate": 237.0,
+    "rate": "65/198"
+   },
+   "sensitivity_range": [
+    154.2,
+    165.4
+   ]
+  },
+  "single_estimated_real": {
+   "estimate": 103.9,
+   "lo": 86.2,
+   "hi": 125.7,
+   "of": 265,
+   "squares": 104,
+   "artefact_squares": 161
+  }
+ },
+ "e": {
+  "loci": [
+   {
+    "pair": "ATO_gat_Aminutum_vs_Adeltae",
+    "slot_genes": 0,
+    "n_flank_hits": 13,
+    "query_flipped": false
+   },
+   {
+    "pair": "BUT_glnS_Bfib_C_vs_Bfib_D1",
+    "slot_genes": 0,
+    "n_flank_hits": 15,
+    "query_flipped": false
+   }
+  ]
+ },
+ "f": {
+  "stage": "final",
+  "label": "final_lt2kDa_2ppm",
+  "per_organism": {
+   "bfib": {
+    "Q_CAA": {
+     "k": 34,
+     "n": 5989,
+     "frac": 0.00568,
+     "ci": [
+      0.00407,
+      0.00792
+     ]
+    },
+    "Q_CAG": {
+     "k": 719,
+     "n": 108706,
+     "frac": 0.00661,
+     "ci": [
+      0.00615,
+      0.00711
+     ]
+    },
+    "N_AAC": {
+     "k": 12101,
+     "n": 97075,
+     "frac": 0.12466,
+     "ci": [
+      0.12259,
+      0.12675
+     ]
+    },
+    "N_AAT": {
+     "k": 6852,
+     "n": 77649,
+     "frac": 0.08824,
+     "ci": [
+      0.08627,
+      0.09026
+     ]
+    },
+    "Q_any": {
+     "k": 753,
+     "n": 114695,
+     "frac": 0.00657
+    },
+    "N_any": {
+     "k": 18953,
+     "n": 174724,
+     "frac": 0.10847
+    },
+    "Q_over_N": 0.061,
+    "K_CAA": {
+     "k": 74,
+     "n": 5989,
+     "frac": 0.01236,
+     "ci": [
+      0.00985,
+      0.01548
+     ]
+    },
+    "K_CAG": {
+     "k": 249,
+     "n": 108706,
+     "frac": 0.00229,
+     "ci": [
+      0.00202,
+      0.00259
+     ]
+    }
+   },
+   "mels": {
+    "Q_CAA": {
+     "k": 132,
+     "n": 8931,
+     "frac": 0.01478,
+     "ci": [
+      0.01248,
+      0.0175
+     ]
+    },
+    "Q_CAG": {
+     "k": 691,
+     "n": 113153,
+     "frac": 0.00611,
+     "ci": [
+      0.00567,
+      0.00658
+     ]
+    },
+    "N_AAC": {
+     "k": 12657,
+     "n": 89937,
+     "frac": 0.14073,
+     "ci": [
+      0.13847,
+      0.14302
+     ]
+    },
+    "N_AAT": {
+     "k": 5523,
+     "n": 51104,
+     "frac": 0.10807,
+     "ci": [
+      0.10541,
+      0.1108
+     ]
+    },
+    "Q_any": {
+     "k": 823,
+     "n": 122084,
+     "frac": 0.00674
+    },
+    "N_any": {
+     "k": 18180,
+     "n": 141041,
+     "frac": 0.1289
+    },
+    "Q_over_N": 0.052,
+    "K_CAA": {
+     "k": 24,
+     "n": 8931,
+     "frac": 0.00269,
+     "ci": [
+      0.00181,
+      0.004
+     ]
+    },
+    "K_CAG": {
+     "k": 277,
+     "n": 113153,
+     "frac": 0.00245,
+     "ci": [
+      0.00218,
+      0.00275
+     ]
+    }
+   },
+   "prum": {
+    "Q_CAA": {
+     "k": 54,
+     "n": 8789,
+     "frac": 0.00614,
+     "ci": [
+      0.00471,
+      0.00801
+     ]
+    },
+    "Q_CAG": {
+     "k": 548,
+     "n": 110929,
+     "frac": 0.00494,
+     "ci": [
+      0.00454,
+      0.00537
+     ]
+    },
+    "N_AAC": {
+     "k": 10267,
+     "n": 109285,
+     "frac": 0.09395,
+     "ci": [
+      0.09223,
+      0.09569
+     ]
+    },
+    "N_AAT": {
+     "k": 4649,
+     "n": 42782,
+     "frac": 0.10867,
+     "ci": [
+      0.10575,
+      0.11165
+     ]
+    },
+    "Q_any": {
+     "k": 602,
+     "n": 119718,
+     "frac": 0.00503
+    },
+    "N_any": {
+     "k": 14916,
+     "n": 152067,
+     "frac": 0.09809
+    },
+    "Q_over_N": 0.051,
+    "K_CAA": {
+     "k": 25,
+     "n": 8789,
+     "frac": 0.00284,
+     "ci": [
+      0.00193,
+      0.0042
+     ]
+    },
+    "K_CAG": {
+     "k": 361,
+     "n": 110929,
+     "frac": 0.00325,
+     "ci": [
+      0.00294,
+      0.00361
+     ]
+    }
+   },
+   "ehalU": {
+    "Q_CAA": {
+     "k": 27,
+     "n": 3907,
+     "frac": 0.00691,
+     "ci": [
+      0.00475,
+      0.01004
+     ]
+    },
+    "Q_CAG": {
+     "k": 539,
+     "n": 84764,
+     "frac": 0.00636,
+     "ci": [
+      0.00585,
+      0.00692
+     ]
+    },
+    "N_AAC": {
+     "k": 9251,
+     "n": 69904,
+     "frac": 0.13234,
+     "ci": [
+      0.12985,
+      0.13487
+     ]
+    },
+    "N_AAT": {
+     "k": 8143,
+     "n": 71325,
+     "frac": 0.11417,
+     "ci": [
+      0.11185,
+      0.11652
+     ]
+    },
+    "Q_any": {
+     "k": 566,
+     "n": 88671,
+     "frac": 0.00638
+    },
+    "N_any": {
+     "k": 17394,
+     "n": 141229,
+     "frac": 0.12316
+    },
+    "Q_over_N": 0.052,
+    "K_CAA": {
+     "k": 22,
+     "n": 3907,
+     "frac": 0.00563,
+     "ci": [
+      0.00372,
+      0.00851
+     ]
+    },
+    "K_CAG": {
+     "k": 364,
+     "n": 84764,
+     "frac": 0.00429,
+     "ci": [
+      0.00388,
+      0.00476
+     ]
+    }
+   }
+  },
+  "Q_over_N_range": [
+   0.051,
+   0.061
+  ],
+  "verdict_source": "unrounded verdict table",
+  "verdict_mc": {
+   "E_CAA": {
+    "n": 20,
+    "met": 20,
+    "excess": 0,
+    "B": 10000,
+    "margin": [
+     0.006597590978,
+     0.006889336588
+    ]
+   },
+   "E_CAG": {
+    "n": 20,
+    "met": 0,
+    "excess": 0,
+    "B": 10000,
+    "margin": [
+     -0.0002257668777,
+     -0.0001699142593
+    ]
+   },
+   "E_any": {
+    "n": 20,
+    "met": 20,
+    "excess": 0,
+    "B": 10000,
+    "margin": [
+     4.632132815e-05,
+     0.0001277418216
+    ]
+   },
+   "K_CAA": {
+    "n": 20,
+    "met": 0,
+    "excess": 20,
+    "B": 10000,
+    "margin": [
+     -0.006595495483,
+     -0.006227216261
+    ]
+   },
+   "K_CAG": {
+    "n": 20,
+    "met": 20,
+    "excess": 0,
+    "B": 10000,
+    "margin": [
+     0.001237934725,
+     0.00128075349
+    ]
+   },
+   "K_any": {
+    "n": 20,
+    "met": 20,
+    "excess": 0,
+    "B": 10000,
+    "margin": [
+     0.0007453559323,
+     0.0007974428596
+    ]
+   }
+  },
+  "control_range_L1": {
+   "any": {
+    "min": 0.00502848,
+    "max": 0.00674126,
+    "position": "within control range",
+    "routeless": 0.00656524
+   },
+   "CAA": {
+    "min": 0.00614404,
+    "max": 0.01478,
+    "position": "below control range",
+    "routeless": 0.00567707
+   },
+   "CAG": {
+    "min": 0.0049401,
+    "max": 0.00635883,
+    "position": "above control range",
+    "routeless": 0.00661417
+   }
+  },
+  "variants": {
+   "primary | all": {
+    "any": {
+     "hi": 0.002164103882,
+     "mde": 0.002200039334,
+     "met": true
+    },
+    "CAG": {
+     "hi": 0.002579503314,
+     "mde": 0.002319124007,
+     "met": false
+    }
+   },
+   "primary | single_site": {
+    "any": {
+     "hi": 0.003174091927,
+     "mde": 0.003010478897,
+     "met": false
+    },
+    "CAG": {
+     "hi": 0.003631786796,
+     "mde": 0.003099228568,
+     "met": false
+    }
+   },
+   "controls without E. hallii | all": {
+    "any": {
+     "hi": 0.002280660081,
+     "mde": 0.002159460231,
+     "met": false
+    },
+    "CAG": {
+     "hi": 0.002705770382,
+     "mde": 0.00224912031,
+     "met": false
+    }
+   },
+   "controls without E. hallii | single_site": {
+    "any": {
+     "hi": 0.002457116801,
+     "mde": 0.003101191344,
+     "met": true
+    },
+    "CAG": {
+     "hi": 0.003035063951,
+     "mde": 0.003459252697,
+     "met": true
+    }
+   },
+   "E. hallii with the study's EH1-only DB | all": {
+    "any": {
+     "hi": 0.001123716868,
+     "mde": 0.002444348571,
+     "met": true
+    },
+    "CAG": {
+     "hi": 0.001665036135,
+     "mde": 0.002452553111,
+     "met": true
+    }
+   },
+   "E. hallii with the study's EH1-only DB | single_site": {
+    "any": {
+     "hi": 0.001168144575,
+     "mde": 0.004462463757,
+     "met": true
+    },
+    "CAG": {
+     "hi": 0.001954051851,
+     "mde": 0.004256958799,
+     "met": true
+    }
+   }
+  },
+  "K_CAA_followup": {
+   "n_sites": 20,
+   "high_sites": 7,
+   "high_events": 55,
+   "events": 74,
+   "aligned": 19,
+   "aligned_CAA": 19,
+   "unaligned": 1,
+   "K_psms": 74,
+   "K_psms_ms1_mono": 74,
+   "K_psms_median_abs_ppm": 0.64,
+   "K_psms_other_mods": 39,
+   "natural_QK_peptides": [
+    "DLGEEGVKR"
+   ],
+   "posthoc_diff": 0.00195242,
+   "posthoc_ci": [
+    3e-05,
+    0.00461
+   ]
+  },
+  "readout": {
+   "control": "controls_pooled",
+   "Q_any": {
+    "diff": 0.0005405403076,
+    "ci": [
+     -0.001002423897,
+     0.002164103882
+    ],
+    "mde": 0.002200039334,
+    "verdict": "excluded",
+    "unrounded": true
+   },
+   "K_any": {
+    "diff": -0.0004306967065,
+    "ci": [
+     -0.001251875018,
+     0.0004078265744
+    ],
+    "mde": 0.001217240855,
+    "verdict": "excluded",
+    "unrounded": true
+   },
+   "Q_CAG": {
+    "diff": 0.0008572558817,
+    "ci": [
+     -0.0007076793934,
+     0.002579503314
+    ],
+    "mde": 0.002319124007,
+    "verdict": "not met",
+    "unrounded": true
+   },
+   "K_CAG": {
+    "diff": -0.000953753428,
+    "ci": [
+     -0.001717419313,
+     -0.0001631964863
+    ],
+    "mde": 0.001119318598,
+    "verdict": "excluded",
+    "unrounded": true
+   },
+   "Q_CAA": {
+    "diff": -0.004171725474,
+    "ci": [
+     -0.0103541905,
+     0.0007867296209
+    ],
+    "mde": 0.007612928467,
+    "verdict": "excluded",
+    "unrounded": true
+   },
+   "K_CAA": {
+    "diff": 0.009073052604,
+    "ci": [
+     0.001500362042,
+     0.02014230693
+    ],
+    "mde": 0.01336204234,
+    "verdict": "excess",
+    "unrounded": true
+   },
+   "N_any": {
+    "diff": -0.0078,
+    "ci": [
+     -0.0204,
+     0.0038
+    ],
+    "mde": 0.0176,
+    "verdict": "excluded",
+    "sites": [
+     10261,
+     19235
+    ]
+   }
+  },
+  "sensitivity": {
+   "controls without E. hallii": {
+    "diff": 0.0006719867373,
+    "ci": [
+     -0.0008137430639,
+     0.002280660081
+    ],
+    "mde": 0.002159460231,
+    "verdict": "not met",
+    "unrounded": true
+   },
+   "E. hallii with the study's EH1-only DB": {
+    "diff": -0.0005591440815,
+    "ci": [
+     -0.002321990354,
+     0.001123716868
+    ],
+    "mde": 0.002444348571,
+    "verdict": "excluded",
+    "unrounded": true
+   }
+  },
+  "glmer_site_AGQ10": {
+   "OR": 1.089,
+   "ci": [
+    0.34,
+    3.489
+   ],
+   "rep_slice": [
+    1.03,
+    0.794,
+    1.337
+   ],
+   "uninformative": true,
+   "partial": false,
+   "table": {
+    "E_all": {
+     "site+rep+slice": {
+      "OR": 0.998,
+      "ci": [
+       0.3,
+       3.326
+      ],
+      "fold": 11.086666666666668,
+      "uninformative": true,
+      "singular": false
+     },
+     "rep+slice": {
+      "OR": 1.03,
+      "ci": [
+       0.794,
+       1.337
+      ],
+      "fold": 1.6838790931989924,
+      "uninformative": false,
+      "singular": false
+     },
+     "site_AGQ10": {
+      "OR": 1.089,
+      "ci": [
+       0.34,
+       3.489
+      ],
+      "fold": 10.261764705882351,
+      "uninformative": true,
+      "singular": false
+     }
+    },
+    "E_CAA": {
+     "site+rep+slice": {
+      "OR": 0.848,
+      "ci": [
+       0.001,
+       662.073
+      ],
+      "fold": 662073.0,
+      "uninformative": true,
+      "singular": false
+     },
+     "rep+slice": {
+      "OR": 0.521,
+      "ci": [
+       0.263,
+       1.031
+      ],
+      "fold": 3.9201520912547525,
+      "uninformative": false,
+      "singular": false
+     },
+     "site_AGQ10": {
+      "OR": 0.823,
+      "ci": [
+       0.002,
+       349.133
+      ],
+      "fold": 174566.5,
+      "uninformative": true,
+      "singular": false
+     }
+    },
+    "E_CAG": {
+     "site+rep+slice": {
+      "OR": 1.02,
+      "ci": [
+       0.312,
+       3.341
+      ],
+      "fold": 10.708333333333334,
+      "uninformative": true,
+      "singular": false
+     },
+     "rep+slice": {
+      "OR": 1.094,
+      "ci": [
+       0.87,
+       1.377
+      ],
+      "fold": 1.5827586206896551,
+      "uninformative": false,
+      "singular": false
+     },
+     "site_AGQ10": {
+      "OR": 1.118,
+      "ci": [
+       0.356,
+       3.518
+      ],
+      "fold": 9.882022471910112,
+      "uninformative": true,
+      "singular": false
+     }
+    },
+    "K_all": {
+     "site+rep+slice": {
+      "OR": 0.94,
+      "ci": [
+       0.18,
+       4.909
+      ],
+      "fold": 27.272222222222222,
+      "uninformative": true,
+      "singular": false
+     },
+     "rep+slice": {
+      "OR": 0.785,
+      "ci": [
+       0.52,
+       1.186
+      ],
+      "fold": 2.2807692307692307,
+      "uninformative": false,
+      "singular": false
+     },
+     "site_AGQ10": {
+      "OR": 1.017,
+      "ci": [
+       0.206,
+       5.014
+      ],
+      "fold": 24.33980582524272,
+      "uninformative": true,
+      "singular": false
+     }
+    },
+    "K_CAA": {
+     "site+rep+slice": {
+      "OR": 2.079,
+      "ci": [
+       0.001,
+       4618.293
+      ],
+      "fold": 4618293.0,
+      "uninformative": true,
+      "singular": true
+     },
+     "rep+slice": {
+      "OR": 4.176,
+      "ci": [
+       1.936,
+       9.009
+      ],
+      "fold": 4.653409090909091,
+      "uninformative": false,
+      "singular": false
+     },
+     "site_AGQ10": {
+      "OR": 2.188,
+      "ci": [
+       0.001,
+       6195.403
+      ],
+      "fold": 6195403.0,
+      "uninformative": true,
+      "singular": false
+     }
+    },
+    "K_CAG": {
+     "site+rep+slice": {
+      "OR": 0.871,
+      "ci": [
+       0.166,
+       4.585
+      ],
+      "fold": 27.62048192771084,
+      "uninformative": true,
+      "singular": false
+     },
+     "rep+slice": {
+      "OR": 0.635,
+      "ci": [
+       0.432,
+       0.934
+      ],
+      "fold": 2.162037037037037,
+      "uninformative": false,
+      "singular": false
+     },
+     "site_AGQ10": {
+      "OR": 0.929,
+      "ci": [
+       0.187,
+       4.617
+      ],
+      "fold": 24.689839572192515,
+      "uninformative": true,
+      "singular": false
+     }
+    },
+    "N_all": {
+     "site+rep+slice": {
+      "OR": 0.785,
+      "ci": [
+       0.675,
+       0.912
+      ],
+      "fold": 1.3511111111111112,
+      "uninformative": false,
+      "singular": true
+     },
+     "rep+slice": {
+      "OR": 0.793,
+      "ci": [
+       0.651,
+       0.965
+      ],
+      "fold": 1.4823348694316436,
+      "uninformative": false,
+      "singular": false
+     },
+     "site_AGQ10": {
+      "OR": 0.803,
+      "ci": [
+       0.725,
+       0.89
+      ],
+      "fold": 1.2275862068965517,
+      "uninformative": false,
+      "singular": false
+     }
+    }
+   }
+  },
+  "QxN": {
+   "site_bootstrap": {
+    "all_crude": {
+     "ratio": 1.1787,
+     "ci": [
+      0.899,
+      1.527
+     ],
+     "sig": false,
+     "excess_pp": 0.099,
+     "excess_ci": [
+      -0.073,
+      0.2256
+     ],
+     "B": 2000,
+     "fold": 1.6985539488320354,
+     "uninformative": false,
+     "singular": false
+    },
+    "all_context": {
+     "ratio": 1.3559,
+     "ci": [
+      1.04,
+      1.767
+     ],
+     "sig": true,
+     "excess_pp": 0.1715,
+     "excess_ci": [
+      0.0251,
+      0.2839
+     ],
+     "B": 2000,
+     "fold": 1.6990384615384615,
+     "uninformative": false,
+     "singular": false
+    },
+    "CAG_crude": {
+     "ratio": 1.2431,
+     "ci": [
+      0.921,
+      1.637
+     ],
+     "sig": false,
+     "excess_pp": 0.1287,
+     "excess_ci": [
+      -0.0562,
+      0.2564
+     ],
+     "B": 2000,
+     "fold": 1.777415852334419,
+     "uninformative": false,
+     "singular": false
+    },
+    "CAG_context": {
+     "ratio": 1.4288,
+     "ci": [
+      1.076,
+      1.862
+     ],
+     "sig": true,
+     "excess_pp": 0.1976,
+     "excess_ci": [
+      0.0467,
+      0.3051
+     ],
+     "B": 2000,
+     "fold": 1.7304832713754648,
+     "uninformative": false,
+     "singular": false
+    },
+    "CAA_crude": {
+     "ratio": 0.6205,
+     "ci": [
+      0.288,
+      1.222
+     ],
+     "sig": false,
+     "excess_pp": -0.344,
+     "excess_ci": [
+      -1.3789,
+      0.1026
+     ],
+     "B": 2000,
+     "fold": 4.243055555555555,
+     "uninformative": false,
+     "singular": false
+    },
+    "CAA_context": {
+     "ratio": 0.7018,
+     "ci": [
+      0.334,
+      1.399
+     ],
+     "sig": false,
+     "excess_pp": -0.2393,
+     "excess_ci": [
+      -1.1122,
+      0.1613
+     ],
+     "B": 2000,
+     "fold": 4.188622754491018,
+     "uninformative": false,
+     "singular": false
+    }
+   },
+   "glmm_rep_slice": {
+    "all_crude": {
+     "ratio": 1.1726,
+     "ci": [
+      1.076,
+      1.278
+     ],
+     "sig": true,
+     "excess_pp": 0.0961,
+     "excess_ci": [
+      0.0461,
+      0.1421
+     ],
+     "B": null,
+     "fold": 1.1877323420074348,
+     "uninformative": false,
+     "singular": false
+    },
+    "CAG_crude": {
+     "ratio": 1.237,
+     "ci": [
+      1.132,
+      1.352
+     ],
+     "sig": true,
+     "excess_pp": 0.126,
+     "excess_ci": [
+      0.0767,
+      0.1713
+     ],
+     "B": null,
+     "fold": 1.1943462897526504,
+     "uninformative": false,
+     "singular": false
+    },
+    "CAA_crude": {
+     "ratio": 0.616,
+     "ci": [
+      0.428,
+      0.886
+     ],
+     "sig": true,
+     "excess_pp": -0.3507,
+     "excess_ci": [
+      -0.7483,
+      -0.0725
+     ],
+     "B": null,
+     "fold": 2.0700934579439254,
+     "uninformative": false,
+     "singular": false
+    },
+    "all_context": {
+     "ratio": 1.3649,
+     "ci": [
+      1.251,
+      1.489
+     ],
+     "sig": true,
+     "excess_pp": 0.1747,
+     "excess_ci": [
+      0.1312,
+      0.2146
+     ],
+     "B": null,
+     "fold": 1.1902478017585933,
+     "uninformative": false,
+     "singular": false
+    },
+    "CAG_context": {
+     "ratio": 1.4392,
+     "ci": [
+      1.316,
+      1.574
+     ],
+     "sig": true,
+     "excess_pp": 0.2009,
+     "excess_ci": [
+      0.158,
+      0.2402
+     ],
+     "B": null,
+     "fold": 1.196048632218845,
+     "uninformative": false,
+     "singular": false
+    },
+    "CAA_context": {
+     "ratio": 0.7032,
+     "ci": [
+      0.489,
+      1.012
+     ],
+     "sig": false,
+     "excess_pp": -0.2377,
+     "excess_ci": [
+      -0.5875,
+      0.0067
+     ],
+     "B": null,
+     "fold": 2.069529652351738,
+     "uninformative": false,
+     "singular": false
+    }
+   },
+   "glmm_site": {
+    "CAA_crude": {
+     "ratio": 0.8865,
+     "ci": [
+      0.001,
+      849.889
+     ],
+     "sig": false,
+     "excess_pp": -0.0723,
+     "excess_ci": [
+      -85.4954,
+      0.567
+     ],
+     "B": null,
+     "fold": 849889.0,
+     "uninformative": true,
+     "singular": true
+    },
+    "CAG_crude": {
+     "ratio": 1.1587,
+     "ci": [
+      0.328,
+      4.09
+     ],
+     "sig": false,
+     "excess_pp": 0.0901,
+     "excess_ci": [
+      -1.3267,
+      0.4989
+     ],
+     "B": null,
+     "fold": 12.46951219512195,
+     "uninformative": true,
+     "singular": true
+    },
+    "all_crude": {
+     "ratio": 1.1209,
+     "ci": [
+      0.313,
+      4.011
+     ],
+     "sig": false,
+     "excess_pp": 0.0704,
+     "excess_ci": [
+      -1.4094,
+      0.492
+     ],
+     "B": null,
+     "fold": 12.814696485623003,
+     "uninformative": true,
+     "singular": true
+    },
+    "all_context": {
+     "ratio": 1.3384,
+     "ci": [
+      0.391,
+      4.584
+     ],
+     "sig": false,
+     "excess_pp": 0.1652,
+     "excess_ci": [
+      -1.0064,
+      0.5126
+     ],
+     "B": null,
+     "fold": 11.723785166240408,
+     "uninformative": true,
+     "singular": true
+    }
+   }
+  },
+  "genome_Qinv": {
+   "routeless": [
+    0.942,
+    0.975
+   ],
+   "bearing": [
+    0.951,
+    0.997
+   ],
+   "n_routeless": 8,
+   "n_bearing": 5
+  },
+  "control_range": {
+   "Q_CAG": [
+    0.00494,
+    0.00636
+   ],
+   "Q_any": [
+    0.00503,
+    0.00674
+   ],
+   "Q_CAA": [
+    0.00614,
+    0.01478
+   ]
+  },
+  "background_Q_any_all_strains": [
+   0.00503,
+   0.00674
+  ],
+  "upper_bounds": {
+   "all": 0.002164103882,
+   "CAG": 0.002579503314
+  },
+  "K_CAA_site_concentration": {
+   "bfib": {
+    "sites": 7,
+    "share": 0.743,
+    "events": 74
+   },
+   "ehalU": {
+    "sites": 3,
+    "share": 0.818,
+    "events": 22
+   },
+   "mels": {
+    "sites": 6,
+    "share": 0.708,
+    "events": 24
+   },
+   "prum": {
+    "sites": 3,
+    "share": 0.36,
+    "events": 25
+   }
+  },
+  "title": "Excess Glu at Gln codons in vivo \u2264 0.37 pp (upper 95% bound across all 6 variants, all Gln and CAG)",
+  "robust_bound": {
+   "value": 0.003631786796,
+   "over": "across all 6 variants"
+  },
+  "decision": "row search2/all/Q/any/controls_pooled: \u0394 0.0005 (-0.0010..0.0022), MDE 0.0022 -> excluded",
+  "ehal_strain_check": {
+   "ALT_only": [
+    5472,
+    0.2557
+   ],
+   "both": [
+    12887,
+    0.6022
+   ],
+   "contaminant": [
+    1007,
+    0.0471
+   ],
+   "study_only": [
+    2035,
+    0.0951
+   ]
+  },
+  "poscontrols": {
+   "bfib": {
+    "search": "search2",
+    "Met_residues": 97625,
+    "Met_oxidised_frac": 0.4955,
+    "Nterm_Q_PSMs": 11237,
+    "pyroGlu_frac": 0.2438,
+    "protein_Nterm_PSMs": 3956,
+    "Nterm_acetyl_frac": 0.0468
+   },
+   "mels": {
+    "search": "search2",
+    "Met_residues": 96553,
+    "Met_oxidised_frac": 0.4741,
+    "Nterm_Q_PSMs": 13508,
+    "pyroGlu_frac": 0.2671,
+    "protein_Nterm_PSMs": 4232,
+    "Nterm_acetyl_frac": 0.0255
+   },
+   "prum": {
+    "search": "search2",
+    "Met_residues": 80963,
+    "Met_oxidised_frac": 0.4952,
+    "Nterm_Q_PSMs": 12789,
+    "pyroGlu_frac": 0.215,
+    "protein_Nterm_PSMs": 2817,
+    "Nterm_acetyl_frac": 0.0032
+   },
+   "ehalU": {
+    "search": "search2",
+    "Met_residues": 82868,
+    "Met_oxidised_frac": 0.6148,
+    "Nterm_Q_PSMs": 7825,
+    "pyroGlu_frac": 0.2111,
+    "protein_Nterm_PSMs": 2499,
+    "Nterm_acetyl_frac": 0.0116
+   }
+  },
+  "psm_counts": {
+   "bfib": {
+    "search": "search2",
+    "psms_1pctFDR": 454027,
+    "psms_ppm_filtered": 299775,
+    "peptides": 28864,
+    "proteins": 2786
+   },
+   "mels": {
+    "search": "search2",
+    "psms_1pctFDR": 443422,
+    "psms_ppm_filtered": 271161,
+    "peptides": 21887,
+    "proteins": 1733
+   },
+   "prum": {
+    "search": "search2",
+    "psms_1pctFDR": 366580,
+    "psms_ppm_filtered": 258791,
+    "peptides": 25956,
+    "proteins": 2115
+   },
+   "ehalU": {
+    "search": "search2",
+    "psms_1pctFDR": 381478,
+    "psms_ppm_filtered": 254030,
+    "peptides": 13500,
+    "proteins": 1592
+   }
+  },
+  "excess_strip": [
+   {
+    "variant": "primary",
+    "view": "all",
+    "codon": "any",
+    "diff": 0.0005405403076,
+    "lo": -0.001002423897,
+    "hi": 0.002164103882
+   },
+   {
+    "variant": "primary",
+    "view": "all",
+    "codon": "CAG",
+    "diff": 0.0008572558817,
+    "lo": -0.0007076793934,
+    "hi": 0.002579503314
+   },
+   {
+    "variant": "primary",
+    "view": "single_site",
+    "codon": "any",
+    "diff": 0.0009680869987,
+    "lo": -0.0009952997389,
+    "hi": 0.003174091927
+   },
+   {
+    "variant": "primary",
+    "view": "single_site",
+    "codon": "CAG",
+    "diff": 0.001232401656,
+    "lo": -0.0007750060254,
+    "hi": 0.003631786796
+   },
+   {
+    "variant": "controls without E. hallii",
+    "view": "all",
+    "codon": "any",
+    "diff": 0.0006719867373,
+    "lo": -0.0008137430639,
+    "hi": 0.002280660081
+   },
+   {
+    "variant": "controls without E. hallii",
+    "view": "all",
+    "codon": "CAG",
+    "diff": 0.001084944423,
+    "lo": -0.0004164799799,
+    "hi": 0.002705770382
+   },
+   {
+    "variant": "controls without E. hallii",
+    "view": "single_site",
+    "codon": "any",
+    "diff": 0.0002370273033,
+    "lo": -0.001922198443,
+    "hi": 0.002457116801
+   },
+   {
+    "variant": "controls without E. hallii",
+    "view": "single_site",
+    "codon": "CAG",
+    "diff": 0.0005046190463,
+    "lo": -0.001801809707,
+    "hi": 0.003035063951
+   },
+   {
+    "variant": "E. hallii with the study's EH1-only DB",
+    "view": "all",
+    "codon": "any",
+    "diff": -0.0005591440815,
+    "lo": -0.002321990354,
+    "hi": 0.001123716868
+   },
+   {
+    "variant": "E. hallii with the study's EH1-only DB",
+    "view": "all",
+    "codon": "CAG",
+    "diff": -8.096215546e-05,
+    "lo": -0.001745427617,
+    "hi": 0.001665036135
+   },
+   {
+    "variant": "E. hallii with the study's EH1-only DB",
+    "view": "single_site",
+    "codon": "any",
+    "diff": -0.001670163968,
+    "lo": -0.004992498354,
+    "hi": 0.001168144575
+   },
+   {
+    "variant": "E. hallii with the study's EH1-only DB",
+    "view": "single_site",
+    "codon": "CAG",
+    "diff": -0.000832801735,
+    "lo": -0.003947608795,
+    "hi": 0.001954051851
+   }
+  ]
+ }
+}

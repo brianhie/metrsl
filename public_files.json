@@ -1,0 +1,38 @@
+[
+ {
+  "bundle_path": "genomics/census_gtdb/tree/bac120_r226.tree.gz",
+  "url": "https://data.gtdb.ecogenomic.org/releases/release226/226.0/bac120_r226.tree",
+  "transform": "gzip",
+  "note": "GTDB release 226 bacterial species tree (CC BY-SA 4.0)",
+  "sha256": "571f5838b4f6b536338da42ac66c33d69f55aded14250c4c759868bfb20fa3a8",
+  "size_bytes": 1684564,
+  "pfam_models": ""
+ },
+ {
+  "bundle_path": "genomics/interact/pdb_ref/dl_1f4l/1F4L.cif",
+  "url": "https://files.rcsb.org/download/1F4L.cif",
+  "transform": "copy",
+  "note": "PDB entry 1F4L (CC0)",
+  "sha256": "94dc5f44bf5735a32b182ab64319495d770e18c514270c11cebdaa705f1165e1",
+  "size_bytes": 541598,
+  "pfam_models": ""
+ },
+ {
+  "bundle_path": "genomics/interact/pdb_ref/dl_1f4l/2CSX.cif",
+  "url": "https://files.rcsb.org/download/2CSX.cif",
+  "transform": "copy",
+  "note": "PDB entry 2CSX (CC0)",
+  "sha256": "27186ddfb45240864190aac0b2a4626c69289d1295feeba7e1a6a76065f95df0",
+  "size_bytes": 1203504,
+  "pfam_models": ""
+ },
+ {
+  "bundle_path": "public/pfam/Pfam-A.hmm",
+  "url": "https://ftp.ebi.ac.uk/pub/databases/Pfam/releases/Pfam38.0/Pfam-A.hmm.gz",
+  "transform": "pfam_subset",
+  "note": "Pfam 38.0 (CC0); only the models the code reads are kept",
+  "sha256": "3cc15ca7a15486a6ce6b751af5f41217e3dfa1635c35438a9e7ac96efd169522",
+  "size_bytes": 623015,
+  "pfam_models": "tRNA-synt_1g Anticodon_1 tRNA_bind tRNA-synt_1c tRNA-synt_1c_C Anticodon_2 Cupin_2 PP-binding"
+ }
+]

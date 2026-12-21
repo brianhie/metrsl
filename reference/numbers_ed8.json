@@ -1,0 +1,112 @@
+{
+ "a": {
+  "spot_5_0_by_condition": {
+   "0.2pct_Glc": {
+    "metrsl": [
+     0.29,
+     0.57
+    ],
+    "controls": [
+     0.22,
+     0.56
+    ]
+   },
+   "0pct_Ara": {
+    "metrsl": [
+     0.2,
+     0.39
+    ],
+    "controls": [
+     0.22,
+     0.44
+    ]
+   },
+   "0.002pct_Ara": {
+    "metrsl": [
+     0.21,
+     0.39
+    ],
+    "controls": [
+     0.1,
+     0.44
+    ]
+   },
+   "0.02pct_Ara": {
+    "metrsl": [
+     0.96,
+     1.19
+    ],
+    "controls": [
+     0.26,
+     0.48
+    ]
+   },
+   "0.2pct_Ara": {
+    "metrsl": [
+     0.99,
+     1.2
+    ],
+    "controls": [
+     0.23,
+     0.42
+    ]
+   }
+  }
+ },
+ "b": {
+  "quartiles": {
+   "V00": [
+    0.95,
+    1.02,
+    1.09
+   ],
+   "V01": [
+    0.98,
+    1.05,
+    1.1
+   ],
+   "V02": [
+    1.03,
+    1.07,
+    1.13
+   ],
+   "V03": [
+    1.0,
+    1.05,
+    1.12
+   ],
+   "V13": [
+    1.0,
+    1.07,
+    1.14
+   ]
+  },
+  "range": [
+   0.61,
+   1.56
+  ],
+  "n_per_construct": 160
+ },
+ "c": {
+  "v14_rep1_over_rep2_median_per_plate": {
+   "range": [
+    0.62,
+    0.93
+   ],
+   "n_plates": 20,
+   "n_below_1": 20
+  },
+  "other_constructs_rep1_over_rep2_median_per_plate_30C": {
+   "range": [
+    0.94,
+    1.07
+   ],
+   "n_plates": 10
+  }
+ },
+ "d": {
+  "pearson_r": 0.875,
+  "n_points": 400,
+  "median_abs_diff": 0.048
+ }
+}

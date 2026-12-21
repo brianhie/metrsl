@@ -1,0 +1,214 @@
+{
+ "a": {
+  "g1_columns": {
+   "lineages": [
+    "LAN",
+    "FAN",
+    "ADE",
+    "OMA",
+    "OLI",
+    "RUG",
+    "MGB",
+    "BUTl",
+    "BACl"
+   ],
+   "not_in_family_table": [
+    "MGBC105563"
+   ]
+  },
+  "g1": {
+   "strict_families": 8,
+   "max_strong_fraction_other_routeless": 0.028846153846153848,
+   "AsnA_gain_lineages": "5/7",
+   "AsnA_routebearing_Atopobiaceae": 0.16489361702127658
+  }
+ },
+ "b": {
+  "g2": {
+   "per_clade": {
+    "ATOall": 21,
+    "BACall": 118,
+    "BUTall": 45
+   },
+   "cross_clade_families": 6,
+   "cross_annot": [
+    "Fe_dep_repress+Fe_dep_repr_C",
+    "HTH_11+HTH_DeoR+DeoRC",
+    "Peptidase_M23",
+    "Peptidase_M23",
+    "unannotated",
+    "SH3_3+SH3_3"
+   ]
+  },
+  "g2_cross_route_like_pfam": 0,
+  "g2_cross_label": "DtxR, DeoR, M23 \u00d72, SH3, 1 unannotated"
+ },
+ "c": {
+  "g3": {
+   "n_genes": 363,
+   "all_stems_faster": 0,
+   "convergent_p05": 0,
+   "median_frac": 0.4444444444444444
+  }
+ },
+ "d": {
+  "g4": {
+   "n_genes": 13,
+   "max_frac": 0.5,
+   "min_p_emp": 0.9561
+  }
+ },
+ "e": {
+  "g5": {
+   "discovery_with_gatgln_hit": {
+    "routeless": [
+     0,
+     29335
+    ],
+    "sister": [
+     0,
+     18027
+    ]
+   },
+   "n_discovery": 47362,
+   "n_unique_proteins": 40887,
+   "hidden_route": [
+    39,
+    39
+   ],
+   "hidden_GluRS": [
+    62,
+    62
+   ],
+   "hidden_min_own_bits": {
+    "GatA": 504.9,
+    "GatB": 447.0,
+    "GatC": 49.2,
+    "GlnRS": 768.0,
+    "GluRS": 479.3
+   },
+   "lesion_in_frame": [
+    129,
+    129
+   ],
+   "lesion_in_frame_min_own_bits": 25.4,
+   "lesion_out_of_frame": [
+    0,
+    5
+   ],
+   "orfs_per_Mb_median": {
+    "routeless": 341.9,
+    "sister": 665.06,
+    "mannwhitney_p": 0.0326121534896991
+   }
+  }
+ },
+ "f": {
+  "g6": {
+   "n_discovery": 46938,
+   "n_discovery_by_set": {
+    "route-less": 28986,
+    "sister": 17952
+   },
+   "n_discovery_not_folded": 424,
+   "n_no_hit": 15994,
+   "n_positive": 173,
+   "positive_no_gatgln_hit": 2,
+   "hidden": {
+    "n": 39,
+    "min_ratio": 6.125,
+    "min_bits": 147.0
+   },
+   "lesion": {
+    "n": 134,
+    "above_decoy_max": 130,
+    "min_ratio_above": 2.324,
+    "min_bits_above": 56.0
+   },
+   "discovery_max_bits": 55.0,
+   "positive_min_bits": 10.0,
+   "discovery_max_ratio": 1.545,
+   "positive_min_ratio": 0.022,
+   "discovery_above_decoy_max": 12,
+   "discovery_equal_decoy_max": 6,
+   "above_decoy": {
+    "bits": [
+     23.0,
+     34.0
+    ],
+    "prob_max": 0.126,
+    "members": {
+     "yqeY": 12
+    },
+    "sets": {
+     "route-less": 9,
+     "sister": 3
+    }
+   },
+   "top_raw_hits": [
+    {
+     "seg_id": "D|GCF_001494635.1|NZ_LOJF01000010.1|222104|222278|+2",
+     "set": "sister",
+     "member": "gatD",
+     "bits": 55.0,
+     "decoy_max": 987.0,
+     "ratio": 0.056,
+     "best_swissprot": "Cas scaffolding protein family member 4"
+    },
+    {
+     "seg_id": "D|GCF_037113525.1|NZ_CP146963.1|3019296|3019485|-2",
+     "set": "routeless",
+     "member": "GLN4",
+     "bits": 36.0,
+     "decoy_max": 454.0,
+     "ratio": 0.079,
+     "best_swissprot": "Glutamine--tRNA ligase"
+    }
+   ]
+  }
+ },
+ "g": {
+  "ipsae": {
+   "Gat subunit pairs (positive)": {
+    "n": 3,
+    "max": 0.911175,
+    "median": 0.89807
+   },
+   "GluRS \u00d7 tRNA-Gln (positive)": {
+    "n": 16,
+    "max": 0.764611,
+    "median": 0.7267094999999999
+   },
+   "strict candidates \u00d7 GluRS": {
+    "n": 8,
+    "max": 0.012618,
+    "median": 0.0
+   },
+   "strict candidates \u00d7 tRNA-Gln": {
+    "n": 8,
+    "max": 0.0,
+    "median": 0.0
+   },
+   "amidation enzymes \u00d7 GluRS": {
+    "n": 12,
+    "max": 0.0181,
+    "median": 0.0
+   },
+   "amidation enzymes \u00d7 tRNA-Gln": {
+    "n": 13,
+    "max": 0.051002,
+    "median": 0.0
+   },
+   "decoys \u00d7 GluRS": {
+    "n": 20,
+    "max": 0.42309,
+    "median": 0.0
+   },
+   "decoys \u00d7 tRNA-Gln": {
+    "n": 20,
+    "max": 0.051489,
+    "median": 0.0
+   }
+  }
+ }
+}

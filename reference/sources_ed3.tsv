@@ -1,0 +1,33 @@
+figure	panel	source	columns_filter	script
+ed3	a	data/recomputed/s3a_codon/codon_test_by_lineage.tsv	cross-check only: the per-lineage codon summary of the same run (codon panel from GTDB Prodigal proteins)	src/fig1.py:panel_k
+ed3	a	data/recomputed/s3a_codon/codon_test_lineages.tsv	per lineage: sum of Q_invariant_Qcodon/Q_invariant_n and E_invariant_Qcodon/E_invariant_n; Wilson 95% CI	src/fig1.py:panel_k
+ed3	a	data/recomputed/s3a_codon/panel	component panel from GTDB r226 Prodigal proteins (one .faa per component; count = number of components)	src/fig1.py:panel_k
+ed3	b	data/genomics_tables/glurs_contact_substitutions_pairs.tsv	n_subst and n_subst_at_tRNA_contacts (T. thermophilus GluRS tRNA-contact residues) per pair	src/ed1.py:panel_c
+ed3	b	data/genomics/profile/glurs_dnd.aln	MAFFT L-INS-i GluRS alignment: D1 vs B. fibrisolvens_C aligned positions and substitutions	src/ed1.py:panel_c
+ed3	c	data/genomics_tables/trna_gln_identity_by_lineage.tsv	fraction of tRNA-Gln loci with G73 / A73 per lineage	src/ed1.py:panel_d
+ed3	d	data/genomics_tables/asn_gln_nitrogen_by_lineage.tsv	glutamate_synthase (GltB central domain) fraction of genomes per lineage	src/ed1.py:panel_e
+ed3	d	data/genomics_tables/trna_gln_identity_by_lineage.tsv	lineage code -> label (as in panel e)	src/ed1.py:panel_e
+ed3	e	data/omics_results/prot_qsite_final_lt2kDa_2ppm_samples.tsv	Gln-codon test (final_lt2kDa_2ppm): per organism, Search 2, 'all' PSMs (1% FDR, +/-2 ppm, < 2 kDa): residues with +0.984 Da (and +0.036 Da) at CAA/CAG (Gln) and AAC/AAT (Asn); Wilson 95% over observations	src/fig1.py:panel_prot
+ed3	e	data/omics_results/prot_qsite_final_lt2kDa_2ppm_summary.tsv	Gln-codon test (final_lt2kDa_2ppm): per organism, Search 2, 'all' PSMs (1% FDR, +/-2 ppm, < 2 kDa): residues with +0.984 Da (and +0.036 Da) at CAA/CAG (Gln) and AAC/AAT (Asn); Wilson 95% over observations	src/fig1.py:panel_prot
+ed3	e	data/omics_results/prot_qsite_final_lt2kDa_2ppm_compare.tsv	route-less minus controls: diff, site-bootstrap diff_ci95, min_detectable_excess (row search2/all/Q/any/controls_pooled); pre-registered rule	src/fig1.py:panel_prot
+ed3	e	data/omics_results/prot_qsite_final_lt2kDa_2ppm_verdict.tsv	FORMAL pre-registered verdicts, unrounded (prot_qsite_rule_verdict.py): E_/K_ exclusion_met, excess_flag	src/fig1.py:panel_prot
+ed3	e	data/omics_results/prot_qsite_final_lt2kDa_2ppm_verdict_mc.tsv	Monte Carlo stability of the decisive rows (further seeds x B; supplementary to the formal verdict)	src/fig1.py:panel_prot
+ed3	e	data/omics_results/prot_qsite_final_lt2kDa_2ppm_control_range.tsv	control-range view (per-organism site-bootstrap CIs; where the route-less strain falls)	src/fig1.py:panel_prot
+ed3	e	data/omics_results/prot_qsite_final_lt2kDa_2ppm_verdict.tsv	variant upper bounds and exclusion_met (search2, views all and single_site, controls_pooled)	src/fig1.py:panel_prot
+ed3	e	data/omics_results/prot_qsite_final_lt2kDa_2ppm_sensNoEhal_verdict.tsv	variant upper bounds and exclusion_met (search2, views all and single_site, controls_pooled)	src/fig1.py:panel_prot
+ed3	e	data/omics_results/prot_qsite_final_lt2kDa_2ppm_sensEhalEH1_verdict.tsv	variant upper bounds and exclusion_met (search2, views all and single_site, controls_pooled)	src/fig1.py:panel_prot
+ed3	e	data/omics_results/prot_qk_caa_bfib_sites.tsv	per-site K-form events, K-fraction, genome-aligned codons (GCF_900129945.1, D1 GCF_037113525.1)	src/fig1.py:panel_prot
+ed3	e	data/omics_results/prot_qk_caa_bfib_psms.tsv	K-form PSMs: MS1 monoisotopic evidence, other modifications	src/fig1.py:panel_prot
+ed3	e	data/omics_results/prot_qk_caa_bfib_peptide_uniprot.tsv	UniProt matches of the K-version peptides	src/fig1.py:panel_prot
+ed3	e	data/omics_results/prot_qsite_final_lt2kDa_2ppm_posthoc_Kdrop.tsv	POST HOC: K-form contrast after dropping sites with K-fraction >= 0.5 and n >= 2	src/fig1.py:panel_prot
+ed3	e	data/omics_results/prot_qsite_final_lt2kDa_2ppm_sensNoEhal_compare.tsv	sensitivity (controls without E. hallii): same rule on the controls_pooled row	src/fig1.py:panel_prot
+ed3	e	data/omics_results/prot_qsite_final_lt2kDa_2ppm_sensNoEhal_verdict.tsv	sensitivity (controls without E. hallii): unrounded verdict	src/fig1.py:panel_prot
+ed3	e	data/omics_results/prot_qsite_final_lt2kDa_2ppm_sensEhalEH1_compare.tsv	sensitivity (E. hallii with the study's EH1-only DB): same rule on the controls_pooled row	src/fig1.py:panel_prot
+ed3	e	data/omics_results/prot_qsite_final_lt2kDa_2ppm_sensEhalEH1_verdict.tsv	sensitivity (E. hallii with the study's EH1-only DB): unrounded verdict	src/fig1.py:panel_prot
+ed3	e	data/omics_results/prot_qsite_final_lt2kDa_2ppm_glmer.tsv	lme4 glmer, site-intercept AGQ-10 (declared adjusted check): E-form, all Q, route-less vs pooled controls	src/fig1.py:panel_prot
+ed3	e	data/omics_results/prot_qsite_final_lt2kDa_2ppm_glmer_QxN.tsv	ratio of ORs (Gln-specific +0.984 excess relative to Asn deamidation): site-bootstrap rows primary, GLMM replicate + slice secondary, site-intercept GLMM rows reported as a check; crude and n+1 G/S context-standardised	src/fig1.py:panel_prot
+ed3	e	data/recomputed/s3a_codon/codon_test_lineages.tsv	genome agreement line: Gln codons at Gln-invariant columns, min-max over route-less / route-bearing lineages	src/fig1.py:panel_prot
+ed3	e	data/omics_results/prot_qsite_final_lt2kDa_2ppm_site_heterogeneity.tsv	site concentration of events: sites with event fraction >= 0.5 and their share of events (prot_site_heterogeneity.py)	src/fig1.py:panel_prot
+ed3	e	data/omics_results/prot_strain_check_ehal.tsv	competitive Search 1 of E. hallii spectra vs study EH1 DB + DSM 3353 proteins: PSMs per category (legend)	src/fig1.py:panel_prot
+ed3	e	data/omics_results/prot_qsite_final_lt2kDa_2ppm_poscontrols.tsv	poscontrols (legend)	src/fig1.py:panel_prot
+ed3	e	data/omics_results/prot_qsite_final_lt2kDa_2ppm_psm_counts.tsv	psm_counts (legend)	src/fig1.py:panel_prot

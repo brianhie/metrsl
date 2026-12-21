@@ -1,0 +1,53 @@
+figure	panel	source	columns_filter	script
+fig2	a	data/genomics/census_gtdb/metrsl_loss_clades.tsv	audited reliab != 'single' (counts in the caption of the schematic)	src/fig2.py:panel_a
+fig2	a	data/genomics_results/isolate_audit.tsv	reliable = >= 1 audited cultured isolate or >= 2 route-less HQ genomes	src/fig2.py:panel_a
+fig2	b	cache/scan_audit/test_rel30_audited.tsv.gz	audited re-run (59 reliable clades; rel30 families): n10_t50 (clade+/sister−), n01_t50 (clade−/sister+), p_t50 (two-sided sign test), q_t50; tested = n10+n01 >= 1	src/prep_scan_audit.py
+fig2	b	data/genomics/scan/genomewide_sign_test.tsv	inputs of the re-run; the 60-clade table reproduced exactly	src/prep_scan_audit.py
+fig2	b	data/genomics/scan/mm/rel30_clu.tsv	inputs of the re-run; the 60-clade table reproduced exactly	src/prep_scan_audit.py
+fig2	b	data/genomics/scan/clade_members.tsv	inputs of the re-run; the 60-clade table reproduced exactly	src/prep_scan_audit.py
+fig2	b	data/genomics/scan/clades.tsv	inputs of the re-run; the 60-clade table reproduced exactly	src/prep_scan_audit.py
+fig2	b	data/genomics_tables/genomewide_sign_test.tsv	annotation: n_metrsl, control_label, pfam/uniref50 of top families (family ids unchanged)	src/fig2.py:panel_b
+fig2	b	cache/scan_audit/controls_audited.tsv	HMM-defined unions over families (scope 'all clades'), audited re-run: MetRS-L (label), GatA, GatB, GatC, GlnRS, AsnA	src/prep_scan_audit.py
+fig2	b	cache/scan_audit/metrsl_union_audited.tsv	MetRS-L union over MetRS-L families per clustering/tier/threshold (audited re-run): n10/n01, p, non-MetRS-L gained families with smaller p, rank of the largest MetRS-L family	src/prep_scan_audit.py
+fig2	c	data/genomics/census_gtdb/metrsl_loss_clades.tsv	a = mL_routeless>=0.5, s = mL_sister>=0.5 (NaN -> absent); reliable = audited reliab != 'single'	src/fig2.py:panel_c
+fig2	c	data/genomics_results/mless_clades.tsv	per-clade verdicts for reliable clades without MetRS-L (ARTEFACT* = assembly artefact)	src/fig2.py:panel_c
+fig2	d	data/genomics/census_gtdb/metrsl_per_genome.tsv.gz	hq; final=='routeless' vs final in {bearing, bearing_rescued}; metrsl (relaxed call); isolate; family	src/fig2.py:panel_d
+fig2	d	data/genomics_tables/metrsl_gtdb_by_family.tsv	cross-check of per-family counts	src/fig2.py:panel_d
+fig2	d	data/genomics_results/isolate_audit.tsv	cultured route-less (audit tiers cultured_*): census MetRS-L call; with the study set: metrsl_uniform (uniform re-search), strain_cluster	src/fig2.py:panel_d
+fig2	d	data/genomics/census_gtdb/census_final.tsv.gz	family filter (incompleteness.py): hq; domain d__Bacteria; final; routes; ncbi_genome_category; checkm2_completeness; family	src/fig2.py:panel_d
+fig2	d	data/analysis/routeless_vs_incompleteness.tsv	reference for the incompleteness model (expected, obs_over_exp, fig2d_rule): must agree	src/fig2.py:panel_d
+fig2	d	data/analysis/routeless_vs_incompleteness_summary.json	reference for the incompleteness model (expected, obs_over_exp, fig2d_rule): must agree	src/fig2.py:panel_d
+fig2	e	data/genomics/census_gtdb/metrsl_per_genome.tsv.gz	hq; final in routeless/bearing/bearing_rescued; phylum; class; order; family; metrsl (relaxed call)	src/fig2.py:panel_e_tree
+fig2	e	cache/cor_tree/family_tree.nwk	derived by src/prep_cor_tree.py (GTDB r226 bac120 tree, census taxonomy; family MRCAs, monophyly, support)	src/fig2.py:panel_e_tree
+fig2	e	cache/cor_tree/families.tsv	derived by src/prep_cor_tree.py (GTDB r226 bac120 tree, census taxonomy; family MRCAs, monophyly, support)	src/fig2.py:panel_e_tree
+fig2	e	cache/cor_tree/summary.json	derived by src/prep_cor_tree.py (GTDB r226 bac120 tree, census taxonomy; family MRCAs, monophyly, support)	src/fig2.py:panel_e_tree
+fig2	f	cache/family_trees/f__UBA1242.nwk	f__UBA1242 species tree: GTDB r226 bac120 subtree at the family's node, pruned to HQ species representatives (prep_family_tree.py)	src/fig2.py:panel_conv
+fig2	f	cache/family_trees/f__UBA1242_tips.tsv	acc, genus, route (GatCAB / GlnRS / both / route-less / other), metrsl (per-genome call of Fig 2D)	src/fig2.py:panel_conv
+fig2	f	data/analysis/convergence_paths_clades.tsv	reliable loss clades (tier isolate/multi minus C001): sister_route, metrsl_pattern, family, genera	src/fig2.py:panel_conv
+fig2	f	data/genomics/scan/clade_members.tsv	clade_id, acc, side (clade): the route-less members placed on the tree	src/fig2.py:panel_conv
+fig2	f	data/analysis/metrsl_route_exclusivity_summary.json	MetRS-L by route class; family/genus-stratified MH OR, CMH, per-stratum sign tests; AsnRS (metrsl_route_exclusivity.py)	src/fig2.py:panel_conv
+fig2	f	data/analysis/route_mixing_summary.json	families/genera holding GatCAB-only and GlnRS-only species (route_mixing.py)	src/fig2.py:panel_conv
+fig2	f	data/analysis/convergence_metrsl_hosts_summary.json	MetRS-L gene tree: nearest MetRS-L outside each clade, host family/phylum (convergence_metrsl_hosts.py)	src/fig2.py:panel_conv
+fig2	g	data/genomics/interact/strain_annot/ncbi_dataset/data/GCF_000179635.2/genomic.gff	pRUMAL02 (NC_014825.1) genes and CDS products, positions 1-6000	src/fig3.py:panel_h_expr
+fig2	g	data/genomics/omics/quant/GCF_000179635.2	per-run pRUMAL02_1_6000.depth (every R. albus 7 run listed in ralbus_pRUMAL02_cotranscription.tsv bowtie2/samtools)	src/fig3.py:panel_h_expr
+fig2	g	data/omics_results/ralbus_pRUMAL02_cotranscription.tsv	read pairs spanning gltX>RS18740 and RS18740>MetRS-L (paired-end runs)	src/fig3.py:panel_h_expr
+fig2	g	data/omics_results/rnaseq_per_run.tsv	R. albus 7 runs: MetRSL_TPM, aaRS_median_TPM; summary ratios	src/fig3.py:panel_h_expr
+fig2	g	data/omics_results/rnaseq_summary.tsv	R. albus 7 runs: MetRSL_TPM, aaRS_median_TPM; summary ratios	src/fig3.py:panel_h_expr
+fig2	g	data/omics_results/rnaseq_robustness.tsv	row 'all 27 runs (study-centred)' x module aaRS_minus_gltX: rho_MetRSL_module, MetRSL_pct_all_expressed, partial_rho_given_gltX, partial_MetRSL_pct_all_expressed; 'leave out study *' rows (same module) for the range	src/fig3.py:panel_h_expr
+fig2	h	data/genomics/profile/metrsl/neighbourhood_domains.tsv	+-5 genes around MetRS-L in all route-less + a random sample of route-bearing carriers; Pfam-A domains per gene; offset 0 = MetRS-L itself	src/fig3.py:panel_f
+fig2	h	data/genomics/profile/metrsl/neighbourhood_by_domain.tsv	cross-check of the per-domain carrier fractions	src/fig3.py:panel_f
+fig2	h	data/genomics/census_gtdb/metrsl_per_genome.tsv.gz	canonical MetRS co-presence among HQ MetRS-L carriers (n_metrs > 0)	src/fig3.py:panel_f
+fig2	h	data/genomics/census_gtdb/metrsl/part_000.tsv	canonical MetRS = protein with TIGR00398 (score_metG) >= trusted cutoff 336.35 and score_M > score_L	src/fig3.py:panel_f
+fig2	h	data/genomics/census_gtdb/metrsl/part_001.tsv	canonical MetRS = protein with TIGR00398 (score_metG) >= trusted cutoff 336.35 and score_M > score_L	src/fig3.py:panel_f
+fig2	h	data/genomics/census_gtdb/metrsl/part_002.tsv	canonical MetRS = protein with TIGR00398 (score_metG) >= trusted cutoff 336.35 and score_M > score_L	src/fig3.py:panel_f
+fig2	h	data/genomics/census_gtdb/metrsl/part_003.tsv	canonical MetRS = protein with TIGR00398 (score_metG) >= trusted cutoff 336.35 and score_M > score_L	src/fig3.py:panel_f
+fig2	h	data/genomics/census_gtdb/metrsl/part_004.tsv	canonical MetRS = protein with TIGR00398 (score_metG) >= trusted cutoff 336.35 and score_M > score_L	src/fig3.py:panel_f
+fig2	h	data/genomics/census_gtdb/metrsl/part_005.tsv	canonical MetRS = protein with TIGR00398 (score_metG) >= trusted cutoff 336.35 and score_M > score_L	src/fig3.py:panel_f
+fig2	h	data/genomics/census_gtdb/metrsl/part_006.tsv	canonical MetRS = protein with TIGR00398 (score_metG) >= trusted cutoff 336.35 and score_M > score_L	src/fig3.py:panel_f
+fig2	h	data/genomics/census_gtdb/metrsl/part_007.tsv	canonical MetRS = protein with TIGR00398 (score_metG) >= trusted cutoff 336.35 and score_M > score_L	src/fig3.py:panel_f
+fig2	h	data/genomics/census_gtdb/metrsl/part_008.tsv	canonical MetRS = protein with TIGR00398 (score_metG) >= trusted cutoff 336.35 and score_M > score_L	src/fig3.py:panel_f
+fig2	h	data/genomics/census_gtdb/metrsl/part_009.tsv	canonical MetRS = protein with TIGR00398 (score_metG) >= trusted cutoff 336.35 and score_M > score_L	src/fig3.py:panel_f
+fig2	h	data/genomics_tables/rs18740_partner.tsv	section colocation_pm3: RS18740 homolog within +-3 genes of MetRS-L (k/n per group)	src/fig3.py:panel_f
+fig2	i	data/omics_results/metrsl_tbox_per_carrier.tsv	tbox in {self, opstart}; codon_K, codon_Kplus1, Met/Lys/Gln_frame_any, antiterminator_N, route (RF00230 cmsearch of the MetRS-L carriers)	src/fig3.py:panel_i
+fig2	i	data/omics_results/tbox_calib_specifier.tsv	canonical-aaRS T-box calibration: cognate codon at the specifier window (aa M row = canonical MetRS); antiterminator N	src/fig3.py:panel_i
+fig2	i	data/omics_results/tbox_calib_antiterminator_WC_all_discs.tsv	canonical-aaRS T-box calibration: cognate codon at the specifier window (aa M row = canonical MetRS); antiterminator N	src/fig3.py:panel_i

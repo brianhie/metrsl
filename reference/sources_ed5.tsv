@@ -1,0 +1,23 @@
+figure	panel	source	columns_filter	script
+ed5	a	data/omics_results/bfib_proteome_aars.tsv	B. fibrisolvens DSM 3071 pure-culture MaxLFQ (Morais et al. 2026 Nat Microbiol, Suppl. Table 6): log2LFQ of aaRS per condition; MetRS-L = SHI39295.1	src/ed1.py:panel_a
+ed5	a	data/omics_results/bfib_proteome_summary.tsv	B. fibrisolvens DSM 3071 pure-culture MaxLFQ (Morais et al. 2026 Nat Microbiol, Suppl. Table 6): log2LFQ of aaRS per condition; MetRS-L = SHI39295.1	src/ed1.py:panel_a
+ed5	a	data/omics_results/bfib_metrsl_replicates.tsv	per replicate: MetRS-L unique peptides (detected = > 0) per carbon source x fraction	src/ed1.py:panel_a
+ed5	b	data/genomics/census_gtdb/lysrs_per_genome.tsv.gz	per-genome LysRS calls (lysrs_inventory.py): LysRS_any (strict), LysRS_any_relaxed; hq, isolate (raw flag), domain, final, metrsl; route-bearing = final bearing or bearing_rescued; bacteria only	src/ed1.py:panel_b
+ed5	b	data/genomics_tables/lysrs_inventory.tsv	cross-check: the all-domain table reproduced from the per-genome calls	src/ed1.py:panel_b
+ed5	c	data/omics_results/rnaseq_summary.tsv	MetRSL_over_aaRS_median_median, MetRSL_TPM_min/max over aaRS median, n_runs, rho_MetRSL_aaRS_module, route_status (first 8 M spots per run, bowtie2, featureCounts, TPM)	src/ed1.py:panel_f
+ed5	d	data/omics_results/metatx_fvag_per_run.tsv	per-run and summary statistics (342 VMRC runs, PRJNA797778)	src/ed1.py:panel_fvag
+ed5	d	data/omics_results/metatx_fvag_summary.tsv	per-run and summary statistics (342 VMRC runs, PRJNA797778)	src/ed1.py:panel_fvag
+ed5	d	data/genomics/omics/refs/GCF_000159235.2/genes.tsv	featureCounts per run (F. vaginae CDS, competitive mapping to the 20-genome vaginal panel, MAPQ >= 10); per-gene TPM over non-pseudo CDS recomputed for the runs passing the read threshold	src/ed1.py:panel_fvag
+ed5	d	data/genomics/omics/metatx/vag/counts	featureCounts per run (F. vaginae CDS, competitive mapping to the 20-genome vaginal panel, MAPQ >= 10); per-gene TPM over non-pseudo CDS recomputed for the runs passing the read threshold	src/ed1.py:panel_fvag
+ed5	d	data/omics_results/rnaseq_summary.tsv	MetRS-L locus and reference assembly of F. vaginae DSM 15829	src/ed1.py:panel_fvag
+ed5	e	data/genomics_tables/rs18740_partner.tsv	RS18740 homolog: colocation within +-3 genes of MetRS-L by route|subtype; presence in HQ genomes by route|MetRS-L; loss-clade presence	src/ed1.py:panel_rs18740
+ed5	e	data/genomics/profile/rs18740/rs18740_per_genome.tsv.gz	presence rows: HQ genomes with a route call (final routeless | bearing | bearing_rescued) x MetRS-L; rs_any; bacteria only (census domain); the all-domain presence rows reproduced first	src/ed1.py:panel_rs18740
+ed5	e	data/genomics/census_gtdb/census_final.tsv.gz	presence rows: HQ genomes with a route call (final routeless | bearing | bearing_rescued) x MetRS-L; rs_any; bacteria only (census domain); the all-domain presence rows reproduced first	src/ed1.py:panel_rs18740
+ed5	e	data/genomics/profile/rs18740/loss_clade_test.tsv	loss-clade sign test for the RS18740 homolog (clade+/sister− vs clade−/sister+; rs18740_partner.py)	src/ed1.py:panel_rs18740
+ed5	e	data/genomics/profile/rs18740/loss_clades.tsv	per-clade RS18740 presence (rs_routeless, rs_sister >= 0.5); reliable = audited tier (cultured isolate or >= 2 route-less genomes)	src/ed1.py:panel_rs18740
+ed5	e	data/genomics_results/isolate_audit.tsv	per-clade RS18740 presence (rs_routeless, rs_sister >= 0.5); reliable = audited tier (cultured isolate or >= 2 route-less genomes)	src/ed1.py:panel_rs18740
+ed5	f	data/omics_results/metrsl_tbox_per_carrier.tsv	tbox in {self, opstart}; codon_K, codon_Kplus1, Met/Lys/Gln_frame_any, antiterminator_N, route (RF00230 cmsearch of the MetRS-L carriers)	src/fig3.py:panel_i
+ed5	f	data/omics_results/tbox_calib_specifier.tsv	canonical-aaRS T-box calibration: cognate codon at the specifier window (aa M row = canonical MetRS); antiterminator N	src/fig3.py:panel_i
+ed5	f	data/omics_results/tbox_calib_antiterminator_WC_all_discs.tsv	canonical-aaRS T-box calibration: cognate codon at the specifier window (aa M row = canonical MetRS); antiterminator N	src/fig3.py:panel_i
+ed5	g	data/omics_results/metrsl_tbox_per_carrier.tsv	tbox in {self, opstart}; codon_K, codon_Kplus1, Met/Lys/Gln_frame_any, antiterminator_N, route (RF00230 cmsearch of the MetRS-L carriers)	src/fig3.py:panel_i
+ed5	g	data/omics_results/tbox_lys_pattern_test.tsv	rows 'canonical LysRS T-boxes' and 'MetRS-L T-box rows (incl. operon-start windows)'; columns n, CAA_at_K, AAA_or_AAG_at_K	src/fig3.py:panel_i

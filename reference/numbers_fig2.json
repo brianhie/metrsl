@@ -1,0 +1,1581 @@
+{
+ "a": {
+  "reliable_clades": 59,
+  "single_clades": 265,
+  "reliable_clades_raw_flag": 60
+ },
+ "b": {
+  "reliable_clades": 59,
+  "reliable_clades_raw_flag": 60,
+  "dropped_clades": [
+   {
+    "clade_id": "C001",
+    "example": "GCF_002464935.1",
+    "family": "f__Vibrionaceae",
+    "genera": "Enterovibrio"
+   }
+  ],
+  "n_families_total": 560895,
+  "n_tested": 66942,
+  "union_rank1_all_variants": true,
+  "lost_control_families_raw_flag": {
+   "GatA": [
+    0,
+    35
+   ],
+   "GatB": [
+    0,
+    33
+   ],
+   "GlnRS": [
+    0,
+    27
+   ]
+  },
+  "n_tested_raw_flag": 68425,
+  "controls_raw_flag": {
+   "GatA": {
+    "n10": 0,
+    "n01": 37
+   },
+   "GatB": {
+    "n10": 0,
+    "n01": 35
+   },
+   "GatC": {
+    "n10": 0,
+    "n01": 27
+   },
+   "GlnRS": {
+    "n10": 0,
+    "n01": 28
+   },
+   "AsnA": {
+    "n10": 13,
+    "n01": 4
+   },
+   "MetRS-L (label)": {
+    "n10": 29,
+    "n01": 0
+   }
+  },
+  "sensitivity": {
+   "30% t50": {
+    "n10": 29,
+    "n01": 0,
+    "p": 3.725290298461914e-09,
+    "better": 0,
+    "n_clades": 59
+   },
+   "30% t1g": {
+    "n10": 22,
+    "n01": 0,
+    "p": 4.76837158203125e-07,
+    "better": 0,
+    "n_clades": 59
+   },
+   "30% t80": {
+    "n10": 27,
+    "n01": 1,
+    "p": 2.1606683731079102e-07,
+    "better": 0,
+    "n_clades": 59
+   },
+   "30% t50, genome-size-matched sisters": {
+    "n10": 29,
+    "n01": 0,
+    "p": 3.725290298461914e-09,
+    "better": 0,
+    "n_clades": 59
+   },
+   "50% t50": {
+    "n10": 29,
+    "n01": 0,
+    "p": 3.725290298461914e-09,
+    "better": 0,
+    "n_clades": 59
+   },
+   "50% t1g": {
+    "n10": 22,
+    "n01": 0,
+    "p": 4.76837158203125e-07,
+    "better": 0,
+    "n_clades": 59
+   },
+   "50% t80": {
+    "n10": 29,
+    "n01": 1,
+    "p": 5.774199962615967e-08,
+    "better": 0,
+    "n_clades": 59
+   },
+   "50% t50, genome-size-matched sisters": {
+    "n10": 29,
+    "n01": 0,
+    "p": 3.725290298461914e-09,
+    "better": 0,
+    "n_clades": 59
+   },
+   "single-MAG tier t50": {
+    "n10": 32,
+    "n01": 3,
+    "p": 4.176981747150421e-07,
+    "better": 0,
+    "n_clades": 265
+   },
+   "single-MAG tier t1g": {
+    "n10": 26,
+    "n01": 3,
+    "p": 1.5236437320709229e-05,
+    "better": 0,
+    "n_clades": 265
+   },
+   "single-MAG tier t80": {
+    "n10": 38,
+    "n01": 3,
+    "p": 1.0479197953827679e-08,
+    "better": 0,
+    "n_clades": 265
+   },
+   "single-MAG tier t50, genome-size-matched sisters": {
+    "n10": 33,
+    "n01": 3,
+    "p": 2.2721360437572002e-07,
+    "better": 0,
+    "n_clades": 265
+   },
+   "30% n_MetRS-L_families": 5,
+   "50% n_MetRS-L_families": 11,
+   "as-clustered 30%": {
+    "q": 0.06384086608886719,
+    "rank_gained": 1
+   },
+   "as-clustered 50%": {
+    "rank_gained": 3,
+    "n10": 15,
+    "n01": 2
+   },
+   "collapsed to GTDB families": {
+    "plus": 11,
+    "minus": 0,
+    "p": 0.000977,
+    "rank_gained": 1,
+    "units": 16,
+    "units_raw": 17,
+    "carried_over": true
+   }
+  },
+  "subfamily_rank_gained": {
+   "384673": 3,
+   "410219": 1
+  },
+  "lost_control_families": {
+   "GatA": [
+    0,
+    35
+   ],
+   "GatB": [
+    0,
+    33
+   ],
+   "GlnRS": [
+    0,
+    26
+   ]
+  },
+  "metrsl_union": {
+   "n10": 29,
+   "n11": 27,
+   "n01": 0,
+   "n00": 3,
+   "p": 3.725290298461914e-09
+  },
+  "metrsl_subfamilies": {
+   "384673": [
+    11,
+    0,
+    0.0009765625
+   ],
+   "410219": [
+    19,
+    0,
+    3.814697265625e-06
+   ]
+  },
+  "subfamily_split": {
+   "KASSS": {
+    "fam": 410219,
+    "n10": 19,
+    "n01": 0,
+    "rank_gained": 1
+   },
+   "KMSKS": {
+    "fam": 384673,
+    "n10": 11,
+    "n01": 0,
+    "rank_gained": 3
+   }
+  },
+  "non_metrsl_gained_with_p_le_metrsl": 0,
+  "best_other_gained": {
+   "fam": 119821,
+   "n10": 17,
+   "n01": 1,
+   "p": 0.00014495849609375,
+   "name": "AlkD-like DNA alkylation repair"
+  },
+  "controls": {
+   "GatA": {
+    "n10": 0,
+    "n01": 37,
+    "p": 1.4551915228366852e-11
+   },
+   "GatB": {
+    "n10": 0,
+    "n01": 35,
+    "p": 5.820766091346741e-11
+   },
+   "GatC": {
+    "n10": 0,
+    "n01": 27,
+    "p": 1.4901161193847656e-08
+   },
+   "GlnRS": {
+    "n10": 0,
+    "n01": 27,
+    "p": 1.4901161193847656e-08
+   },
+   "AsnA": {
+    "n10": 13,
+    "n01": 4,
+    "p": 0.049041748046875
+   },
+   "MetRS-L (label)": {
+    "n10": 29,
+    "n01": 0,
+    "p": 3.725290298461914e-09
+   }
+  }
+ },
+ "c": {
+  "two_by_two": {
+   "reliable loss clades": {
+    "pm": 29,
+    "pp": 27,
+    "mp": 0,
+    "mm": 3,
+    "n": 59,
+    "sign_p": 3.725290298461914e-09
+   },
+   "single-MAG clades": {
+    "pm": 32,
+    "pp": 49,
+    "mp": 3,
+    "mm": 181,
+    "n": 265,
+    "sign_p": 4.176981747150421e-07
+   }
+  },
+  "two_by_two_raw_flag": {
+   "pm": 29,
+   "pp": 27,
+   "mp": 0,
+   "mm": 4
+  },
+  "reliable_without_MetRSL": [
+   {
+    "family": "f__Muribaculaceae",
+    "name": "Muribaculaceae (Lepagella)",
+    "verdict": "UNRESOLVED",
+    "artefact": false
+   },
+   {
+    "family": "f__Paludibacteraceae",
+    "name": "Paludibacteraceae (Colicola)",
+    "verdict": "ARTEFACT",
+    "artefact": true
+   },
+   {
+    "family": "f__UBA3072",
+    "name": "UBA3072 (WOR-3)",
+    "verdict": "ARTEFACT for E29-bin14",
+    "artefact": true
+   }
+  ],
+  "carry_excluding_artefacts": [
+   56,
+   57
+  ],
+  "two_by_two_single_raw_flag": {
+   "pm": 32,
+   "pp": 49,
+   "mp": 3,
+   "mm": 180
+  }
+ },
+ "d": {
+  "unresolved_HQ_bacteria": {
+   "unknown_control_failed": 101,
+   "unknown_not_verified": 2
+  },
+  "HQ_bacteria": 88303,
+  "all": {
+   "routeless": [
+    343,
+    546
+   ],
+   "bearing": [
+    1623,
+    87654
+   ],
+   "OR": 89.6,
+   "fisher_p": 0.0
+  },
+  "isolates": {
+   "routeless": [
+    37,
+    38
+   ],
+   "bearing": [
+    346,
+    32107
+   ]
+  },
+  "cultured_routeless": {
+   "census": [
+    37,
+    37
+   ],
+   "genomes": [
+    61,
+    61
+   ],
+   "strains": [
+    54,
+    54
+   ],
+   "study_set": 47
+  },
+  "family_rule": {
+   "min_routeless_HQ": 8,
+   "observed_gt_expected": true,
+   "n_families_ge_min": 11,
+   "n_families": 5
+  },
+  "incompleteness": {
+   "Ruminococcaceae": {
+    "routeless": 97,
+    "routeless_metrsl": 88,
+    "expected": 21.387067610000003,
+    "obs_over_exp": 4.5354511319095225,
+    "shown": true
+   },
+   "Bacteriovoracaceae": {
+    "routeless": 71,
+    "routeless_metrsl": 66,
+    "expected": 3.495903360000001,
+    "obs_over_exp": 20.309485900662878,
+    "shown": true
+   },
+   "UBA1242": {
+    "routeless": 57,
+    "routeless_metrsl": 53,
+    "expected": 9.44838545,
+    "obs_over_exp": 6.032776742824352,
+    "shown": true
+   },
+   "Atopobiaceae": {
+    "routeless": 55,
+    "routeless_metrsl": 53,
+    "expected": 4.338099999999999,
+    "obs_over_exp": 12.678361494663566,
+    "shown": true
+   },
+   "Erysipelotrichaceae": {
+    "routeless": 22,
+    "routeless_metrsl": 21,
+    "expected": 7.21209521,
+    "obs_over_exp": 3.050431165896935,
+    "shown": true
+   },
+   "Lachnospiraceae": {
+    "routeless": 26,
+    "routeless_metrsl": 19,
+    "expected": 27.89234443,
+    "obs_over_exp": 0.9321554186759338,
+    "shown": false
+   },
+   "Oscillospiraceae": {
+    "routeless": 12,
+    "routeless_metrsl": 0,
+    "expected": 22.81229459,
+    "obs_over_exp": 0.5260321337977251,
+    "shown": false
+   },
+   "UBA660": {
+    "routeless": 10,
+    "routeless_metrsl": 0,
+    "expected": 47.666199999999996,
+    "obs_over_exp": 0.2097922637004838,
+    "shown": false
+   },
+   "Acutalibacteraceae": {
+    "routeless": 9,
+    "routeless_metrsl": 5,
+    "expected": 13.02042862,
+    "obs_over_exp": 0.6912214845351228,
+    "shown": false
+   },
+   "Muribaculaceae": {
+    "routeless": 9,
+    "routeless_metrsl": 0,
+    "expected": 13.334400000000002,
+    "obs_over_exp": 0.6749460043196543,
+    "shown": false
+   },
+   "CAG-272": {
+    "routeless": 8,
+    "routeless_metrsl": 3,
+    "expected": 9.02915131,
+    "obs_over_exp": 0.8860190426911785,
+    "shown": false
+   }
+  },
+  "dropped_families": [
+   {
+    "family": "Lachnospiraceae",
+    "routeless": 26,
+    "routeless_metrsl": 19,
+    "expected": 27.89234443,
+    "obs_over_exp": 0.9321554186759338
+   },
+   {
+    "family": "Oscillospiraceae",
+    "routeless": 12,
+    "routeless_metrsl": 0,
+    "expected": 22.81229459,
+    "obs_over_exp": 0.5260321337977251
+   },
+   {
+    "family": "UBA660",
+    "routeless": 10,
+    "routeless_metrsl": 0,
+    "expected": 47.666199999999996,
+    "obs_over_exp": 0.2097922637004838
+   },
+   {
+    "family": "Acutalibacteraceae",
+    "routeless": 9,
+    "routeless_metrsl": 5,
+    "expected": 13.02042862,
+    "obs_over_exp": 0.6912214845351228
+   },
+   {
+    "family": "Muribaculaceae",
+    "routeless": 9,
+    "routeless_metrsl": 0,
+    "expected": 13.334400000000002,
+    "obs_over_exp": 0.6749460043196543
+   },
+   {
+    "family": "CAG-272",
+    "routeless": 8,
+    "routeless_metrsl": 3,
+    "expected": 9.02915131,
+    "obs_over_exp": 0.8860190426911785
+   }
+  ],
+  "families": {
+   "f__Ruminococcaceae": [
+    88,
+    97,
+    152,
+    645
+   ],
+   "f__Bacteriovoracaceae": [
+    66,
+    71,
+    2,
+    31
+   ],
+   "f__UBA1242": [
+    53,
+    57,
+    59,
+    231
+   ],
+   "f__Atopobiaceae": [
+    53,
+    55,
+    111,
+    115
+   ],
+   "f__Erysipelotrichaceae": [
+    21,
+    22,
+    0,
+    233
+   ]
+  },
+  "dots_offset_vertically": [
+   "Atopobiaceae"
+  ]
+ },
+ "e": {
+  "rows": [
+   {
+    "group": "Other Actinomycetota",
+    "kind": "outgroup",
+    "bearing": [
+     0,
+     10595
+    ],
+    "routeless": [
+     0,
+     2
+    ],
+    "families": null
+   },
+   {
+    "group": "Coriobacteriaceae",
+    "kind": "family",
+    "bearing": [
+     694,
+     725
+    ],
+    "routeless": [
+     0,
+     0
+    ],
+    "families": null
+   },
+   {
+    "group": "Atopobiaceae",
+    "kind": "family",
+    "bearing": [
+     111,
+     115
+    ],
+    "routeless": [
+     53,
+     55
+    ],
+    "families": null
+   },
+   {
+    "group": "UMGS124",
+    "kind": "family",
+    "bearing": [
+     8,
+     8
+    ],
+    "routeless": [
+     2,
+     2
+    ],
+    "families": null
+   },
+   {
+    "group": "JAEZZM01",
+    "kind": "family",
+    "bearing": [
+     3,
+     3
+    ],
+    "routeless": [
+     0,
+     0
+    ],
+    "families": null
+   },
+   {
+    "group": "JAEZXW01",
+    "kind": "family",
+    "bearing": [
+     0,
+     0
+    ],
+    "routeless": [
+     0,
+     0
+    ],
+    "families": null
+   },
+   {
+    "group": "Eggerthellaceae",
+    "kind": "family",
+    "bearing": [
+     188,
+     192
+    ],
+    "routeless": [
+     1,
+     1
+    ],
+    "families": null
+   },
+   {
+    "group": "UBA8131",
+    "kind": "family",
+    "bearing": [
+     4,
+     4
+    ],
+    "routeless": [
+     0,
+     0
+    ],
+    "families": null
+   },
+   {
+    "group": "CADBOM01",
+    "kind": "family",
+    "bearing": [
+     4,
+     4
+    ],
+    "routeless": [
+     0,
+     0
+    ],
+    "families": null
+   },
+   {
+    "group": "RUG844",
+    "kind": "family",
+    "bearing": [
+     1,
+     1
+    ],
+    "routeless": [
+     0,
+     0
+    ],
+    "families": null
+   },
+   {
+    "group": "RUG033",
+    "kind": "family",
+    "bearing": [
+     1,
+     1
+    ],
+    "routeless": [
+     0,
+     0
+    ],
+    "families": null
+   },
+   {
+    "group": "QAMH01",
+    "kind": "family",
+    "bearing": [
+     15,
+     16
+    ],
+    "routeless": [
+     0,
+     0
+    ],
+    "families": null
+   },
+   {
+    "group": "Anaerosomatales",
+    "kind": "order",
+    "bearing": [
+     0,
+     71
+    ],
+    "routeless": [
+     0,
+     0
+    ],
+    "families": 19
+   },
+   {
+    "group": "WRKU01",
+    "kind": "order",
+    "bearing": [
+     1,
+     6
+    ],
+    "routeless": [
+     0,
+     0
+    ],
+    "families": 3
+   },
+   {
+    "group": "Bacillota (all families)",
+    "kind": "legend",
+    "bearing": [
+     498,
+     15423
+    ],
+    "routeless": [
+     212,
+     293
+    ],
+    "families": null
+   }
+  ],
+  "order_families": {
+   "Anaerosomatales": [
+    {
+     "family": "Anaerosomataceae",
+     "bearing": [
+      0,
+      29
+     ],
+     "routeless": [
+      0,
+      0
+     ]
+    },
+    {
+     "family": "PALSA-660",
+     "bearing": [
+      0,
+      6
+     ],
+     "routeless": [
+      0,
+      0
+     ]
+    },
+    {
+     "family": "JBAZZO01",
+     "bearing": [
+      0,
+      1
+     ],
+     "routeless": [
+      0,
+      0
+     ]
+    },
+    {
+     "family": "JAJZPX01",
+     "bearing": [
+      0,
+      1
+     ],
+     "routeless": [
+      0,
+      0
+     ]
+    },
+    {
+     "family": "JAUVQN01",
+     "bearing": [
+      0,
+      0
+     ],
+     "routeless": [
+      0,
+      0
+     ]
+    },
+    {
+     "family": "D1FN1-002",
+     "bearing": [
+      0,
+      2
+     ],
+     "routeless": [
+      0,
+      0
+     ]
+    },
+    {
+     "family": "JBBILP01",
+     "bearing": [
+      0,
+      0
+     ],
+     "routeless": [
+      0,
+      0
+     ]
+    },
+    {
+     "family": "Kmv31",
+     "bearing": [
+      0,
+      1
+     ],
+     "routeless": [
+      0,
+      0
+     ]
+    },
+    {
+     "family": "UBA912",
+     "bearing": [
+      0,
+      2
+     ],
+     "routeless": [
+      0,
+      0
+     ]
+    },
+    {
+     "family": "JAHIQC01",
+     "bearing": [
+      0,
+      0
+     ],
+     "routeless": [
+      0,
+      0
+     ]
+    },
+    {
+     "family": "CAMTYE01",
+     "bearing": [
+      0,
+      0
+     ],
+     "routeless": [
+      0,
+      0
+     ]
+    },
+    {
+     "family": "JAGXFU01",
+     "bearing": [
+      0,
+      1
+     ],
+     "routeless": [
+      0,
+      0
+     ]
+    },
+    {
+     "family": "JAENZW01",
+     "bearing": [
+      0,
+      2
+     ],
+     "routeless": [
+      0,
+      0
+     ]
+    },
+    {
+     "family": "JAUXNU01",
+     "bearing": [
+      0,
+      1
+     ],
+     "routeless": [
+      0,
+      0
+     ]
+    },
+    {
+     "family": "SLCP01",
+     "bearing": [
+      0,
+      9
+     ],
+     "routeless": [
+      0,
+      0
+     ]
+    },
+    {
+     "family": "UBA3086",
+     "bearing": [
+      0,
+      1
+     ],
+     "routeless": [
+      0,
+      0
+     ]
+    },
+    {
+     "family": "PHET01",
+     "bearing": [
+      0,
+      9
+     ],
+     "routeless": [
+      0,
+      0
+     ]
+    },
+    {
+     "family": "JAAXUF01",
+     "bearing": [
+      0,
+      6
+     ],
+     "routeless": [
+      0,
+      0
+     ]
+    },
+    {
+     "family": "JACRBU01",
+     "bearing": [
+      0,
+      0
+     ],
+     "routeless": [
+      0,
+      0
+     ]
+    }
+   ],
+   "WRKU01": [
+    {
+     "family": "WQUG01",
+     "bearing": [
+      1,
+      3
+     ],
+     "routeless": [
+      0,
+      0
+     ]
+    },
+    {
+     "family": "WRKU01",
+     "bearing": [
+      0,
+      1
+     ],
+     "routeless": [
+      0,
+      0
+     ]
+    },
+    {
+     "family": "JAENWW01",
+     "bearing": [
+      0,
+      2
+     ],
+     "routeless": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "pooled": {
+   "coriobacteriales": {
+    "bearing": [
+     1029,
+     1069
+    ],
+    "routeless": [
+     56,
+     58
+    ]
+   },
+   "other_orders": {
+    "bearing": [
+     1,
+     77
+    ],
+    "routeless": [
+     0,
+     0
+    ]
+   },
+   "other_actinomycetota": {
+    "bearing": [
+     0,
+     10595
+    ],
+    "routeless": [
+     0,
+     2
+    ]
+   },
+   "coriobacteriales_small_families": {
+    "bearing": [
+     13,
+     13
+    ],
+    "routeless": [
+     0,
+     0
+    ]
+   }
+  },
+  "clade": {
+   "metrsl_families": [
+    "Coriobacteriaceae",
+    "Eggerthellaceae",
+    "Atopobiaceae",
+    "QAMH01",
+    "UMGS124"
+   ],
+   "mrca": "100:o__Coriobacteriales",
+   "mrca_species": 1735,
+   "exclusive": false,
+   "other_families": {
+    "UBA8131": 34,
+    "CADBOM01": 6,
+    "RUG844": 3,
+    "JAEZZM01": 3,
+    "RUG033": 2,
+    "JAEZXW01": 1
+   },
+   "support": 100.0,
+   "outgroup_species": 133,
+   "outgroup_classes": 9,
+   "outgroup_support": 61.0,
+   "class_species": 1848,
+   "families": 33
+  },
+  "support_threshold": 95
+ },
+ "f": {
+  "family": {
+   "name": "UBA1242",
+   "n_species": 291,
+   "route_metrsl": {
+    "GlnRS": [
+     93,
+     1
+    ],
+    "GatCAB": [
+     81,
+     58
+    ],
+    "both": [
+     57,
+     0
+    ],
+    "route-less": [
+     57,
+     53
+    ],
+    "other": [
+     3,
+     2
+    ]
+   },
+   "n_loss_clades": 38
+  },
+  "reliable_in_family": [
+   {
+    "clade": "C249",
+    "genus": "Caccovivens",
+    "sister_route": "GatCAB",
+    "pattern": "clade+/sister+",
+    "first": 0,
+    "last": 1
+   },
+   {
+    "clade": "C257",
+    "genus": "Caccovivens",
+    "sister_route": "GlnRS",
+    "pattern": "clade+/sister-",
+    "first": 29,
+    "last": 31
+   },
+   {
+    "clade": "C259",
+    "genus": "Caccovivens",
+    "sister_route": "GlnRS",
+    "pattern": "clade+/sister-",
+    "first": 35,
+    "last": 36
+   },
+   {
+    "clade": "C261",
+    "genus": "Caccovivens",
+    "sister_route": "GlnRS",
+    "pattern": "clade+/sister-",
+    "first": 39,
+    "last": 40
+   },
+   {
+    "clade": "C263",
+    "genus": "Caccovivens",
+    "sister_route": "GatCAB",
+    "pattern": "clade+/sister+",
+    "first": 44,
+    "last": 50
+   },
+   {
+    "clade": "C264",
+    "genus": "Caccovivens",
+    "sister_route": "GatCAB",
+    "pattern": "clade+/sister+",
+    "first": 57,
+    "last": 58
+   },
+   {
+    "clade": "C267",
+    "genus": "Onthoplasma",
+    "sister_route": "GlnRS",
+    "pattern": "clade+/sister-",
+    "first": 135,
+    "last": 136
+   },
+   {
+    "clade": "C271",
+    "genus": "Onthoplasma",
+    "sister_route": "GatCAB",
+    "pattern": "clade+/sister+",
+    "first": 153,
+    "last": 155
+   },
+   {
+    "clade": "C274",
+    "genus": "UBA7862",
+    "sister_route": "GlnRS",
+    "pattern": "clade+/sister-",
+    "first": 183,
+    "last": 185
+   },
+   {
+    "clade": "C283",
+    "genus": "CALVJJ01;CALWPI01",
+    "sister_route": "GatCAB",
+    "pattern": "clade+/sister+",
+    "first": 216,
+    "last": 218
+   }
+  ],
+  "genera_bracketed": {
+   "Caccovivens": {
+    "n_species": 93,
+    "reliable_by_sister_route": {
+     "GatCAB": 3,
+     "GlnRS": 3
+    }
+   },
+   "Onthoplasma": {
+    "n_species": 28,
+    "reliable_by_sister_route": {
+     "GlnRS": 1,
+     "GatCAB": 1
+    }
+   }
+  },
+  "reliable_by_route_pattern": {
+   "GatCAB": {
+    "clade+/sister+": 27,
+    "clade+/sister-": 5,
+    "clade-/sister-": 0
+   },
+   "GlnRS": {
+    "clade+/sister+": 0,
+    "clade+/sister-": 20,
+    "clade-/sister-": 3
+   },
+   "both": {
+    "clade+/sister+": 0,
+    "clade+/sister-": 4,
+    "clade-/sister-": 0
+   }
+  },
+  "reliable_n": 59,
+  "reliable_phyla_families": [
+   7,
+   16
+  ],
+  "exclusivity": {
+   "n_genomes": 87617,
+   "by_route": {
+    "GatCAB": [
+     1464,
+     43965
+    ],
+    "GlnRS": [
+     37,
+     12023
+    ],
+    "both": [
+     118,
+     31629
+    ]
+   },
+   "family": {
+    "n_strata": 51,
+    "pooled_table": [
+     [
+      133,
+      5012
+     ],
+     [
+      1081,
+      811
+     ]
+    ],
+    "pooled_frac_glnrs": 0.02585034013605442,
+    "pooled_frac_gatcab_only": 0.571353065539112,
+    "mh_or": 0.05313422151558224,
+    "cmh_chi2": 590.505130691384,
+    "cmh_p": 1.9455211287836833e-130,
+    "sign": {
+     "all": {
+      "higher_gatcab_only": 48,
+      "higher_glnrs": 3,
+      "tied": 0,
+      "p": 1.9674928353197174e-11
+     },
+     "ge3": {
+      "higher_gatcab_only": 26,
+      "higher_glnrs": 1,
+      "tied": 0,
+      "p": 4.172325134277344e-07
+     }
+    }
+   },
+   "genus": {
+    "n_strata": 57,
+    "pooled_table": [
+     [
+      87,
+      615
+     ],
+     [
+      853,
+      62
+     ]
+    ],
+    "pooled_frac_glnrs": 0.12393162393162394,
+    "pooled_frac_gatcab_only": 0.9322404371584699,
+    "mh_or": 0.03954401771088917,
+    "cmh_chi2": 306.5382364630733,
+    "cmh_p": 1.2398240084386138e-68,
+    "sign": {
+     "all": {
+      "higher_gatcab_only": 51,
+      "higher_glnrs": 5,
+      "tied": 1,
+      "p": 1.170292474039769e-10
+     },
+     "ge3": {
+      "higher_gatcab_only": 16,
+      "higher_glnrs": 1,
+      "tied": 0,
+      "p": 0.000274658203125
+     }
+    }
+   },
+   "asnrs_in_gatcab_only": {
+    "metrsl": [
+     1105,
+     1464
+    ],
+    "no_metrsl": [
+     12432,
+     42501
+    ]
+   },
+   "asnrs_in_routeless": {
+    "metrsl": [
+     339,
+     343
+    ],
+    "no_metrsl": [
+     187,
+     203
+    ]
+   }
+  },
+  "route_mixing": {
+   "family": {
+    "min5": {
+     "n_taxa": 1627,
+     "GatCAB_and_GlnRS_only": 169,
+     "GatCAB_and_GlnRS_only_ge2": 85,
+     "with_routeless": 90,
+     "mixed_ge2_with_routeless": 33
+    },
+    "min10": {
+     "n_taxa": 1010,
+     "GatCAB_and_GlnRS_only": 153,
+     "GatCAB_and_GlnRS_only_ge2": 79,
+     "with_routeless": 81,
+     "mixed_ge2_with_routeless": 33
+    }
+   },
+   "genus": {
+    "min5": {
+     "n_taxa": 3511,
+     "GatCAB_and_GlnRS_only": 99,
+     "GatCAB_and_GlnRS_only_ge2": 21,
+     "with_routeless": 106,
+     "mixed_ge2_with_routeless": 8
+    },
+    "min10": {
+     "n_taxa": 1554,
+     "GatCAB_and_GlnRS_only": 80,
+     "GatCAB_and_GlnRS_only_ge2": 18,
+     "with_routeless": 83,
+     "mixed_ge2_with_routeless": 8
+    }
+   },
+   "route_classes": {
+    "GatCAB": 43965,
+    "both": 31629,
+    "GlnRS": 12023,
+    "routeless": 546,
+    "other": 140
+   }
+  },
+  "gene_tree_hosts": {
+   "n_tips": 3058,
+   "nn_same_family": 0.942,
+   "nn_same_phylum": 0.978,
+   "reliable": {
+    "n": 56,
+    "nearest_category": {
+     "same family": 53,
+     "unassigned": 1,
+     "same phylum": 1,
+     "other phylum": 1
+    },
+    "by_path": {
+     "GatCAB|clade+/sister+": {
+      "same family": 27
+     },
+     "GatCAB|clade+/sister-": {
+      "same family": 5
+     },
+     "GlnRS|clade+/sister-": {
+      "same family": 18,
+      "unassigned": 1,
+      "other phylum": 1
+     },
+     "both|clade+/sister-": {
+      "same phylum": 1,
+      "same family": 3
+     }
+    },
+    "nearest_is_sister": 5
+   },
+   "single": {
+    "n": 81,
+    "nearest_category": {
+     "same family": 75,
+     "other phylum": 2,
+     "same phylum": 4
+    }
+   }
+  },
+  "sister_route_agreement": {
+   "median": 1.0,
+   "below_1": 10
+  },
+  "subtype": {
+   "KMSKS": 11,
+   "KASSS+KMSKS": 1,
+   "none": 3,
+   "KASSS": 44
+  }
+ },
+ "g": {
+  "operon": {
+   "n_runs": 27,
+   "n_PE": 21,
+   "n_gltX_genome": 1,
+   "span_gltX_RS18740": [
+    45,
+    235
+   ],
+   "span_RS18740_MetRSL": [
+    18,
+    120
+   ],
+   "genes": {
+    "gltX": [
+     131,
+     1789,
+     "+"
+    ],
+    "RS18740": [
+     1883,
+     2398,
+     "+"
+    ],
+    "MetRS-L": [
+     2459,
+     4468,
+     "+"
+    ],
+    "RS18750": [
+     4545,
+     5240,
+     "-"
+    ],
+    "RS18755": [
+     5179,
+     5505,
+     "-"
+    ],
+    "RS18760": [
+     5483,
+     6352,
+     "-"
+    ]
+   }
+  },
+  "expression": {
+   "n_runs": 27,
+   "ratio_median": 0.59,
+   "over_gltX": 1.05,
+   "rho": {
+    "definition": "Spearman rho; log TPM centred within study; aaRS module without gltX",
+    "rho": 0.799,
+    "pct_all_expressed": 98.8,
+    "n_module_genes": 19,
+    "aaRS_LOO_median": 0.41,
+    "partial_given_gltX": 0.562,
+    "partial_pct_all_expressed": 94.4,
+    "loo_study": [
+     0.633,
+     0.851
+    ],
+    "n_loo": 3,
+    "n_studies": 3,
+    "n_expressed_genes": 3777,
+    "bioproject_centred_all_aaRS": 0.803,
+    "n_BioProjects": 5
+   }
+  }
+ },
+ "h": {
+  "canonical_MetRS_variants": {
+   "TIGR00398_TC": [
+    1935,
+    1973
+   ],
+   "n_metrs_scoreM400": [
+    1830,
+    1973
+   ]
+  },
+  "flanks": {
+   "GluRS (tRNA-synt_1c)": [
+    104,
+    343,
+    20,
+    400
+   ],
+   "QueA": [
+    47,
+    343,
+    137,
+    400
+   ],
+   "QueH": [
+    42,
+    343,
+    183,
+    400
+   ],
+   "GNAT": [
+    16,
+    343,
+    43,
+    400
+   ],
+   "cupin (Cupin_2)": [
+    6,
+    343,
+    1,
+    400
+   ],
+   "Lys N6-hydroxylase": [
+    0,
+    343,
+    0,
+    400
+   ]
+  },
+  "cupin_fusion": [
+   0,
+   743
+  ],
+  "canonical_MetRS_copresence": [
+   1935,
+   1973
+  ],
+  "rs18740_colocation": [
+   2,
+   1966
+  ],
+  "hq_carriers": {
+   "all": 1973,
+   "with_route_call": 1966,
+   "without_route_call": 7
+  }
+ },
+ "i": {
+  "n_carriers": 3063,
+  "n_tbox": 221,
+  "n_tbox_by_kind": {
+   "self": 219,
+   "opstart": 2
+  },
+  "groups": {
+   "route-bearing HQ": {
+    "n": 137,
+    "codon_K": {
+     "CAA": 112,
+     "CAG": 23,
+     "other": 2
+    },
+    "Lys_K1": 112,
+    "Met_any": 0,
+    "antiN": {
+     "T": 73,
+     "C": 64
+    }
+   },
+   "route-less HQ": {
+    "n": 9,
+    "codon_K": {
+     "CAA": 4,
+     "GAC": 3,
+     "CAG": 2
+    },
+    "Lys_K1": 4,
+    "Met_any": 0,
+    "antiN": {
+     "C": 7,
+     "T": 2
+    }
+   },
+   "not HQ": {
+    "n": 75,
+    "codon_K": {
+     "CAA": 53,
+     "CAG": 17,
+     "other": 3,
+     "GAC": 2
+    },
+    "Lys_K1": 53,
+    "Met_any": 0,
+    "antiN": {
+     "T": 42,
+     "C": 33
+    }
+   }
+  },
+  "Met_frame_any": 0,
+  "Lys_frame_any": 169,
+  "calibration": {
+   "specifier_heldout": 0.9093,
+   "Q_class_n": 1,
+   "MetRS_AUG": [
+    417,
+    571
+   ]
+  }
+ }
+}

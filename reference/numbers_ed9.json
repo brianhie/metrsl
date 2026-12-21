@@ -1,0 +1,202 @@
+{
+ "a": {
+  "late_spot_median_rel_density_42C": {
+   "0.002pct_Ara rep1": 0.064,
+   "0.002pct_Ara rep2": 0.026,
+   "0.02pct_Ara rep1": 0.034,
+   "0.02pct_Ara rep2": 0.017,
+   "0.2pct_Ara rep1": 0.353,
+   "0.2pct_Ara rep2": 0.007,
+   "0.2pct_Glc rep1": 0.573,
+   "0.2pct_Glc rep2": 0.028,
+   "0pct_Ara rep1": 0.052,
+   "0pct_Ara rep2": 0.009
+  },
+  "affected_halves_42C": [
+   "0.2pct_Ara rep1",
+   "0.2pct_Glc rep1"
+  ],
+  "experiment": {
+   "strain": "AB4143",
+   "spotted": "2026-12-11",
+   "series": "10-fold, 10^0 to 10^-5",
+   "n_plates": 10,
+   "replicates": "two cultures, one per plate half"
+  },
+  "v14_footprint_ratio_rep1_over_rep2": {
+   "affected": {
+    "05_0.2pct_Ara_42C": 0.94,
+    "01_0.2pct_Glc_42C": 0.936
+   },
+   "others": [
+    0.91,
+    1.049
+   ],
+   "n_plates": 10,
+   "n_rep1_smaller": 8
+  },
+  "excluded_spots": [
+   "30 \u00b0C 0.02% arabinose plate, replicate 2, FLAG\u2013MetRS-L dead, 10^\u22121"
+  ]
+ },
+ "b": {
+  "V00": {
+   "0.2pct_Glc": [
+    0.524
+   ],
+   "0pct_Ara": [
+    0.353,
+    0.362
+   ],
+   "0.002pct_Ara": [
+    0.495,
+    0.537
+   ],
+   "0.02pct_Ara": [
+    0.147,
+    0.175
+   ],
+   "0.2pct_Ara": [
+    0.149
+   ]
+  },
+  "V01": {
+   "0.2pct_Glc": [
+    0.383
+   ],
+   "0pct_Ara": [
+    0.362,
+    0.29
+   ],
+   "0.002pct_Ara": [
+    0.788,
+    0.808
+   ],
+   "0.02pct_Ara": [
+    0.887,
+    0.813
+   ],
+   "0.2pct_Ara": [
+    0.853
+   ]
+  },
+  "V02": {
+   "0.2pct_Glc": [
+    0.32
+   ],
+   "0pct_Ara": [
+    0.362,
+    0.229
+   ],
+   "0.002pct_Ara": [
+    0.766,
+    0.804
+   ],
+   "0.02pct_Ara": [
+    0.978,
+    0.837
+   ],
+   "0.2pct_Ara": [
+    0.898
+   ]
+  },
+  "V03": {
+   "0.2pct_Glc": [
+    0.254
+   ],
+   "0pct_Ara": [
+    0.268,
+    0.179
+   ],
+   "0.002pct_Ara": [
+    0.12,
+    0.089
+   ],
+   "0.02pct_Ara": [
+    0.107,
+    0.033
+   ],
+   "0.2pct_Ara": [
+    0.054
+   ]
+  },
+  "V13": {
+   "0.2pct_Glc": [
+    0.135
+   ],
+   "0pct_Ara": [
+    0.294,
+    0.192
+   ],
+   "0.002pct_Ara": [
+    0.138,
+    0.125
+   ],
+   "0.02pct_Ara": [
+    0.223,
+    0.167
+   ],
+   "0.2pct_Ara": [
+    0.126
+   ]
+  },
+  "summary": {
+   "dilution": "1e-1",
+   "metrsl_arabinose": [
+    0.77,
+    0.98
+   ],
+   "controls_arabinose": [
+    0.03,
+    0.54
+   ],
+   "vector_arabinose": [
+    0.15,
+    0.54
+   ],
+   "dead_arabinose": [
+    0.03,
+    0.12
+   ],
+   "canonical_arabinose": [
+    0.12,
+    0.22
+   ],
+   "all_off": [
+    0.14,
+    0.52
+   ],
+   "n_values": {
+    "0.2pct_Glc": 1,
+    "0pct_Ara": 2,
+    "0.002pct_Ara": 2,
+    "0.02pct_Ara": 2,
+    "0.2pct_Ara": 1
+   }
+  },
+  "spot_1e-2_arabinose": {
+   "metrsl": [
+    0.05,
+    0.34
+   ],
+   "vector": [
+    0.04,
+    0.15
+   ],
+   "dead_and_canonical": [
+    0.02,
+    0.17
+   ]
+  }
+ },
+ "c": {
+  "late_spots_rep1_minus_rep2_median": {
+   "0.002pct_Ara": 0.037,
+   "0.02pct_Ara": 0.012,
+   "0.2pct_Ara": 0.34,
+   "0.2pct_Glc": 0.401,
+   "0pct_Ara": 0.044
+  },
+  "n_points": 150
+ }
+}

@@ -1,0 +1,22 @@
+# Pinned to the versions with which the figures were built and verified.
+name: glntrna-figures
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - conda-forge::python=3.11.18
+  - conda-forge::numpy=2.4.6
+  - conda-forge::pandas=3.1.1
+  - conda-forge::scipy=1.17.1
+  - conda-forge::matplotlib-base=3.11.2
+  - conda-forge::pillow=13.0.0
+  - conda-forge::biopython=1.88
+  - conda-forge::logomaker=0.8.6
+  - bioconda::pyhmmer=0.12.3
+  - conda-forge::pymol-open-source=3.1.0
+  - bioconda::tmalign=20240303
+  - conda-forge::mscorefonts=0.0.1
+# Optional, only for the upstream steps that make_all.sh does not run (not part of the verified environment):
+#  - statsmodels      # analysis/routeless_vs_incompleteness.py (figures/src/incompleteness.py recomputes its outputs)
+#  - bioconda::mafft bioconda::trimal bioconda::fasttree   # analysis/metrsl_gene_tree.sh
+#  - bioconda::blast  # analysis/metrsl_seq_similarity.py

@@ -1,0 +1,23 @@
+{
+ "a": {
+  "grid_fit": {
+   "n_plates": 20,
+   "resid_px": [
+    1.75,
+    6.53
+   ],
+   "pitch_px": [
+    85.4,
+    124.8
+   ]
+  },
+  "photos": {
+   "n_photos": 21,
+   "n_plates": 20,
+   "duplicate": "2026-12-17 07.29.19.jpg (second photo of AB4135 42 C 0.002% arabinose)",
+   "read_h": 22,
+   "spotted": "2026-12-16 09:30",
+   "imaged": "2026-12-17 07:17-07:29"
+  }
+ }
+}

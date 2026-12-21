@@ -1,0 +1,115 @@
+{
+ "a": {
+  "loss_clades": 13,
+  "ge3": 8,
+  "with_isolate": 6,
+  "n_tips": 900,
+  "clades": [
+   {
+    "name": "Lancefieldella",
+    "n_tips": 71,
+    "n_known": 46,
+    "n_iso": 13
+   },
+   {
+    "name": "Fannyhessea",
+    "n_tips": 28,
+    "n_known": 26,
+    "n_iso": 9
+   },
+   {
+    "name": "RUG721",
+    "n_tips": 12,
+    "n_known": 9,
+    "n_iso": 1
+   },
+   {
+    "name": "Olegusella massiliensis",
+    "n_tips": 6,
+    "n_known": 4,
+    "n_iso": 2
+   },
+   {
+    "name": "Olsenella_I phocaeensis",
+    "n_tips": 7,
+    "n_known": 4,
+    "n_iso": 3
+   },
+   {
+    "name": "Atopobium deltae",
+    "n_tips": 5,
+    "n_known": 4,
+    "n_iso": 1
+   },
+   {
+    "name": "UBA1367",
+    "n_tips": 3,
+    "n_known": 3,
+    "n_iso": 0
+   },
+   {
+    "name": "MGBC105563",
+    "n_tips": 6,
+    "n_known": 3,
+    "n_iso": 0
+   },
+   {
+    "name": "Tractidigestivibacter",
+    "n_tips": 1,
+    "n_known": 1,
+    "n_iso": 0
+   },
+   {
+    "name": "Parolsenella",
+    "n_tips": 8,
+    "n_known": 1,
+    "n_iso": 0
+   },
+   {
+    "name": "UBA9715",
+    "n_tips": 1,
+    "n_known": 1,
+    "n_iso": 0
+   },
+   {
+    "name": "JAUNQF01",
+    "n_tips": 1,
+    "n_known": 1,
+    "n_iso": 0
+   },
+   {
+    "name": "UMGS124",
+    "n_tips": 1,
+    "n_known": 1,
+    "n_iso": 0
+   }
+  ],
+  "lancefieldella": {
+   "routeless": 485,
+   "genomes": 486,
+   "isolates": 14,
+   "routeless_isolates": 13
+  },
+  "markers": {
+   "max": 53,
+   "median": 53.0,
+   "min": 28
+  }
+ },
+ "b": {
+  "bacteriovoracia": {
+   "tips": 233,
+   "isolate_or_HQ": 155,
+   "routeless": 99,
+   "GlnRS": 39,
+   "GatCAB": 17,
+   "A73_routeless": 64
+  },
+  "butyrivibrio": {
+   "tips": 108,
+   "isolate_or_HQ": 84,
+   "routeless": 3,
+   "GlnRS": 81
+  }
+ }
+}

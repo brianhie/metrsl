@@ -1,0 +1,5 @@
+figure	panel	source	columns_filter	script
+ed8	a	data/experiments/spot_assays/glnS1_2026-12-16/22h/spots.tsv	42 C, every condition, all four replicates; rel_density per dilution	experiments/src/spot_assay_quant_15cm.py -> fig4.py:edq_panel_a
+ed8	b	data/experiments/spot_assays/glnS1_2026-12-16/22h/spots.tsv	30 C, every spot of V00-V03 and V13; rel_density	experiments/src/spot_assay_quant_15cm.py -> fig4.py:edq_panel_b
+ed8	c	data/experiments/spot_assays/glnS1_2026-12-16/22h/spots.tsv	V14 density, replicate 1 vs replicate 2, every plate and dilution	experiments/src/spot_assay_quant_15cm.py -> fig4.py:edq_panel_c
+ed8	d	data/experiments/spot_assays/glnS1_2026-12-16/22h/spots.tsv	42 C, V00-V03 and V13; AB4143 vs AB4135 rel_density matched on condition, construct, replicate and dilution	experiments/src/spot_assay_quant_15cm.py -> fig4.py:edq_panel_d

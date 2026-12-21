@@ -1,0 +1,25 @@
+figure	panel	source	columns_filter	script
+ed2	a	data/recomputed/s2a_blastx/fsblast_summary.tsv	verdict=='route_gene' rows per role and family (n_genomes)	src/fig1.py:panel_h
+ed2	a	data/recomputed/s2a_blastx/panel_roles.tsv	panel genomes (role routeless / sister) scanned by the frameshift-aware blastx	src/fig1.py:_fsblast
+ed2	a	data/genomics/profile/route_calls.tsv	routes of the sister panel genomes (denominators for the positive controls)	src/fig1.py:_fsblast
+ed2	b	data/recomputed/s2b_lpar/metrics	one metrics JSON per ESMFold2 model of the NCBI RefSeq L. parvula proteome (GCF_000024225.1): the model count in the legend	src/fig1.py:panel_i
+ed2	b	data/recomputed/s2b_lpar/foldseek/hits_foldlib_3di.tsv	foldseek 3Di+AA hits (E<=10) of the L. parvula ESMFold2 proteome vs the fold library; max bits per member	src/fig1.py:panel_i
+ed2	b	data/recomputed/s2b_lpar/calibration.tsv	pos_min_bits = weakest positive-control query; decoy_max_bits (ESMFold2 models of the 1,358 RefSeq L. parvula proteins) recorded as cross-check	src/fig1.py:panel_i
+ed2	b	data/genomics/foldlib/lib_members.tsv	member -> UniProt	src/fig1.py:panel_i
+ed2	b	data/recomputed/s2b_lpar/proteome_structure_hits.tsv	RefSeq locus_tag, product and best fold-library member of the L. parvula proteins behind the top hit of each row (locus = protein_id = foldseek query)	src/fig1.py:panel_i
+ed2	c	data/genomics_results/routeless_isolates_route_check.tsv	route-less isolates (route_calls routeless==1): prot_*_best, sixframe_*_unexplained	src/fig1.py:panel_g
+ed2	c	data/genomics/profile/route_status.tsv	isolates of the study set carrying the route: GatCAB+ for Gat models, GlnRS+ for GlnRS; *_best bits	src/fig1.py:panel_g
+ed2	c	data/genomics/profile/route_calls.tsv	isolates of the study set carrying the route: GatCAB+ for Gat models, GlnRS+ for GlnRS; *_best bits	src/fig1.py:panel_g
+ed2	c	data/core_library/db/core_lib_models.tsv	trusted cutoffs: TIGR00132/00133/00135/00134/02153/00440	src/fig1.py:panel_g
+ed2	c	data/genomics_results/isolate_audit.tsv	route-less isolates of the study set: all audited cultured (check)	src/fig1.py:panel_g
+ed2	c	data/recomputed/s2a_blastx/fsblast_regions.tsv	PGAP products of the route-less regions hit by the GatD and GlnRS references (verdict paralog_explained)	src/fig1.py:panel_g
+ed2	d	data/genomics/census_gtdb/census_final.tsv.gz	hq; domain d__Bacteria; final in {routeless, bearing, bearing_rescued}; routes (k = '+' count + 1); ncbi_genome_category (MAG = metagenome or single cell); checkm2_completeness; family; phylum	src/fig2.py:panel_incompleteness
+ed2	d	data/genomics/census_gtdb/metrsl_per_genome.tsv.gz	acc; metrsl (relaxed call) -> route-less species with MetRS-L	src/fig2.py:panel_incompleteness
+ed2	d	data/analysis/routeless_vs_incompleteness.tsv	reference (expected, obs_over_exp, poisson_p, bh_q for all families with a route-less species; summary values): must agree	src/fig2.py:panel_incompleteness
+ed2	d	data/analysis/routeless_vs_incompleteness_summary.json	reference (expected, obs_over_exp, poisson_p, bh_q for all families with a route-less species; summary values): must agree	src/fig2.py:panel_incompleteness
+ed2	e	data/genomics_tables/metrsl_conspecific_test.tsv	species / species_artifact / conspecific genomes with a route, per set	src/fig2.py:panel_e
+ed2	e	data/genomics/profile/metrsl/counterexamples.tsv	HQ route-less genomes without a relaxed MetRS-L call; metrsl_check; isolate	src/fig2.py:panel_e
+ed2	e	data/genomics_results/isolate_audit.tsv	flagged ('isolate') counterexamples: audit tier, organism, isolation source; glnS +/- per independent assembly of the species (escacola_locus, sister rows excluded); Mash nearest assembly of each glnS- assembly (escacola_mash)	src/fig2.py:panel_e
+ed2	e	data/genomics_results/mless_clades.tsv	flagged ('isolate') counterexamples: audit tier, organism, isolation source; glnS +/- per independent assembly of the species (escacola_locus, sister rows excluded); Mash nearest assembly of each glnS- assembly (escacola_mash)	src/fig2.py:panel_e
+ed2	e	data/genomics/profile/mless/escacola_locus.tsv	flagged ('isolate') counterexamples: audit tier, organism, isolation source; glnS +/- per independent assembly of the species (escacola_locus, sister rows excluded); Mash nearest assembly of each glnS- assembly (escacola_mash)	src/fig2.py:panel_e
+ed2	e	data/genomics/profile/mless/escacola_mash.tsv	flagged ('isolate') counterexamples: audit tier, organism, isolation source; glnS +/- per independent assembly of the species (escacola_locus, sister rows excluded); Mash nearest assembly of each glnS- assembly (escacola_mash)	src/fig2.py:panel_e

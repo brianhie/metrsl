@@ -1,0 +1,7 @@
+figure	panel	claim	claim_source	recomputed	agrees	note
+ed2	b	complete separation for GatA/B/C/E and YqeY folds (fold library)	analysis notes	{'gatA': (27.0, 2303.0), 'gatB': (37.0, 1991.0), 'gatC': (24.0, 182.0), 'gatE': (100.0, 5040.0), 'yqeY': (22.0, 860.0)}	True	ESMFold2 maxima over the 1,358 RefSeq L. parvula proteins (the fold-library decoys)
+ed2	c	every route-less isolate of the study set is an audited cultured isolate (isolate audit)	results/isolate_audit.tsv	47/47	True	
+ed2	c	max unexplained six-frame bits per isolate: GatA 14.5, GatB 9.6, GatC 15.0, beta-barrel 13.0 (draft text)	draft text	{'GatA': 14.5, 'GatB': 9.6, 'GatC': 15.0, 'beta_barrel': 13.0}	True	
+ed2	d	model: 115 families with a route-less HQ species; expected, obs_over_exp, poisson_p, bh_q per family (routeless_vs_incompleteness.tsv) and every summary value (_summary.json)	data/analysis/routeless_vs_incompleteness.tsv	115 families recomputed; 0 differences (float columns compared at the TSV's 6 significant digits)	True	
+ed2	e	59/69 vs 6/129 species (Fisher p = 1.2e-32); genome level 128/165 vs 8/304 (p = 9.5e-70) (analysis notes; draft text)	analysis notes; draft text	59/69 vs 6/129 p=1.2e-32; genomes p=9.5e-70	True	
+ed2	e	GCF_002464935.1 (Ca. Enterovibrio escacola) is the only 'isolate'-flagged route-less genome without MetRS-L, and it is uncultured (isolate audit)	analysis notes	flagged ['GCF_002464935.1']; uncultured ['GCF_002464935.1']	True	

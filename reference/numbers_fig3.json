@@ -1,0 +1,749 @@
+{
+ "a": {
+  "tree_id": "noNP_C60",
+  "tree": {
+   "tree": "T1_noNP_C60_rooted.nwk",
+   "source": "no-NP control",
+   "np_ligases": false,
+   "m2_key": "MetRS2+MetRS-L",
+   "model": "LG+C60+F+G (PMSF)",
+   "alignment": "T1 (50% gap filter, 550 cols)",
+   "taxon_set": "no NP ligases; 11 outgroups",
+   "logL": -278916.1649,
+   "root": "",
+   "root_split": {
+    "children": [
+     8,
+     360
+    ],
+    "outgroup_side": [
+     "Bsubtilis IleRS (Q45477)",
+     "Bsubtilis LeuRS (P36430)",
+     "Bsubtilis ValRS (Q05873)",
+     "Ecoli IleRS (P00956)",
+     "Ecoli LeuRS (P07813)",
+     "Ecoli ValRS (P07118)",
+     "Human cyto IleRS (P41252)",
+     "Tthermophilus IleRS (P56690)"
+    ]
+   },
+   "n_tips": 368,
+   "groups": {
+    "MetRS1": 168,
+    "MetRS2": 119,
+    "MetRS-L": 70,
+    "outgroup": 11
+   },
+   "supports": {
+    "MetRS-L": "100/100",
+    "KASSS": "100/100",
+    "KMSKS": "100/99.8",
+    "MetRS-L+sister": "100/100",
+    "MetRS2+MetRS-L": "100/100",
+    "MetRS1": "100/99.9",
+    "MetRS2 alone": "63/95.2"
+   },
+   "MetRS2_alone_monophyletic": true,
+   "key_nodes_marked": [
+    "MetRS-L",
+    "MetRS2+MetRS-L",
+    "MetRS2 alone",
+    "MetRS1"
+   ],
+   "n_leaves": {
+    "MetRS-L": 70,
+    "KASSS": 45,
+    "KMSKS": 25,
+    "MetRS2+MetRS-L": 189,
+    "MetRS1": 168,
+    "MetRS-L+sister": 189,
+    "MetRS2 alone": 119
+   },
+   "sister": {
+    "n": 119,
+    "groups": {
+     "MetRS2": 119
+    },
+    "domains": {
+     "d__Bacteria": 80,
+     "d__Archaea": 30,
+     "reference": 9
+    },
+    "references": [
+     "Ecoli MetRS (P00959) [MetRS2]",
+     "Xcitri MetRS (Q8PMP0) [MetRS2]",
+     "Human MARS1 MetRS (P56192) [MetRS2]",
+     "Yeast MES1 MetRS (P00958) [MetRS2]",
+     "Pabyssi MetRS (Q9V011) [MetRS2]",
+     "Cperfringens CPF2846 MetRS (A0A0H2YQC3) [MetRS2]",
+     "Spneumoniae metS2 MetRS (A2MSJ4) [MetRS2]",
+     "Banthracis SYM2 MetRS (Q81XF9) [MetRS2]",
+     "Bcereus SYM2 MetRS (Q815U6) [MetRS2]"
+    ]
+   },
+   "sister_label": "MetRS-L + immediate sister: all MetRS2 (119)",
+   "immediate_sister": "all MetRS2 (119)",
+   "sister_kind": {
+    "kind": "all MetRS2",
+    "ok": true,
+    "n": 119
+   },
+   "sister_is_m2": true,
+   "sister_detail": null,
+   "sister_strong": true,
+   "placement": "sister to MetRS2",
+   "metrsl_route_status": {
+    "bearing": 36,
+    "not_HQ": 24,
+    "routeless": 9,
+    "unknown_control_failed": 1
+   },
+   "outgroups": {
+    "n": 11,
+    "types": [
+     "IleRS",
+     "ValRS",
+     "LeuRS",
+     "CysRS"
+    ],
+    "leaf_class": [
+     "outgroup (class Ia aaRS)"
+    ],
+    "root_types": [
+     "IleRS",
+     "ValRS",
+     "LeuRS"
+    ],
+    "n_root": 8,
+    "others": {
+     "types": [
+      "CysRS"
+     ],
+     "n": 3,
+     "placement": {
+      "monophyletic": true,
+      "support": "100/100",
+      "with_groups": {
+       "MetRS1": 168,
+       "MetRS2": 119,
+       "MetRS-L": 70
+      },
+      "with_support": "100/98.6",
+      "sister_to_ingroup": true
+     }
+    }
+   },
+   "ecoli": {
+    "leaf": "REFM2|Ecoli|P00959",
+    "group": "MetRS2",
+    "label": "Ecoli MetRS (P00959) [MetRS2]"
+   }
+  },
+  "drawing": {
+   "layout": "circular",
+   "depth_cap": 5.30453991,
+   "shortened_branches": {},
+   "group_arcs": {
+    "outgroup": 1,
+    "MetRS1": 1,
+    "MetRS-L": 1,
+    "MetRS2": 1
+   },
+   "strong_node": {
+    "UFBoot": 95,
+    "SH_aLRT": 80
+   },
+   "scale_bar": 1.0
+  },
+  "ufboot": {
+   "log": "data/placement_noNP/runs_converge/T1_noNP.C60.nm5000.log",
+   "converged": true,
+   "iterations": 3700,
+   "ufboot_replicates": 1000,
+   "nm": 5000,
+   "analyses_in_log": 1,
+   "command": "iqtree3 -s data/placement_noNP/aln/T1_noNP.afa -m LG+C60+F+G -ft data/placement_noNP/runs/T1_noNP.LG.treefile -B 1000 -nm 5000 -alrt 1000 -T 30 --prefix data/placement_noNP/runs_converge/T1_noNP.C60.nm5000 -redo -quiet"
+  },
+  "sister_tally": {
+   "n_runs": 28,
+   "categories": [
+    {
+     "key": "MetRS2 of Eisenbacteria CAIMUX01 + Fermentibacterota JAFGKV01 (MAGs)",
+     "kind": "MAGs",
+     "n": 10,
+     "runs": [
+      "T1_KASSS.C20",
+      "T1_MRSLslow.LG",
+      "T1_all.C20",
+      "T1_all.MF",
+      "T1_noFastCanon.C20",
+      "T1_noNP.C20",
+      "T1_none.LG",
+      "T1_og_CysRS.LG",
+      "T1_og_LeuRS.C20",
+      "T1_og_ValRS.C20"
+     ],
+     "drawn": false,
+     "genomes": [
+      "Eisenbacteria CAIMUX01",
+      "Fermentibacterota JAFGKV01"
+     ],
+     "descriptions": [
+      "MetRS2 of Eisenbacteria CAIMUX01 + Fermentibacterota JAFGKV01 (MAGs)"
+     ]
+    },
+    {
+     "key": "MetRS2 of Eisenbacteria CAIMUX01 (MAG)",
+     "kind": "MAGs",
+     "n": 6,
+     "runs": [
+      "T1_KMSKS.LG",
+      "T1_all.LG",
+      "T1_noNP.LG",
+      "T1_og_IleRS.LG",
+      "T1_og_LeuRS.LG",
+      "T1_og_ValRS.LG"
+     ],
+     "drawn": false,
+     "genomes": [
+      "Eisenbacteria CAIMUX01"
+     ],
+     "descriptions": [
+      "MetRS2 of Eisenbacteria CAIMUX01 (MAG)"
+     ]
+    },
+    {
+     "key": "all MetRS2",
+     "kind": "all MetRS2",
+     "n": 5,
+     "runs": [
+      "T1_MRSLslow.C20",
+      "T1_noFastCanon.LG",
+      "T1_noNP.C60",
+      "T1_og_IleRS.C20",
+      "T2_all.LG"
+     ],
+     "drawn": true,
+     "genomes": null,
+     "descriptions": [
+      "all MetRS2 (119)",
+      "all MetRS2 + NP ligases (119 + 5)",
+      "all MetRS2 + NP ligases (97 + 5)"
+     ],
+     "with_np": 4
+    },
+    {
+     "key": "archaeo-eukaryotic",
+     "kind": "archaeo-eukaryotic",
+     "n": 4,
+     "runs": [
+      "T1_KMSKS.C20",
+      "T1_all.C60",
+      "T1_none.C60",
+      "T1_og_CysRS.C20"
+     ],
+     "drawn": false,
+     "genomes": null,
+     "descriptions": [
+      "archaeo-eukaryotic MetRS2 group (22: 14 archaeal + 6 bacterial MetRS2, human/yeast cytoplasmic MetRS)"
+     ]
+    },
+    {
+     "key": "NP",
+     "kind": "NP",
+     "n": 3,
+     "runs": [
+      "T1_KASSS.LG",
+      "T1_none.C20",
+      "T2_all.C20"
+     ],
+     "drawn": false,
+     "genomes": null,
+     "descriptions": [
+      "NP ligases (5)"
+     ]
+    }
+   ]
+  },
+  "mag_pair": {
+   "leaves": [
+    "MetRS2|Eisenbacteria|CAIMUX01|GCA_030431975.1",
+    "MetRS2|Fermentibacterota|JAFGKV01|GCA_030620115.1"
+   ],
+   "clade": true,
+   "support": "100/99.7",
+   "inside_metrs2_alone": true,
+   "metrsl_sister": false
+  },
+  "sister_across_runs": {
+   "alignment": "T1 (50% gap filter, 550 cols)",
+   "n_runs": 26,
+   "n_distinct": 7,
+   "same_taxon_set": {
+    "taxon_set": "no NP ligases; 11 outgroups",
+    "by_model": {
+     "LG+C20+F+G (PMSF)": "MetRS2 of Eisenbacteria CAIMUX01 + Fermentibacterota JAFGKV01 (MAGs)",
+     "LG+C60+F+G (PMSF)": "all MetRS2 (119)",
+     "LG+G4": "MetRS2 of Eisenbacteria CAIMUX01 (MAG)"
+    },
+    "n_distinct": 3
+   },
+   "by_taxon_set": {
+    "LG+C20+F+G (PMSF)": {
+     "n_taxon_sets": 11,
+     "n_distinct": 4
+    },
+    "LG+C60+F+G (PMSF)": {
+     "n_taxon_sets": 3,
+     "n_distinct": 2
+    },
+    "LG+G4": {
+     "n_taxon_sets": 11,
+     "n_distinct": 4
+    },
+    "Q.PFAM+R10 (ModelFinder BIC)": {
+     "n_taxon_sets": 1,
+     "n_distinct": 1
+    }
+   },
+   "varies_with_model": true,
+   "varies_with_taxon_set": true
+  },
+  "np_left_out": {
+   "leaves": [
+    "NP_PyrN|sp|A0A516ELE7.1|PYRN_STRC6",
+    "NP_ForJ|QTK22492.1",
+    "NP_Spb40_MetRSlike|XOW80570.1",
+    "NP_ThzN|BGG72676.1",
+    "NP_NngM|XTJ91441.1"
+   ],
+   "labels": [
+    "PyrN",
+    "ForJ",
+    "Spb40",
+    "ThzN",
+    "NngM"
+   ],
+   "n_taxa_with": 373,
+   "n_taxa": 368,
+   "n_columns": [
+    550
+   ],
+   "alignment_rows_identical": true
+  }
+ },
+ "b": {
+  "proteins": {
+   "E. coli MetRS": {
+    "length": 677,
+    "n_CxxC": 2,
+    "KMSKS": "KMSKS",
+    "HIGH": "HLGH"
+   },
+   "L. parvula MetRS-L": {
+    "length": 679,
+    "n_CxxC": 0,
+    "KMSKS": "KASSS",
+    "HIGH": "HFGH"
+   },
+   "R. albus MetRS-L": {
+    "length": 669,
+    "n_CxxC": 0,
+    "KMSKS": "KASSS",
+    "HIGH": "HFGH"
+   },
+   "F. vaginae MetRS-L": {
+    "length": 700,
+    "n_CxxC": 1,
+    "KMSKS": "KASSS",
+    "HIGH": "HFGH"
+   },
+   "B. fibrisolvens MetRS-L": {
+    "length": 665,
+    "n_CxxC": 0,
+    "KMSKS": "KASSS",
+    "HIGH": "HFGH"
+   },
+   "Erysipelotrichaceae MetRS-L": {
+    "length": 663,
+    "n_CxxC": 0,
+    "KMSKS": "KASSS",
+    "HIGH": "HFGH"
+   },
+   "B. stolpii MetRS-L (KMSKS-type)": {
+    "length": 639,
+    "n_CxxC": 1,
+    "KMSKS": "KMSKS",
+    "HIGH": "HLGH"
+   },
+   "PyrN": {
+    "length": 668,
+    "n_CxxC": 4,
+    "KMSKS": null,
+    "HIGH": null
+   },
+   "ForJ": {
+    "length": 674,
+    "n_CxxC": 4,
+    "KMSKS": null,
+    "HIGH": null
+   },
+   "ThzN": {
+    "length": 760,
+    "n_CxxC": 2,
+    "KMSKS": "KFSTS",
+    "HIGH": null
+   },
+   "NngM": {
+    "length": 744,
+    "n_CxxC": 2,
+    "KMSKS": "KFSTS",
+    "HIGH": null
+   },
+   "Spb40 (MetRS-like)": {
+    "length": 549,
+    "n_CxxC": 2,
+    "KMSKS": "KFSTS",
+    "HIGH": "HLGH"
+   },
+   "E. coli GlnRS": {
+    "length": 554,
+    "n_CxxC": 0,
+    "KMSKS": null,
+    "HIGH": "HIGH"
+   },
+   "T. thermophilus GluRS": {
+    "length": 468,
+    "n_CxxC": 0,
+    "KMSKS": null,
+    "HIGH": null
+   }
+  }
+ },
+ "c": {
+  "overlay": {
+   "mean_plddt": 93.77,
+   "ptm": 0.96,
+   "n_res": 665,
+   "reference": "PDB 1F4L chain A (E. coli MetRS)",
+   "tm_query": 0.69803,
+   "tm_ref": 0.8399,
+   "rmsd": 3.43,
+   "aligned": 515,
+   "domains": [
+    {
+     "segment": "D1_Rossmann_N",
+     "start": 12,
+     "end": 141
+    },
+    {
+     "segment": "D2_insertion",
+     "start": 142,
+     "end": 213
+    },
+    {
+     "segment": "D3_Rossmann_C_KMSKS",
+     "start": 214,
+     "end": 483
+    },
+    {
+     "segment": "D4_Cterm",
+     "start": 484,
+     "end": 662
+    }
+   ],
+   "view": {
+    "spin_deg": -30,
+    "tilt_deg": 75,
+    "min_centroid_dist_A": 17.51
+   }
+  }
+ },
+ "d": {
+  "pocket": {
+   "contact_cutoff_A": 4.5,
+   "contacts": [
+    {
+     "ecoli": "A12",
+     "d1": "G22",
+     "min_dist_met_A": 3.99,
+     "d1_plddt": 96.35
+    },
+    {
+     "ecoli": "L13",
+     "d1": "M23",
+     "min_dist_met_A": 2.67,
+     "d1_plddt": 96.4
+    },
+    {
+     "ecoli": "P14",
+     "d1": "P24",
+     "min_dist_met_A": 4.23,
+     "d1_plddt": 97.45
+    },
+    {
+     "ecoli": "Y15",
+     "d1": "Y25",
+     "min_dist_met_A": 3.39,
+     "d1_plddt": 94.0
+    },
+    {
+     "ecoli": "D52",
+     "d1": "D65",
+     "min_dist_met_A": 2.75,
+     "d1_plddt": 96.59
+    },
+    {
+     "ecoli": "W253",
+     "d1": "W344",
+     "min_dist_met_A": 3.46,
+     "d1_plddt": 90.32
+    },
+    {
+     "ecoli": "A256",
+     "d1": "S347",
+     "min_dist_met_A": 3.61,
+     "d1_plddt": 96.3
+    },
+    {
+     "ecoli": "P257",
+     "d1": "L348",
+     "min_dist_met_A": 3.59,
+     "d1_plddt": 98.15
+    },
+    {
+     "ecoli": "Y260",
+     "d1": "P351",
+     "min_dist_met_A": 3.43,
+     "d1_plddt": 98.63
+    },
+    {
+     "ecoli": "I297",
+     "d1": "N388",
+     "min_dist_met_A": 3.48,
+     "d1_plddt": 93.47
+    },
+    {
+     "ecoli": "H301",
+     "d1": "Y392",
+     "min_dist_met_A": 3.71,
+     "d1_plddt": 97.21
+    }
+   ],
+   "d1_plddt_min": 90.32,
+   "d1_plddt_max": 98.63,
+   "n_contacts": 11,
+   "n_identical": 4,
+   "carried_met_min_dist_A": {
+    "ecoli_297": 3.48,
+    "ecoli_301": 3.71,
+    "d1_388": 3.47,
+    "d1_392": 1.55
+   },
+   "clip_front_A": 9.0
+  },
+  "render": {
+   "width_mm": 52.0,
+   "height_mm": 50.1,
+   "extent_A": [
+    -10.07,
+    12.57,
+    -10.83,
+    10.97
+   ]
+  }
+ },
+ "e": {
+  "K335_column": {
+   "KASSS_type": {
+    "S": 258,
+    "T": 1
+   },
+   "KASSS_type_n": 259,
+   "KASSmotif": {
+    "S": 243
+   },
+   "KASSmotif_n": 243,
+   "KMSKS_type": {
+    "K": 48
+   },
+   "KMSKS_type_n": 48,
+   "D1_struct": {
+    "K332": "K433",
+    "K335": "S436"
+   }
+  },
+  "subtypes": {
+   "KASSS": 259,
+   "KMSKS": 48
+  },
+  "ecoli_reference": "HLGH / KMSKS",
+  "subtype_census": {
+   "carriers": 3058,
+   "by_status": {
+    "RL": 343,
+    "RB": 1623,
+    "NA": 1092
+   },
+   "subtypes": {
+    "KASSS-type": {
+     "RL": 265,
+     "RB": 1526,
+     "NA": 950
+    },
+    "KMSKS-type": {
+     "RL": 70,
+     "RB": 74,
+     "NA": 118
+    },
+    "neither_motif": {
+     "RL": 8,
+     "RB": 23,
+     "NA": 24
+    }
+   },
+   "NA_high_quality_unresolved": 7,
+   "NA_not_high_quality": 1085,
+   "rb_kasss_n": 1526,
+   "rb_kasss_top5": [
+    [
+     "Coriobacteriaceae",
+     693
+    ],
+    [
+     "Eggerthellaceae",
+     188
+    ],
+    [
+     "Ruminococcaceae",
+     152
+    ],
+    [
+     "Atopobiaceae",
+     111
+    ],
+    [
+     "Lachnospiraceae",
+     109
+    ]
+   ],
+   "bacteriovoracaceae": {
+    "KASSS-type": {
+     "RL": 1,
+     "RB": 0,
+     "NA": 1
+    },
+    "KMSKS-type": {
+     "RL": 65,
+     "RB": 2,
+     "NA": 40
+    }
+   }
+  }
+ },
+ "f": {
+  "n_representatives_in_alignment": 307,
+  "boxed": "I297N/H301Y",
+  "logo_top": {
+   "RL": {
+    "12": "G 1.00",
+    "13": "M 0.95",
+    "14": "P 1.00",
+    "15": "Y 0.98",
+    "52": "D 1.00",
+    "253": "W 1.00",
+    "297": "N 1.00",
+    "301": "Y 1.00"
+   },
+   "RB": {
+    "12": "G 0.99",
+    "13": "M 1.00",
+    "14": "P 0.99",
+    "15": "Y 0.94",
+    "52": "D 1.00",
+    "253": "W 1.00",
+    "297": "N 0.99",
+    "301": "Y 1.00"
+   }
+  },
+  "tmalign_pocket": [
+   {
+    "ecoli_resnum": 12,
+    "ecoli_res": "A",
+    "metrsl_resnum": 22,
+    "metrsl_res": "G",
+    "min_dist_to_Met_A": 5.32421350479126
+   },
+   {
+    "ecoli_resnum": 13,
+    "ecoli_res": "L",
+    "metrsl_resnum": 23,
+    "metrsl_res": "M",
+    "min_dist_to_Met_A": 2.3270070552825928
+   },
+   {
+    "ecoli_resnum": 14,
+    "ecoli_res": "P",
+    "metrsl_resnum": 24,
+    "metrsl_res": "P",
+    "min_dist_to_Met_A": 4.105696201324463
+   },
+   {
+    "ecoli_resnum": 15,
+    "ecoli_res": "Y",
+    "metrsl_resnum": 25,
+    "metrsl_res": "Y",
+    "min_dist_to_Met_A": 4.142131328582764
+   },
+   {
+    "ecoli_resnum": 52,
+    "ecoli_res": "D",
+    "metrsl_resnum": 65,
+    "metrsl_res": "D",
+    "min_dist_to_Met_A": 3.0239148139953613
+   },
+   {
+    "ecoli_resnum": 253,
+    "ecoli_res": "W",
+    "metrsl_resnum": 346,
+    "metrsl_res": "W",
+    "min_dist_to_Met_A": 2.457266330718994
+   },
+   {
+    "ecoli_resnum": 256,
+    "ecoli_res": "A",
+    "metrsl_resnum": 349,
+    "metrsl_res": "S",
+    "min_dist_to_Met_A": 2.429729700088501
+   },
+   {
+    "ecoli_resnum": 257,
+    "ecoli_res": "P",
+    "metrsl_resnum": 350,
+    "metrsl_res": "L",
+    "min_dist_to_Met_A": 3.7302095890045166
+   },
+   {
+    "ecoli_resnum": 260,
+    "ecoli_res": "Y",
+    "metrsl_resnum": 353,
+    "metrsl_res": "P",
+    "min_dist_to_Met_A": 4.843286514282227
+   },
+   {
+    "ecoli_resnum": 297,
+    "ecoli_res": "I",
+    "metrsl_resnum": 396,
+    "metrsl_res": "N",
+    "min_dist_to_Met_A": 3.445984125137329
+   },
+   {
+    "ecoli_resnum": 301,
+    "ecoli_res": "H",
+    "metrsl_resnum": 400,
+    "metrsl_res": "Y",
+    "min_dist_to_Met_A": 1.1498616933822632
+   }
+  ]
+ }
+}

@@ -1,0 +1,55 @@
+figure	panel	source	columns_filter	script
+fig1	a	data/genomics/census_gtdb/census_final.tsv.gz	hq & final=='routeless' (count shown under the route-less row)	src/fig1.py:panel_a
+fig1	a	(schematic)	quote verbatim from Chaliotis et al. 2017 NAR 45:1059 (analysis notes), in the legend	src/fig1.py:panel_a
+fig1	b	cache/gtdb_tree/segments.npz	derived by src/prep_gtdb_tree.py (layout; Dollo loss-clade algorithm)	src/fig1.py:panel_b
+fig1	b	cache/gtdb_tree/tips.tsv.gz	derived by src/prep_gtdb_tree.py (layout; Dollo loss-clade algorithm)	src/fig1.py:panel_b
+fig1	b	cache/gtdb_tree/loss_clades.tsv	derived by src/prep_gtdb_tree.py (layout; Dollo loss-clade algorithm)	src/fig1.py:panel_b
+fig1	b	cache/gtdb_tree/phylum_runs.tsv	derived by src/prep_gtdb_tree.py (layout; Dollo loss-clade algorithm)	src/fig1.py:panel_b
+fig1	b	data/genomics/census_gtdb/tree/bac120_r226.tree.gz	GTDB r226 bac120 species tree, all tips	src/prep_gtdb_tree.py
+fig1	b	data/genomics/census_gtdb/census_final.tsv.gz	routes + final -> ring category; hq/final -> tip state; isolate; phylum/family	src/prep_gtdb_tree.py
+fig1	b	data/genomics_results/isolate_audit.tsv	marker tier: cultured isolate = audit tier cultured_documented/cultured_inferred (raw flag ncbi_genome_category 'none' admits uncultured genomes)	src/fig1.py:panel_b
+fig1	b	data/genomics/profile/mless/isolate_audit_clades.tsv	cross-check: per-clade n_cultured, n_axenic_or_prey_indep	src/fig1.py:panel_b
+fig1	b	data/genomics/census_gtdb/routes_fig1b.tsv.gz	ring_route (GatB cross-hits dropped; bacterial GatDE-like pair labelled)	src/fig1.py:panel_b
+fig1	c	data/genomics/census_gtdb/census_final.tsv.gz	hq==True and domain=='d__Bacteria'; route-less = final=='routeless'; grouped by GTDB phylum/family	src/fig1.py:panel_c
+fig1	c	data/genomics_results/isolate_audit.tsv	dark-grey bars: route-less isolates (census flag) that the audit tiers cultured_documented/cultured_inferred	src/fig1.py:panel_c
+fig1	c	data/genomics/census_gtdb/by_family_final.tsv	cross-check only	src/fig1.py:panel_c
+fig1	c	data/genomics/census_gtdb/by_phylum_final.tsv	cross-check only	src/fig1.py:panel_c
+fig1	d	data/genomics/census_gtdb/loss_clades_final.tsv	bac120 rows; tier: n_isolates>=1 isolate; else n_known_routeless>=2 multi; else single	src/fig1.py:panel_d
+fig1	d	data/genomics/census_gtdb/loss_clades_final_strict.tsv	bac120 rows; tier: n_isolates>=1 isolate; else n_known_routeless>=2 multi; else single	src/fig1.py:panel_d
+fig1	d	data/genomics/census_gtdb/metrsl_loss_clades.tsv	single-MAG = audited tier single (raw reliab + isolate audit); MetRS-L in the clade = mL_routeless>=0.5; example acc -> phylum, CheckM2	src/fig1.py:panel_d
+fig1	d	data/genomics_tables/metrsl_conspecific_test.tsv	pooled artifact rates (species_artifact/species) without vs with MetRS-L; Clopper-Pearson 95%	src/fig1.py:panel_d
+fig1	d	data/genomics/census_gtdb/ce_species/species_verdicts.tsv	per-species verdicts (artifact = verdict startswith 'artifact'); rep -> census phylum, checkm2_completeness (stratified sensitivity)	src/fig1.py:panel_d
+fig1	d	data/genomics/census_gtdb/ctl_species/species_verdicts.tsv	per-species verdicts (artifact = verdict startswith 'artifact'); rep -> census phylum, checkm2_completeness (stratified sensitivity)	src/fig1.py:panel_d
+fig1	d	data/genomics_results/isolate_audit.tsv	tier 'isolate' = clade with >= 1 audited cultured isolate (cultured_documented/inferred); clades mapped to members via the recomputed tree clades (strict table: uncultured genomes located through 'example')	src/fig1.py:panel_d
+fig1	e	data/genomics/locus/locus_check.tsv	DIAMOND homologs of the +-8 flanking genes; 'SYNTENIC slot' note (anchors, genes between)	src/fig1.py:panel_j
+fig1	e	data/genomics/proteomes/genes/GCF_000468815.1.tsv.gz	pyrodigal gene coordinates (start, end, strand)	src/fig1.py:panel_j
+fig1	e	data/genomics/proteomes/genes/GCF_001552785.1.tsv.gz	pyrodigal gene coordinates (start, end, strand)	src/fig1.py:panel_j
+fig1	e	data/genomics/proteomes/genes/GCF_023206215.1.tsv.gz	pyrodigal gene coordinates (start, end, strand)	src/fig1.py:panel_j
+fig1	e	data/genomics/proteomes/genes/GCF_037113525.1.tsv.gz	pyrodigal gene coordinates (start, end, strand)	src/fig1.py:panel_j
+fig1	f	data/omics_results/prot_qsite_final_lt2kDa_2ppm_samples.tsv	Gln-codon test (final_lt2kDa_2ppm): per organism, Search 2, 'all' PSMs (1% FDR, +/-2 ppm, < 2 kDa): residues with +0.984 Da (and +0.036 Da) at CAA/CAG (Gln) and AAC/AAT (Asn); Wilson 95% over observations	src/fig1.py:panel_prot
+fig1	f	data/omics_results/prot_qsite_final_lt2kDa_2ppm_summary.tsv	Gln-codon test (final_lt2kDa_2ppm): per organism, Search 2, 'all' PSMs (1% FDR, +/-2 ppm, < 2 kDa): residues with +0.984 Da (and +0.036 Da) at CAA/CAG (Gln) and AAC/AAT (Asn); Wilson 95% over observations	src/fig1.py:panel_prot
+fig1	f	data/omics_results/prot_qsite_final_lt2kDa_2ppm_compare.tsv	route-less minus controls: diff, site-bootstrap diff_ci95, min_detectable_excess (row search2/all/Q/any/controls_pooled); pre-registered rule	src/fig1.py:panel_prot
+fig1	f	data/omics_results/prot_qsite_final_lt2kDa_2ppm_verdict.tsv	FORMAL pre-registered verdicts, unrounded (prot_qsite_rule_verdict.py): E_/K_ exclusion_met, excess_flag	src/fig1.py:panel_prot
+fig1	f	data/omics_results/prot_qsite_final_lt2kDa_2ppm_verdict_mc.tsv	Monte Carlo stability of the decisive rows (further seeds x B; supplementary to the formal verdict)	src/fig1.py:panel_prot
+fig1	f	data/omics_results/prot_qsite_final_lt2kDa_2ppm_control_range.tsv	control-range view (per-organism site-bootstrap CIs; where the route-less strain falls)	src/fig1.py:panel_prot
+fig1	f	data/omics_results/prot_qsite_final_lt2kDa_2ppm_verdict.tsv	variant upper bounds and exclusion_met (search2, views all and single_site, controls_pooled)	src/fig1.py:panel_prot
+fig1	f	data/omics_results/prot_qsite_final_lt2kDa_2ppm_sensNoEhal_verdict.tsv	variant upper bounds and exclusion_met (search2, views all and single_site, controls_pooled)	src/fig1.py:panel_prot
+fig1	f	data/omics_results/prot_qsite_final_lt2kDa_2ppm_sensEhalEH1_verdict.tsv	variant upper bounds and exclusion_met (search2, views all and single_site, controls_pooled)	src/fig1.py:panel_prot
+fig1	f	data/omics_results/prot_qk_caa_bfib_sites.tsv	per-site K-form events, K-fraction, genome-aligned codons (GCF_900129945.1, D1 GCF_037113525.1)	src/fig1.py:panel_prot
+fig1	f	data/omics_results/prot_qk_caa_bfib_psms.tsv	K-form PSMs: MS1 monoisotopic evidence, other modifications	src/fig1.py:panel_prot
+fig1	f	data/omics_results/prot_qk_caa_bfib_peptide_uniprot.tsv	UniProt matches of the K-version peptides	src/fig1.py:panel_prot
+fig1	f	data/omics_results/prot_qsite_final_lt2kDa_2ppm_posthoc_Kdrop.tsv	POST HOC: K-form contrast after dropping sites with K-fraction >= 0.5 and n >= 2	src/fig1.py:panel_prot
+fig1	f	data/omics_results/prot_qsite_final_lt2kDa_2ppm_sensNoEhal_compare.tsv	sensitivity (controls without E. hallii): same rule on the controls_pooled row	src/fig1.py:panel_prot
+fig1	f	data/omics_results/prot_qsite_final_lt2kDa_2ppm_sensNoEhal_verdict.tsv	sensitivity (controls without E. hallii): unrounded verdict	src/fig1.py:panel_prot
+fig1	f	data/omics_results/prot_qsite_final_lt2kDa_2ppm_sensEhalEH1_compare.tsv	sensitivity (E. hallii with the study's EH1-only DB): same rule on the controls_pooled row	src/fig1.py:panel_prot
+fig1	f	data/omics_results/prot_qsite_final_lt2kDa_2ppm_sensEhalEH1_verdict.tsv	sensitivity (E. hallii with the study's EH1-only DB): unrounded verdict	src/fig1.py:panel_prot
+fig1	f	data/omics_results/prot_qsite_final_lt2kDa_2ppm_glmer.tsv	lme4 glmer, site-intercept AGQ-10 (declared adjusted check): E-form, all Q, route-less vs pooled controls	src/fig1.py:panel_prot
+fig1	f	data/omics_results/prot_qsite_final_lt2kDa_2ppm_glmer_QxN.tsv	ratio of ORs (Gln-specific +0.984 excess relative to Asn deamidation): site-bootstrap rows primary, GLMM replicate + slice secondary, site-intercept GLMM rows reported as a check; crude and n+1 G/S context-standardised	src/fig1.py:panel_prot
+fig1	f	data/recomputed/s3a_codon/codon_test_lineages.tsv	genome agreement line: Gln codons at Gln-invariant columns, min-max over route-less / route-bearing lineages	src/fig1.py:panel_prot
+fig1	f	data/omics_results/prot_qsite_final_lt2kDa_2ppm_site_heterogeneity.tsv	site concentration of events: sites with event fraction >= 0.5 and their share of events (prot_site_heterogeneity.py)	src/fig1.py:panel_prot
+fig1	f	data/omics_results/prot_strain_check_ehal.tsv	competitive Search 1 of E. hallii spectra vs study EH1 DB + DSM 3353 proteins: PSMs per category (legend)	src/fig1.py:panel_prot
+fig1	f	data/omics_results/prot_qsite_final_lt2kDa_2ppm_poscontrols.tsv	poscontrols (legend)	src/fig1.py:panel_prot
+fig1	f	data/omics_results/prot_qsite_final_lt2kDa_2ppm_psm_counts.tsv	psm_counts (legend)	src/fig1.py:panel_prot
+fig1	f	data/omics_results/prot_qsite_final_lt2kDa_2ppm_verdict.tsv	excess strip: E_diff, E_ci95_lo/hi (search2, Q, controls_pooled; views all and single_site; codon any and CAG)	src/fig1.py:panel_prot2
+fig1	f	data/omics_results/prot_qsite_final_lt2kDa_2ppm_sensNoEhal_verdict.tsv	excess strip: E_diff, E_ci95_lo/hi (search2, Q, controls_pooled; views all and single_site; codon any and CAG)	src/fig1.py:panel_prot2
+fig1	f	data/omics_results/prot_qsite_final_lt2kDa_2ppm_sensEhalEH1_verdict.tsv	excess strip: E_diff, E_ci95_lo/hi (search2, Q, controls_pooled; views all and single_site; codon any and CAG)	src/fig1.py:panel_prot2

@@ -1,0 +1,313 @@
+{
+ "a": {
+  "n_panel_genes": 93,
+  "lineages": {
+   "LAN": {
+    "Qinv": "1293/1352",
+    "Einv": "26/2600",
+    "genomes": 13
+   },
+   "FAN": {
+    "Qinv": "878/921",
+    "Einv": "9/1784",
+    "genomes": 9
+   },
+   "ADE": {
+    "Qinv": "100/104",
+    "Einv": "2/200",
+    "genomes": 1
+   },
+   "OMA": {
+    "Qinv": "194/206",
+    "Einv": "4/400",
+    "genomes": 2
+   },
+   "OLI": {
+    "Qinv": "295/310",
+    "Einv": "3/593",
+    "genomes": 3
+   },
+   "RUG": {
+    "Qinv": "100/104",
+    "Einv": "1/200",
+    "genomes": 1
+   },
+   "BUTl": {
+    "Qinv": "198/208",
+    "Einv": "0/404",
+    "genomes": 2
+   },
+   "BACl": {
+    "Qinv": "1585/1626",
+    "Einv": "5/3103",
+    "genomes": 16
+   },
+   "ATOp": {
+    "Qinv": "4939/5195",
+    "Einv": "65/9990",
+    "genomes": 50
+   },
+   "CORp": {
+    "Qinv": "5927/6127",
+    "Einv": "55/11571",
+    "genomes": 60
+   },
+   "BUTp": {
+    "Qinv": "4741/4970",
+    "Einv": "39/9664",
+    "genomes": 48
+   },
+   "BACp": {
+    "Qinv": "100/104",
+    "Einv": "0/198",
+    "genomes": 1
+   },
+   "BDEp": {
+    "Qinv": "307/308",
+    "Einv": "3/605",
+    "genomes": 3
+   }
+  },
+  "clipped_intervals": [
+   "A. deltae, Glu-invariant",
+   "O. massiliensis, Glu-invariant",
+   "RUG721, Glu-invariant"
+  ],
+  "Qinv_range_routeless": [
+   0.942,
+   0.975
+  ],
+  "Qinv_range_bearing": [
+   0.951,
+   0.997
+  ]
+ },
+ "b": {
+  "D1_vs_Bfib_C": {
+   "aligned": 484,
+   "substitutions": 18,
+   "identity": 0.9628
+  },
+  "Bfib_vs_BfibC": [
+   0,
+   18
+  ]
+ },
+ "c": {
+  "other_bases": {
+   "Atopobiaceae, route-bearing": 0.011,
+   "Bdellovibrionaceae etc., route-bearing": 0.516
+  },
+  "BAC_A73": {
+   "routeless": 0.797,
+   "bearing": 0.116
+  }
+ },
+ "d": {
+  "Atopobiaceae_lineages_without_GOGAT": "6/7"
+ },
+ "e": {
+  "per_organism_drawn": {
+   "bfib": {
+    "N_AAC": {
+     "k": 12101,
+     "n": 97075,
+     "frac": 0.12466,
+     "ci": [
+      0.12259,
+      0.12675
+     ]
+    },
+    "N_AAT": {
+     "k": 6852,
+     "n": 77649,
+     "frac": 0.08824,
+     "ci": [
+      0.08627,
+      0.09026
+     ]
+    },
+    "K_CAA": {
+     "k": 74,
+     "n": 5989,
+     "frac": 0.01236,
+     "ci": [
+      0.00985,
+      0.01548
+     ]
+    },
+    "K_CAG": {
+     "k": 249,
+     "n": 108706,
+     "frac": 0.00229,
+     "ci": [
+      0.00202,
+      0.00259
+     ]
+    }
+   },
+   "mels": {
+    "N_AAC": {
+     "k": 12657,
+     "n": 89937,
+     "frac": 0.14073,
+     "ci": [
+      0.13847,
+      0.14302
+     ]
+    },
+    "N_AAT": {
+     "k": 5523,
+     "n": 51104,
+     "frac": 0.10807,
+     "ci": [
+      0.10541,
+      0.1108
+     ]
+    },
+    "K_CAA": {
+     "k": 24,
+     "n": 8931,
+     "frac": 0.00269,
+     "ci": [
+      0.00181,
+      0.004
+     ]
+    },
+    "K_CAG": {
+     "k": 277,
+     "n": 113153,
+     "frac": 0.00245,
+     "ci": [
+      0.00218,
+      0.00275
+     ]
+    }
+   },
+   "prum": {
+    "N_AAC": {
+     "k": 10267,
+     "n": 109285,
+     "frac": 0.09395,
+     "ci": [
+      0.09223,
+      0.09569
+     ]
+    },
+    "N_AAT": {
+     "k": 4649,
+     "n": 42782,
+     "frac": 0.10867,
+     "ci": [
+      0.10575,
+      0.11165
+     ]
+    },
+    "K_CAA": {
+     "k": 25,
+     "n": 8789,
+     "frac": 0.00284,
+     "ci": [
+      0.00193,
+      0.0042
+     ]
+    },
+    "K_CAG": {
+     "k": 361,
+     "n": 110929,
+     "frac": 0.00325,
+     "ci": [
+      0.00294,
+      0.00361
+     ]
+    }
+   },
+   "ehalU": {
+    "N_AAC": {
+     "k": 9251,
+     "n": 69904,
+     "frac": 0.13234,
+     "ci": [
+      0.12985,
+      0.13487
+     ]
+    },
+    "N_AAT": {
+     "k": 8143,
+     "n": 71325,
+     "frac": 0.11417,
+     "ci": [
+      0.11185,
+      0.11652
+     ]
+    },
+    "K_CAA": {
+     "k": 22,
+     "n": 3907,
+     "frac": 0.00563,
+     "ci": [
+      0.00372,
+      0.00851
+     ]
+    },
+    "K_CAG": {
+     "k": 364,
+     "n": 84764,
+     "frac": 0.00429,
+     "ci": [
+      0.00388,
+      0.00476
+     ]
+    }
+   }
+  },
+  "K_CAA_followup": {
+   "n_sites": 20,
+   "high_sites": 7,
+   "high_events": 55,
+   "events": 74,
+   "aligned": 19,
+   "aligned_CAA": 19,
+   "unaligned": 1,
+   "K_psms": 74,
+   "K_psms_ms1_mono": 74,
+   "K_psms_median_abs_ppm": 0.64,
+   "K_psms_other_mods": 39,
+   "natural_QK_peptides": [
+    "DLGEEGVKR"
+   ],
+   "posthoc_diff": 0.00195242,
+   "posthoc_ci": [
+    3e-05,
+    0.00461
+   ]
+  },
+  "K_CAA_site_concentration": {
+   "bfib": {
+    "sites": 7,
+    "share": 0.743,
+    "events": 74
+   },
+   "ehalU": {
+    "sites": 3,
+    "share": 0.818,
+    "events": 22
+   },
+   "mels": {
+    "sites": 6,
+    "share": 0.708,
+    "events": 24
+   },
+   "prum": {
+    "sites": 3,
+    "share": 0.36,
+    "events": 25
+   }
+  },
+  "Q_over_N_range": [
+   0.051,
+   0.061
+  ],
+  "label": "final_lt2kDa_2ppm"
+ }
+}

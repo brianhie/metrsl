@@ -1,0 +1,23 @@
+figure	panel	claim	claim_source	recomputed	agrees	note
+fig1	b	324 minimal Dollo losses (draft text)	draft text; loss_clades_final.tsv	324	True	recomputed on the tree 324; table 324
+fig1	b	route-less tips inside loss clades	loss_clades_final.tsv (sum n_known_routeless)	546	True	
+fig1	b	raw-flag tiers isolate/multi/single = 20/40/264 (metrsl_loss_clades reliab)	census_gtdb/metrsl_loss_clades.tsv	{'single': 264, 'multi': 40, 'isolate': 20}	True	
+fig1	b	per-clade cultured / axenic-or-prey-independent isolate counts equal the clade audit	profile/mless/isolate_audit_clades.tsv	324 clades; identical: True	True	
+fig1	b	loss clades with a cultured isolate 19 (was 20), 16 with an axenic or prey-independent culture (isolate audit)	analysis notes	19; 16	True	
+fig1	c	per-family HQ / route-less / raw-flag isolate counts (all domains)	by_family_final.tsv	115 of 115 families identical	True	
+fig1	c	per-phylum HQ / route-less counts (all domains)	by_phylum_final.tsv	187 phyla identical	True	
+fig1	c	546 of 91,415 HQ reps (0.60%), 38 isolates (draft text; all domains)	draft text	546 of 91415 (0.60%); raw-flag isolates 38	True	
+fig1	c	bacteria only: 546/88,303 HQ species (0.62%) (figure audit 2026-12-08, S11)	figure audit notes	546/88303 (0.62%)	True	
+fig1	c	route-less census 'isolates': 37 cultured + 1 uncultured (Ca. Enterovibrio escacola GCF_002464935.1) (isolate audit)	analysis notes	37 cultured; uncultured ['GCF_002464935.1']	True	
+fig1	d	324 losses; 52 with >=2 route-less genomes; 20 with an isolate (draft text; raw flag)	draft text	{'isolate': 20, 'multi': 40, 'single': 264, 'ge2': 52, 'total': 324}	True	
+fig1	d	strict subset: 285 losses, 20 with an isolate (analysis notes; raw flag)	analysis notes	{'isolate': 20, 'multi': 37, 'single': 228, 'ge2': 49, 'total': 285}	True	
+fig1	d	audited: 19 loss clades with a cultured isolate (was 20); reliable 59 (was 60) (isolate audit)	analysis notes	19 with a cultured isolate; reliable 59; strict 19	True	
+fig1	d	audited corrected count 162.9, Clopper-Pearson 145.2-184.7 (independent figure audit 2026-12-08)	figure audit notes	162.9 (145.2-184.7)	True	
+fig1	d	artifact-corrected 163.8, Clopper-Pearson range 146-185 (raw isolate flag)	analysis notes	163.8 (146-185)	True	
+fig1	e	clean deletions: 0 genes in the gatCAB slot (A. deltae) and the glnS slot (B. fibrisolvens D1) (draft text)	draft text	[{'pair': 'ATO_gat_Aminutum_vs_Adeltae', 'slot_genes': 0, 'n_flank_hits': 13, 'query_flipped': False}, {'pair': 'BUT_glnS_Bfib_C_vs_Bfib_D1', 'slot_genes': 0, 'n_flank_hits': 15, 'query_flipped': False}]	True	
+fig1	f	per-organism +0.984 fractions from the per-sample counts equal the summary table	data/omics_results/prot_qsite_final_lt2kDa_2ppm_summary.tsv	16 organism x codon cells; mismatches []	True	
+fig1	f	+0.984 on Gln is chemical deamidation at 0.051-0.061 of the Asn rate per strain, about a twentieth (supersedes the pilot wording 'about a tenth')	analysis notes	{'bfib': 0.061, 'mels': 0.052, 'prum': 0.051, 'ehalU': 0.052}	True	Q(any)/N(any) +0.984 fraction per organism
+fig1	f	unrounded verdict table reproduces the rounded compare table (upper 95% bounds)	data/omics_results/prot_qsite_final_lt2kDa_2ppm_verdict.tsv	mismatches []	True	
+fig1	f	control range at CAG recomputed from per-sample counts equals control_range.tsv	data/omics_results/prot_qsite_final_lt2kDa_2ppm_control_range.tsv	mine [0.00494, 0.00636] vs [0.0049401, 0.00635883]	True	
+fig1	f	CAA K-form: high-fraction sites and events in the site table equal the post hoc drop table	data/omics_results/prot_qsite_final_lt2kDa_2ppm_posthoc_Kdrop.tsv	sites 7 vs 7; events 55 vs 55	True	
+fig1	f	every alignable CAA K-site is CAA in both B. fibrisolvens genomes	data/omics_results/prot_qk_caa_bfib_sites.tsv	19/19 aligned	True	

@@ -1,0 +1,4 @@
+figure	panel	claim	claim_source	recomputed	agrees	note
+ed4	a	AsnA gain recovered in 5/7 Atopobiaceae losses; 8 Lancefieldella-only families (draft text)	draft text	AsnA >=0.9 in 5/7; 8 families; max strong fraction elsewhere 0.03	True	
+ed4	c	core convergent scan: 0/363 faster on every stem; 0 with excess convergent substitutions (draft text)	draft text	0/363; 0/363	True	
+ed4	g	positive control GatA×GatB ipSAE 0.91; strict candidates <= 0.013; moonlighting <= 0.05 (analysis notes)	analysis notes	{'Gat subunit pairs (positive)': 0.911175, 'GluRS × tRNA-Gln (positive)': 0.764611, 'strict candidates × GluRS': 0.012618, 'strict candidates × tRNA-Gln': 0.0, 'amidation enzymes × GluRS': 0.0181, 'amidation enzymes × tRNA-Gln': 0.051002, 'decoys × GluRS': 0.42309, 'decoys × tRNA-Gln': 0.051489}	True	

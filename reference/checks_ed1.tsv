@@ -1,0 +1,4 @@
+figure	panel	claim	claim_source	recomputed	agrees	note
+ed1	a	13 loss clades; 8 with >=3 route-less genomes; 6 with isolates (analysis notes; draft text: 8 clades, 6 isolate-supported)	analysis notes; draft text	13 clades; >=3: 8; with isolate: 6	True	
+ed1	a	every route-less isolate in the Atopobiaceae tree is an audited cultured isolate (isolate audit)	results/isolate_audit.tsv	29/29	True	
+ed1	a	C2: Lancefieldella 485/486 route-less incl. 13 of 14 isolates; the 14th is the misnamed GatCAB+ Marseille-QA0953	draft text	485/486 route-less; 13 of 14 isolates; clade isolates 13	True	

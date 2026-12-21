@@ -1,0 +1,12 @@
+figure	panel	source	columns_filter	script
+ed1	a	data/genomics/profile/tree/A_atopobiaceae.nwk	species tree (losses.py), rooted on non-Atopobiaceae Coriobacteriia (as losses.py)	src/fig1.py:panel_e
+ed1	a	data/genomics/profile/tree/A_atopobiaceae_tips.tsv	species tree (losses.py), rooted on non-Atopobiaceae Coriobacteriia (as losses.py)	src/fig1.py:panel_e
+ed1	a	data/genomics/profile/route_calls.tsv	routes/routeless/isolate/hq (LQ MAG = unknown); GatA,GatB_best>=200; GatC_best>=TC(47.1)	src/fig1.py:panel_e
+ed1	a	data/genomics/profile/route_status.tsv	GlnRS_best>=250 or beta-barrel protein; GluRS_strong	src/fig1.py:panel_e
+ed1	a	data/genomics/profile/amido_domains_per_genome.tsv	AsnA Pfam copies > 0 (table covers isolate/HQ genomes; LQ MAG cells left blank)	src/fig1.py:panel_e
+ed1	a	data/genomics/profile/tree/losses_A_atopobiaceae.tsv	cross-check of the recomputed loss clades	src/fig1.py:panel_e
+ed1	b	data/genomics/profile/tree/B_bdellovibrionota.nwk	species tree (no Oligoflexia tips, so the outgroup rooting leaves it as it is); c__Bacteriovoracia, a clade of the unrooted tree, shown as the subtree rooted on their stem (as fig_bac_loss_order.py)	src/fig1.py:panel_f
+ed1	b	data/genomics/meta/gtdb_r226_subset.tsv	species tree (no Oligoflexia tips, so the outgroup rooting leaves it as it is); c__Bacteriovoracia, a clade of the unrooted tree, shown as the subtree rooted on their stem (as fig_bac_loss_order.py)	src/fig1.py:panel_f
+ed1	b	data/genomics_tables/bac_loss_order.tsv	GlnRS, GatCAB, routeless, tRNAGln_N73 per tip; isolate_or_HQ==0 -> blank	src/fig1.py:panel_f
+ed1	b	data/genomics/profile/tree/C_butyrivibrio.nwk	Butyrivibrio species tree, midpoint-rooted, pruned to g__Butyrivibrio	src/fig1.py:panel_f
+ed1	b	data/genomics/profile/route_calls.tsv	Butyrivibrio species tree, midpoint-rooted, pruned to g__Butyrivibrio	src/fig1.py:panel_f

@@ -1,0 +1,1990 @@
+{
+ "a": {
+  "tree_id": "all_C60",
+  "tree": {
+   "tree": "T1_all_C60_rooted.nwk",
+   "source": "main",
+   "np_ligases": true,
+   "m2_key": "MetRS2+MetRS-L+NP",
+   "model": "LG+C60+F+G (PMSF)",
+   "alignment": "T1 (50% gap filter, 550 cols)",
+   "taxon_set": "all taxa; 11 outgroups",
+   "logL": -284237.4452,
+   "root": "outgroups not a clade; rooted on the 8 IleRS/ValRS/LeuRS leaves",
+   "root_split": {
+    "children": [
+     8,
+     365
+    ],
+    "outgroup_side": [
+     "Bsubtilis IleRS (Q45477)",
+     "Bsubtilis LeuRS (P36430)",
+     "Bsubtilis ValRS (Q05873)",
+     "Ecoli IleRS (P00956)",
+     "Ecoli LeuRS (P07813)",
+     "Ecoli ValRS (P07118)",
+     "Human cyto IleRS (P41252)",
+     "Tthermophilus IleRS (P56690)"
+    ]
+   },
+   "n_tips": 373,
+   "groups": {
+    "MetRS1": 168,
+    "MetRS2": 119,
+    "MetRS-L": 70,
+    "outgroup": 11,
+    "NP": 5
+   },
+   "supports": {
+    "MetRS-L": "100/100",
+    "KASSS": "100/100",
+    "KMSKS": "100/100",
+    "MetRS-L+sister": "47/73.4",
+    "MetRS2+MetRS-L+NP": "99/100",
+    "MetRS1": "99/91.5"
+   },
+   "MetRS2_alone_monophyletic": false,
+   "key_nodes_marked": [
+    "MetRS-L",
+    "MetRS-L+sister",
+    "MetRS2+MetRS-L+NP",
+    "MetRS1"
+   ],
+   "n_leaves": {
+    "MetRS-L": 70,
+    "KASSS": 45,
+    "KMSKS": 25,
+    "MetRS2+MetRS-L+NP": 194,
+    "MetRS1": 168,
+    "MetRS-L+sister": 92
+   },
+   "sister": {
+    "n": 22,
+    "groups": {
+     "MetRS2": 22
+    },
+    "domains": {
+     "d__Archaea": 14,
+     "d__Bacteria": 6,
+     "reference": 2
+    },
+    "references": [
+     "Human MARS1 MetRS (P56192) [MetRS2]",
+     "Yeast MES1 MetRS (P00958) [MetRS2]"
+    ]
+   },
+   "sister_label": "MetRS-L + immediate sister: archaeo-eukaryotic MetRS2 group (22: 14 archaeal + 6 bacterial MetRS2, human/yeast cytoplasmic MetRS)",
+   "immediate_sister": "archaeo-eukaryotic MetRS2 group (22: 14 archaeal + 6 bacterial MetRS2, human/yeast cytoplasmic MetRS)",
+   "sister_kind": {
+    "kind": "archaeo-eukaryotic",
+    "ok": true,
+    "n": 22,
+    "n_archaea": 14,
+    "n_bacteria": 6,
+    "cytoplasmic": [
+     "REFCYTO|Human_MARS1|P56192",
+     "REFCYTO|Yeast_MES1|P00958"
+    ]
+   },
+   "sister_is_m2": false,
+   "sister_detail": null,
+   "sister_strong": false,
+   "placement": "nested within MetRS2",
+   "metrsl_route_status": {
+    "bearing": 36,
+    "not_HQ": 24,
+    "routeless": 9,
+    "unknown_control_failed": 1
+   },
+   "outgroups": {
+    "n": 11,
+    "types": [
+     "IleRS",
+     "ValRS",
+     "LeuRS",
+     "CysRS"
+    ],
+    "leaf_class": [
+     "outgroup (class Ia aaRS)"
+    ],
+    "root_types": [
+     "IleRS",
+     "ValRS",
+     "LeuRS"
+    ],
+    "n_root": 8,
+    "others": {
+     "types": [
+      "CysRS"
+     ],
+     "n": 3,
+     "placement": {
+      "monophyletic": true,
+      "support": "100/100",
+      "with_groups": {
+       "MetRS1": 168
+      },
+      "with_support": "73/23.6",
+      "sister_to_ingroup": false
+     }
+    }
+   },
+   "ecoli": {
+    "leaf": "REFM2|Ecoli|P00959",
+    "group": "MetRS2",
+    "label": "Ecoli MetRS (P00959) [MetRS2]"
+   }
+  },
+  "drawing": {
+   "layout": "circular",
+   "depth_cap": 6.0124559664,
+   "shortened_branches": {
+    "Spb40_MetRSlike [NP ligase]": 3.5600864
+   },
+   "group_arcs": {
+    "outgroup": 1,
+    "MetRS1": 1,
+    "MetRS2": 2,
+    "NP": 1,
+    "MetRS-L": 1
+   },
+   "strong_node": {
+    "UFBoot": 95,
+    "SH_aLRT": 80
+   },
+   "scale_bar": 1.0
+  },
+  "ufboot": {
+   "log": "data/genomics/profile/metrsl/placement/runs/T1_all.C60.log",
+   "converged": true,
+   "iterations": 800,
+   "ufboot_replicates": 1000,
+   "nm": null,
+   "analyses_in_log": 1,
+   "command": "iqtree3 -s data/genomics/profile/metrsl/placement/aln/T1_all.afa -m LG+C60+F+G -ft data/genomics/profile/metrsl/placement/runs/T1_all.LG.treefile -B 1000 -alrt 1000 -T 30 --prefix data/genomics/profile/metrsl/placement/runs/T1_all.C60 -redo -quiet"
+  },
+  "sister_tally": {
+   "n_runs": 28,
+   "categories": [
+    {
+     "key": "MetRS2 of Eisenbacteria CAIMUX01 + Fermentibacterota JAFGKV01 (MAGs)",
+     "kind": "MAGs",
+     "n": 10,
+     "runs": [
+      "T1_KASSS.C20",
+      "T1_MRSLslow.LG",
+      "T1_all.C20",
+      "T1_all.MF",
+      "T1_noFastCanon.C20",
+      "T1_noNP.C20",
+      "T1_none.LG",
+      "T1_og_CysRS.LG",
+      "T1_og_LeuRS.C20",
+      "T1_og_ValRS.C20"
+     ],
+     "drawn": false,
+     "genomes": [
+      "Eisenbacteria CAIMUX01",
+      "Fermentibacterota JAFGKV01"
+     ],
+     "descriptions": [
+      "MetRS2 of Eisenbacteria CAIMUX01 + Fermentibacterota JAFGKV01 (MAGs)"
+     ]
+    },
+    {
+     "key": "MetRS2 of Eisenbacteria CAIMUX01 (MAG)",
+     "kind": "MAGs",
+     "n": 6,
+     "runs": [
+      "T1_KMSKS.LG",
+      "T1_all.LG",
+      "T1_noNP.LG",
+      "T1_og_IleRS.LG",
+      "T1_og_LeuRS.LG",
+      "T1_og_ValRS.LG"
+     ],
+     "drawn": false,
+     "genomes": [
+      "Eisenbacteria CAIMUX01"
+     ],
+     "descriptions": [
+      "MetRS2 of Eisenbacteria CAIMUX01 (MAG)"
+     ]
+    },
+    {
+     "key": "all MetRS2",
+     "kind": "all MetRS2",
+     "n": 5,
+     "runs": [
+      "T1_MRSLslow.C20",
+      "T1_noFastCanon.LG",
+      "T1_noNP.C60",
+      "T1_og_IleRS.C20",
+      "T2_all.LG"
+     ],
+     "drawn": false,
+     "genomes": null,
+     "descriptions": [
+      "all MetRS2 (119)",
+      "all MetRS2 + NP ligases (119 + 5)",
+      "all MetRS2 + NP ligases (97 + 5)"
+     ],
+     "with_np": 4
+    },
+    {
+     "key": "archaeo-eukaryotic",
+     "kind": "archaeo-eukaryotic",
+     "n": 4,
+     "runs": [
+      "T1_KMSKS.C20",
+      "T1_all.C60",
+      "T1_none.C60",
+      "T1_og_CysRS.C20"
+     ],
+     "drawn": true,
+     "genomes": null,
+     "descriptions": [
+      "archaeo-eukaryotic MetRS2 group (22: 14 archaeal + 6 bacterial MetRS2, human/yeast cytoplasmic MetRS)"
+     ]
+    },
+    {
+     "key": "NP",
+     "kind": "NP",
+     "n": 3,
+     "runs": [
+      "T1_KASSS.LG",
+      "T1_none.C20",
+      "T2_all.C20"
+     ],
+     "drawn": false,
+     "genomes": null,
+     "descriptions": [
+      "NP ligases (5)"
+     ]
+    }
+   ]
+  },
+  "sister_across_runs": {
+   "alignment": "T1 (50% gap filter, 550 cols)",
+   "n_runs": 26,
+   "n_distinct": 7,
+   "same_taxon_set": {
+    "taxon_set": "all taxa; 11 outgroups",
+    "by_model": {
+     "LG+C20+F+G (PMSF)": "MetRS2 of Eisenbacteria CAIMUX01 + Fermentibacterota JAFGKV01 (MAGs)",
+     "LG+C60+F+G (PMSF)": "archaeo-eukaryotic MetRS2 group (22: 14 archaeal + 6 bacterial MetRS2, human/yeast cytoplasmic MetRS)",
+     "LG+G4": "MetRS2 of Eisenbacteria CAIMUX01 (MAG)",
+     "Q.PFAM+R10 (ModelFinder BIC)": "MetRS2 of Eisenbacteria CAIMUX01 + Fermentibacterota JAFGKV01 (MAGs)"
+    },
+    "n_distinct": 3
+   },
+   "by_taxon_set": {
+    "LG+C20+F+G (PMSF)": {
+     "n_taxon_sets": 11,
+     "n_distinct": 4
+    },
+    "LG+C60+F+G (PMSF)": {
+     "n_taxon_sets": 3,
+     "n_distinct": 2
+    },
+    "LG+G4": {
+     "n_taxon_sets": 11,
+     "n_distinct": 4
+    },
+    "Q.PFAM+R10 (ModelFinder BIC)": {
+     "n_taxon_sets": 1,
+     "n_distinct": 1
+    }
+   },
+   "varies_with_model": true,
+   "varies_with_taxon_set": true
+  },
+  "np_family_test": {
+   "n": 5,
+   "leaves": [
+    "NP_PyrN|sp|A0A516ELE7.1|PYRN_STRC6",
+    "NP_ForJ|QTK22492.1",
+    "NP_Spb40_MetRSlike|XOW80570.1",
+    "NP_ThzN|BGG72676.1",
+    "NP_NngM|XTJ91441.1"
+   ],
+   "labels": [
+    "PyrN",
+    "ForJ",
+    "Spb40",
+    "ThzN",
+    "NngM"
+   ],
+   "drawn_tree": {
+    "clade": true,
+    "support_UF_SH": "100/100"
+   },
+   "runs": {
+    "T1_KASSS.C20": {
+     "table": "main",
+     "taxon_set": "MetRS-L KASSS-type only",
+     "model": "LG+C20+F+G (PMSF)",
+     "clade": true,
+     "support_UF_SH": "100/100",
+     "metrsl_inside": 0
+    },
+    "T1_KASSS.LG": {
+     "table": "main",
+     "taxon_set": "MetRS-L KASSS-type only",
+     "model": "LG+G4",
+     "clade": true,
+     "support_UF_SH": "100/99.1",
+     "metrsl_inside": 0
+    },
+    "T1_KMSKS.C20": {
+     "table": "main",
+     "taxon_set": "MetRS-L KMSKS-type only",
+     "model": "LG+C20+F+G (PMSF)",
+     "clade": true,
+     "support_UF_SH": "100/99.9",
+     "metrsl_inside": 0
+    },
+    "T1_KMSKS.LG": {
+     "table": "main",
+     "taxon_set": "MetRS-L KMSKS-type only",
+     "model": "LG+G4",
+     "clade": true,
+     "support_UF_SH": "100/100",
+     "metrsl_inside": 0
+    },
+    "T1_MRSLslow.C20": {
+     "table": "main",
+     "taxon_set": "slowest half of MetRS-L",
+     "model": "LG+C20+F+G (PMSF)",
+     "clade": true,
+     "support_UF_SH": "100/99.8",
+     "metrsl_inside": 0
+    },
+    "T1_MRSLslow.LG": {
+     "table": "main",
+     "taxon_set": "slowest half of MetRS-L",
+     "model": "LG+G4",
+     "clade": true,
+     "support_UF_SH": "100/100",
+     "metrsl_inside": 0
+    },
+    "T1_all.C20": {
+     "table": "main",
+     "taxon_set": "all taxa; 11 outgroups",
+     "model": "LG+C20+F+G (PMSF)",
+     "clade": true,
+     "support_UF_SH": "100/99.9",
+     "metrsl_inside": 0
+    },
+    "T1_all.C60": {
+     "table": "main",
+     "taxon_set": "all taxa; 11 outgroups",
+     "model": "LG+C60+F+G (PMSF)",
+     "clade": true,
+     "support_UF_SH": "100/100",
+     "metrsl_inside": 0
+    },
+    "T1_all.LG": {
+     "table": "main",
+     "taxon_set": "all taxa; 11 outgroups",
+     "model": "LG+G4",
+     "clade": true,
+     "support_UF_SH": "100/100",
+     "metrsl_inside": 0
+    },
+    "T1_all.MF": {
+     "table": "main",
+     "taxon_set": "all taxa; 11 outgroups",
+     "model": "Q.PFAM+R10 (ModelFinder BIC)",
+     "clade": true,
+     "support_UF_SH": "100/100",
+     "metrsl_inside": 0
+    },
+    "T1_noFastCanon.C20": {
+     "table": "main",
+     "taxon_set": "fastest 10% canonical removed",
+     "model": "LG+C20+F+G (PMSF)",
+     "clade": true,
+     "support_UF_SH": "100/100",
+     "metrsl_inside": 0
+    },
+    "T1_noFastCanon.LG": {
+     "table": "main",
+     "taxon_set": "fastest 10% canonical removed",
+     "model": "LG+G4",
+     "clade": true,
+     "support_UF_SH": "100/100",
+     "metrsl_inside": 0
+    },
+    "T1_none.C20": {
+     "table": "main",
+     "taxon_set": "no outgroups (unrooted)",
+     "model": "LG+C20+F+G (PMSF)",
+     "clade": true,
+     "support_UF_SH": "100/99.9",
+     "metrsl_inside": 0
+    },
+    "T1_none.LG": {
+     "table": "main",
+     "taxon_set": "no outgroups (unrooted)",
+     "model": "LG+G4",
+     "clade": true,
+     "support_UF_SH": "100/100",
+     "metrsl_inside": 0
+    },
+    "T1_og_CysRS.C20": {
+     "table": "main",
+     "taxon_set": "CysRS outgroup only",
+     "model": "LG+C20+F+G (PMSF)",
+     "clade": true,
+     "support_UF_SH": "100/100",
+     "metrsl_inside": 0
+    },
+    "T1_og_CysRS.LG": {
+     "table": "main",
+     "taxon_set": "CysRS outgroup only",
+     "model": "LG+G4",
+     "clade": true,
+     "support_UF_SH": "100/100",
+     "metrsl_inside": 0
+    },
+    "T1_og_IleRS.C20": {
+     "table": "main",
+     "taxon_set": "IleRS outgroup only",
+     "model": "LG+C20+F+G (PMSF)",
+     "clade": true,
+     "support_UF_SH": "100/100",
+     "metrsl_inside": 0
+    },
+    "T1_og_IleRS.LG": {
+     "table": "main",
+     "taxon_set": "IleRS outgroup only",
+     "model": "LG+G4",
+     "clade": true,
+     "support_UF_SH": "100/100",
+     "metrsl_inside": 0
+    },
+    "T1_og_LeuRS.C20": {
+     "table": "main",
+     "taxon_set": "LeuRS outgroup only",
+     "model": "LG+C20+F+G (PMSF)",
+     "clade": true,
+     "support_UF_SH": "100/99.9",
+     "metrsl_inside": 0
+    },
+    "T1_og_LeuRS.LG": {
+     "table": "main",
+     "taxon_set": "LeuRS outgroup only",
+     "model": "LG+G4",
+     "clade": true,
+     "support_UF_SH": "100/98.7",
+     "metrsl_inside": 0
+    },
+    "T1_og_ValRS.C20": {
+     "table": "main",
+     "taxon_set": "ValRS outgroup only",
+     "model": "LG+C20+F+G (PMSF)",
+     "clade": true,
+     "support_UF_SH": "99/100",
+     "metrsl_inside": 0
+    },
+    "T1_og_ValRS.LG": {
+     "table": "main",
+     "taxon_set": "ValRS outgroup only",
+     "model": "LG+G4",
+     "clade": true,
+     "support_UF_SH": "100/100",
+     "metrsl_inside": 0
+    },
+    "T2_all.C20": {
+     "table": "main",
+     "taxon_set": "all taxa; 11 outgroups",
+     "model": "LG+C20+F+G (PMSF)",
+     "clade": true,
+     "support_UF_SH": "100/99.7",
+     "metrsl_inside": 0
+    },
+    "T2_all.LG": {
+     "table": "main",
+     "taxon_set": "all taxa; 11 outgroups",
+     "model": "LG+G4",
+     "clade": true,
+     "support_UF_SH": "100/100",
+     "metrsl_inside": 0
+    },
+    "T1_none.C60": {
+     "table": "no-NP control",
+     "taxon_set": "no outgroups (unrooted)",
+     "model": "LG+C60+F+G (PMSF)",
+     "clade": true,
+     "support_UF_SH": "100/99.9",
+     "metrsl_inside": 0
+    }
+   },
+   "runs_without_np": [
+    "T1_noNP.C20",
+    "T1_noNP.C60",
+    "T1_noNP.LG"
+   ],
+   "n_runs": 25,
+   "n_clade": 25,
+   "n_metrsl_inside": 0,
+   "support_range": [
+    "99/100",
+    "100/98.7",
+    "100/99.1",
+    "100/99.7",
+    "100/99.8",
+    "100/99.9",
+    "100/100"
+   ]
+  }
+ },
+ "b": {
+  "status": "drawn",
+  "rows": [
+   {
+    "run": "T1_all.LG",
+    "table": "main",
+    "alignment": "T1 (50% gap filter, 550 cols)",
+    "taxon_set": "all taxa; 11 outgroups",
+    "model": "LG+G4",
+    "n_taxa": 373,
+    "np_ligases": true,
+    "unrooted": false,
+    "set_label": "all taxa",
+    "model_label": "LG",
+    "metrsl": "100/100",
+    "metrs2": "99/99.7",
+    "metrs1": false,
+    "sister_support": "75/63.5",
+    "sister": "MetRS2 of Eisenbacteria CAIMUX01 (MAG)",
+    "sister_label": "1 MAG",
+    "placement": "nested within MetRS2",
+    "metrs1_table": false,
+    "ufboot": {
+     "log": "data/genomics/profile/metrsl/placement/runs/T1_all.LG.log",
+     "converged": false,
+     "iterations": 1001,
+     "ufboot_replicates": 1000,
+     "nm": null,
+     "analyses_in_log": 1,
+     "command": "iqtree3 -s data/genomics/profile/metrsl/placement/aln/T1_all.afa -m LG+G4 -B 1000 -alrt 1000 -T 16 --prefix data/genomics/profile/metrsl/placement/runs/T1_all.LG -redo -quiet"
+    }
+   },
+   {
+    "run": "T1_all.C20",
+    "table": "main",
+    "alignment": "T1 (50% gap filter, 550 cols)",
+    "taxon_set": "all taxa; 11 outgroups",
+    "model": "LG+C20+F+G (PMSF)",
+    "n_taxa": 373,
+    "np_ligases": true,
+    "unrooted": false,
+    "set_label": "all taxa",
+    "model_label": "C20",
+    "metrsl": "100/100",
+    "metrs2": "100/99.4",
+    "metrs1": false,
+    "sister_support": "100/97.2",
+    "sister": "MetRS2 of Eisenbacteria CAIMUX01 + Fermentibacterota JAFGKV01 (MAGs)",
+    "sister_label": "2 MAGs",
+    "placement": "nested within MetRS2",
+    "metrs1_table": false,
+    "ufboot": {
+     "log": "data/genomics/profile/metrsl/placement/runs/T1_all.C20.log",
+     "converged": false,
+     "iterations": 1001,
+     "ufboot_replicates": 1000,
+     "nm": null,
+     "analyses_in_log": 1,
+     "command": "iqtree3 -s data/genomics/profile/metrsl/placement/aln/T1_all.afa -m LG+C20+F+G -ft data/genomics/profile/metrsl/placement/runs/T1_all.LG.treefile -B 1000 -alrt 1000 -T 16 --prefix data/genomics/profile/metrsl/placement/runs/T1_all.C20 -redo -quiet"
+    }
+   },
+   {
+    "run": "T1_all.C60",
+    "table": "main",
+    "alignment": "T1 (50% gap filter, 550 cols)",
+    "taxon_set": "all taxa; 11 outgroups",
+    "model": "LG+C60+F+G (PMSF)",
+    "n_taxa": 373,
+    "np_ligases": true,
+    "unrooted": false,
+    "set_label": "all taxa",
+    "model_label": "C60",
+    "metrsl": "100/100",
+    "metrs2": "99/100",
+    "metrs1": false,
+    "sister_support": "47/73.4",
+    "sister": "archaeo-eukaryotic MetRS2 group (22: 14 archaeal + 6 bacterial MetRS2, human/yeast cytoplasmic MetRS)",
+    "sister_label": "AE MetRS2",
+    "placement": "nested within MetRS2",
+    "metrs1_table": false,
+    "ufboot": {
+     "log": "data/genomics/profile/metrsl/placement/runs/T1_all.C60.log",
+     "converged": true,
+     "iterations": 800,
+     "ufboot_replicates": 1000,
+     "nm": null,
+     "analyses_in_log": 1,
+     "command": "iqtree3 -s data/genomics/profile/metrsl/placement/aln/T1_all.afa -m LG+C60+F+G -ft data/genomics/profile/metrsl/placement/runs/T1_all.LG.treefile -B 1000 -alrt 1000 -T 30 --prefix data/genomics/profile/metrsl/placement/runs/T1_all.C60 -redo -quiet"
+    }
+   },
+   {
+    "run": "T1_all.MF",
+    "table": "main",
+    "alignment": "T1 (50% gap filter, 550 cols)",
+    "taxon_set": "all taxa; 11 outgroups",
+    "model": "Q.PFAM+R10 (ModelFinder BIC)",
+    "n_taxa": 373,
+    "np_ligases": true,
+    "unrooted": false,
+    "set_label": "all taxa",
+    "model_label": "MF",
+    "metrsl": "100/100",
+    "metrs2": "99/98.4",
+    "metrs1": false,
+    "sister_support": "100/97.7",
+    "sister": "MetRS2 of Eisenbacteria CAIMUX01 + Fermentibacterota JAFGKV01 (MAGs)",
+    "sister_label": "2 MAGs",
+    "placement": "nested within MetRS2",
+    "metrs1_table": false,
+    "ufboot": {
+     "log": "data/genomics/profile/metrsl/placement/runs/T1_all.MF.log",
+     "converged": false,
+     "iterations": 1001,
+     "ufboot_replicates": 1000,
+     "nm": null,
+     "analyses_in_log": 1,
+     "command": "iqtree3 -s data/genomics/profile/metrsl/placement/aln/T1_all.afa -m MFP -B 1000 -alrt 1000 -T 16 --prefix data/genomics/profile/metrsl/placement/runs/T1_all.MF -redo -quiet -mset LG,WAG,JTT,Q.pfam -mrate G,R"
+    }
+   },
+   {
+    "run": "T1_noNP.LG",
+    "table": "no-NP control",
+    "alignment": "T1 (50% gap filter, 550 cols)",
+    "taxon_set": "no NP ligases; 11 outgroups",
+    "model": "LG+G4",
+    "n_taxa": 368,
+    "np_ligases": false,
+    "unrooted": false,
+    "set_label": "no NP ligases",
+    "model_label": "LG",
+    "metrsl": "100/100",
+    "metrs2": "100/99.8",
+    "metrs1": false,
+    "sister_support": "70/20.4",
+    "sister": "MetRS2 of Eisenbacteria CAIMUX01 (MAG)",
+    "sister_label": "1 MAG",
+    "placement": "nested within MetRS2",
+    "metrs1_table": false,
+    "ufboot": {
+     "log": "data/placement_noNP/runs/T1_noNP.LG.log",
+     "converged": false,
+     "iterations": 1001,
+     "ufboot_replicates": 1000,
+     "nm": null,
+     "analyses_in_log": 1,
+     "command": "iqtree3 -s data/placement_noNP/aln/T1_noNP.afa -m LG+G4 -B 1000 -alrt 1000 -T 16 --prefix data/placement_noNP/runs/T1_noNP.LG -redo -quiet"
+    }
+   },
+   {
+    "run": "T1_noNP.C20",
+    "table": "no-NP control",
+    "alignment": "T1 (50% gap filter, 550 cols)",
+    "taxon_set": "no NP ligases; 11 outgroups",
+    "model": "LG+C20+F+G (PMSF)",
+    "n_taxa": 368,
+    "np_ligases": false,
+    "unrooted": false,
+    "set_label": "no NP ligases",
+    "model_label": "C20",
+    "metrsl": "100/100",
+    "metrs2": "99/99.4",
+    "metrs1": false,
+    "sister_support": "100/97",
+    "sister": "MetRS2 of Eisenbacteria CAIMUX01 + Fermentibacterota JAFGKV01 (MAGs)",
+    "sister_label": "2 MAGs",
+    "placement": "nested within MetRS2",
+    "metrs1_table": false,
+    "ufboot": {
+     "log": "data/placement_noNP/runs/T1_noNP.C20.log",
+     "converged": false,
+     "iterations": 1001,
+     "ufboot_replicates": 1000,
+     "nm": null,
+     "analyses_in_log": 1,
+     "command": "iqtree3 -s data/placement_noNP/aln/T1_noNP.afa -m LG+C20+F+G -ft data/placement_noNP/runs/T1_noNP.LG.treefile -B 1000 -alrt 1000 -T 16 --prefix data/placement_noNP/runs/T1_noNP.C20 -redo -quiet"
+    }
+   },
+   {
+    "run": "T1_noNP.C60",
+    "table": "no-NP control",
+    "alignment": "T1 (50% gap filter, 550 cols)",
+    "taxon_set": "no NP ligases; 11 outgroups",
+    "model": "LG+C60+F+G (PMSF)",
+    "n_taxa": 368,
+    "np_ligases": false,
+    "unrooted": false,
+    "set_label": "no NP ligases",
+    "model_label": "C60",
+    "metrsl": "100/100",
+    "metrs2": "100/100",
+    "metrs1": false,
+    "sister_support": "100/100",
+    "sister": "all MetRS2 (119)",
+    "sister_label": "all MetRS2",
+    "placement": "sister to MetRS2",
+    "metrs1_table": false,
+    "ufboot": {
+     "log": "data/placement_noNP/runs_converge/T1_noNP.C60.nm5000.log",
+     "converged": true,
+     "iterations": 3700,
+     "ufboot_replicates": 1000,
+     "nm": 5000,
+     "analyses_in_log": 1,
+     "command": "iqtree3 -s data/placement_noNP/aln/T1_noNP.afa -m LG+C60+F+G -ft data/placement_noNP/runs/T1_noNP.LG.treefile -B 1000 -nm 5000 -alrt 1000 -T 30 --prefix data/placement_noNP/runs_converge/T1_noNP.C60.nm5000 -redo -quiet"
+    }
+   },
+   {
+    "run": "T1_none.LG",
+    "table": "main",
+    "alignment": "T1 (50% gap filter, 550 cols)",
+    "taxon_set": "no outgroups (unrooted)",
+    "model": "LG+G4",
+    "n_taxa": 362,
+    "np_ligases": true,
+    "unrooted": true,
+    "set_label": "no outgroups",
+    "model_label": "LG",
+    "metrsl": "100/100",
+    "metrs2": "100/100",
+    "metrs1": null,
+    "sister_support": "100/98.6",
+    "sister": "MetRS2 of Eisenbacteria CAIMUX01 + Fermentibacterota JAFGKV01 (MAGs)",
+    "sister_label": "2 MAGs",
+    "placement": "n/a (unrooted)",
+    "metrs1_table": false,
+    "ufboot": {
+     "log": "data/genomics/profile/metrsl/placement/runs/T1_none.LG.log",
+     "converged": true,
+     "iterations": 934,
+     "ufboot_replicates": 1000,
+     "nm": null,
+     "analyses_in_log": 1,
+     "command": "iqtree3 -s data/genomics/profile/metrsl/placement/aln/T1_none.afa -m LG+G4 -B 1000 -alrt 1000 -T 16 --prefix data/genomics/profile/metrsl/placement/runs/T1_none.LG -redo -quiet"
+    }
+   },
+   {
+    "run": "T1_none.C20",
+    "table": "main",
+    "alignment": "T1 (50% gap filter, 550 cols)",
+    "taxon_set": "no outgroups (unrooted)",
+    "model": "LG+C20+F+G (PMSF)",
+    "n_taxa": 362,
+    "np_ligases": true,
+    "unrooted": true,
+    "set_label": "no outgroups",
+    "model_label": "C20",
+    "metrsl": "100/99.9",
+    "metrs2": "100/100",
+    "metrs1": null,
+    "sister_support": "87/76.8",
+    "sister": "NP ligases (5)",
+    "sister_label": "NP ligases (5)",
+    "placement": "n/a (unrooted)",
+    "metrs1_table": false,
+    "ufboot": {
+     "log": "data/genomics/profile/metrsl/placement/runs/T1_none.C20.log",
+     "converged": false,
+     "iterations": 1001,
+     "ufboot_replicates": 1000,
+     "nm": null,
+     "analyses_in_log": 1,
+     "command": "iqtree3 -s data/genomics/profile/metrsl/placement/aln/T1_none.afa -m LG+C20+F+G -ft data/genomics/profile/metrsl/placement/runs/T1_none.LG.treefile -B 1000 -alrt 1000 -T 16 --prefix data/genomics/profile/metrsl/placement/runs/T1_none.C20 -redo -quiet"
+    }
+   },
+   {
+    "run": "T1_none.C60",
+    "table": "no-NP control",
+    "alignment": "T1 (50% gap filter, 550 cols)",
+    "taxon_set": "no outgroups (unrooted)",
+    "model": "LG+C60+F+G (PMSF)",
+    "n_taxa": 362,
+    "np_ligases": true,
+    "unrooted": true,
+    "set_label": "no outgroups",
+    "model_label": "C60",
+    "metrsl": "100/100",
+    "metrs2": "100/100",
+    "metrs1": null,
+    "sister_support": "86/89.6",
+    "sister": "archaeo-eukaryotic MetRS2 group (22: 14 archaeal + 6 bacterial MetRS2, human/yeast cytoplasmic MetRS)",
+    "sister_label": "AE MetRS2",
+    "placement": "n/a (unrooted)",
+    "metrs1_table": false,
+    "ufboot": {
+     "log": "data/genomics/profile/metrsl/placement/runs/T1_none.C60.log",
+     "converged": true,
+     "iterations": 693,
+     "ufboot_replicates": 1000,
+     "nm": null,
+     "analyses_in_log": 1,
+     "command": "iqtree3 -s data/genomics/profile/metrsl/placement/aln/T1_none.afa -m LG+C60+F+G -ft data/genomics/profile/metrsl/placement/runs/T1_none.LG.treefile -B 1000 -alrt 1000 -T 30 --prefix data/genomics/profile/metrsl/placement/runs/T1_none.C60 -redo -quiet"
+    }
+   },
+   {
+    "run": "T1_og_CysRS.LG",
+    "table": "main",
+    "alignment": "T1 (50% gap filter, 550 cols)",
+    "taxon_set": "CysRS outgroup only",
+    "model": "LG+G4",
+    "n_taxa": 365,
+    "np_ligases": true,
+    "unrooted": false,
+    "set_label": "CysRS\noutgroup only",
+    "model_label": "LG",
+    "metrsl": "100/100",
+    "metrs2": "98/99.4",
+    "metrs1": false,
+    "sister_support": "100/98.5",
+    "sister": "MetRS2 of Eisenbacteria CAIMUX01 + Fermentibacterota JAFGKV01 (MAGs)",
+    "sister_label": "2 MAGs",
+    "placement": "nested within MetRS2",
+    "metrs1_table": false,
+    "ufboot": {
+     "log": "data/genomics/profile/metrsl/placement/runs/T1_og_CysRS.LG.log",
+     "converged": false,
+     "iterations": 1001,
+     "ufboot_replicates": 1000,
+     "nm": null,
+     "analyses_in_log": 1,
+     "command": "iqtree3 -s data/genomics/profile/metrsl/placement/aln/T1_og_CysRS.afa -m LG+G4 -B 1000 -alrt 1000 -T 16 --prefix data/genomics/profile/metrsl/placement/runs/T1_og_CysRS.LG -redo -quiet"
+    }
+   },
+   {
+    "run": "T1_og_CysRS.C20",
+    "table": "main",
+    "alignment": "T1 (50% gap filter, 550 cols)",
+    "taxon_set": "CysRS outgroup only",
+    "model": "LG+C20+F+G (PMSF)",
+    "n_taxa": 365,
+    "np_ligases": true,
+    "unrooted": false,
+    "set_label": "CysRS\noutgroup only",
+    "model_label": "C20",
+    "metrsl": "100/100",
+    "metrs2": "97/98",
+    "metrs1": false,
+    "sister_support": "64/66.4",
+    "sister": "archaeo-eukaryotic MetRS2 group (22: 14 archaeal + 6 bacterial MetRS2, human/yeast cytoplasmic MetRS)",
+    "sister_label": "AE MetRS2",
+    "placement": "nested within MetRS2",
+    "metrs1_table": false,
+    "ufboot": {
+     "log": "data/genomics/profile/metrsl/placement/runs/T1_og_CysRS.C20.log",
+     "converged": true,
+     "iterations": 700,
+     "ufboot_replicates": 1000,
+     "nm": null,
+     "analyses_in_log": 1,
+     "command": "iqtree3 -s data/genomics/profile/metrsl/placement/aln/T1_og_CysRS.afa -m LG+C20+F+G -ft data/genomics/profile/metrsl/placement/runs/T1_og_CysRS.LG.treefile -B 1000 -alrt 1000 -T 16 --prefix data/genomics/profile/metrsl/placement/runs/T1_og_CysRS.C20 -redo -quiet"
+    }
+   },
+   {
+    "run": "T1_og_IleRS.LG",
+    "table": "main",
+    "alignment": "T1 (50% gap filter, 550 cols)",
+    "taxon_set": "IleRS outgroup only",
+    "model": "LG+G4",
+    "n_taxa": 366,
+    "np_ligases": true,
+    "unrooted": false,
+    "set_label": "IleRS\noutgroup only",
+    "model_label": "LG",
+    "metrsl": "100/100",
+    "metrs2": "100/99.9",
+    "metrs1": false,
+    "sister_support": "99/40.8",
+    "sister": "MetRS2 of Eisenbacteria CAIMUX01 (MAG)",
+    "sister_label": "1 MAG",
+    "placement": "nested within MetRS2",
+    "metrs1_table": false,
+    "ufboot": {
+     "log": "data/genomics/profile/metrsl/placement/runs/T1_og_IleRS.LG.log",
+     "converged": false,
+     "iterations": 1001,
+     "ufboot_replicates": 1000,
+     "nm": null,
+     "analyses_in_log": 1,
+     "command": "iqtree3 -s data/genomics/profile/metrsl/placement/aln/T1_og_IleRS.afa -m LG+G4 -B 1000 -alrt 1000 -T 16 --prefix data/genomics/profile/metrsl/placement/runs/T1_og_IleRS.LG -redo -quiet"
+    }
+   },
+   {
+    "run": "T1_og_IleRS.C20",
+    "table": "main",
+    "alignment": "T1 (50% gap filter, 550 cols)",
+    "taxon_set": "IleRS outgroup only",
+    "model": "LG+C20+F+G (PMSF)",
+    "n_taxa": 366,
+    "np_ligases": true,
+    "unrooted": false,
+    "set_label": "IleRS\noutgroup only",
+    "model_label": "C20",
+    "metrsl": "100/100",
+    "metrs2": "96/84.5",
+    "metrs1": false,
+    "sister_support": "96/84.5",
+    "sister": "all MetRS2 + NP ligases (119 + 5)",
+    "sister_label": "all MetRS2 + NP",
+    "placement": "sister to MetRS2",
+    "metrs1_table": false,
+    "ufboot": {
+     "log": "data/genomics/profile/metrsl/placement/runs/T1_og_IleRS.C20.log",
+     "converged": true,
+     "iterations": 800,
+     "ufboot_replicates": 1000,
+     "nm": null,
+     "analyses_in_log": 1,
+     "command": "iqtree3 -s data/genomics/profile/metrsl/placement/aln/T1_og_IleRS.afa -m LG+C20+F+G -ft data/genomics/profile/metrsl/placement/runs/T1_og_IleRS.LG.treefile -B 1000 -alrt 1000 -T 16 --prefix data/genomics/profile/metrsl/placement/runs/T1_og_IleRS.C20 -redo -quiet"
+    }
+   },
+   {
+    "run": "T1_og_LeuRS.LG",
+    "table": "main",
+    "alignment": "T1 (50% gap filter, 550 cols)",
+    "taxon_set": "LeuRS outgroup only",
+    "model": "LG+G4",
+    "n_taxa": 364,
+    "np_ligases": true,
+    "unrooted": false,
+    "set_label": "LeuRS\noutgroup only",
+    "model_label": "LG",
+    "metrsl": "100/100",
+    "metrs2": null,
+    "metrs1": false,
+    "sister_support": "98/45.3",
+    "sister": "MetRS2 of Eisenbacteria CAIMUX01 (MAG)",
+    "sister_label": "1 MAG",
+    "placement": "nested within MetRS2",
+    "metrs1_table": false,
+    "ufboot": {
+     "log": "data/genomics/profile/metrsl/placement/runs/T1_og_LeuRS.LG.log",
+     "converged": false,
+     "iterations": 1001,
+     "ufboot_replicates": 1000,
+     "nm": null,
+     "analyses_in_log": 1,
+     "command": "iqtree3 -s data/genomics/profile/metrsl/placement/aln/T1_og_LeuRS.afa -m LG+G4 -B 1000 -alrt 1000 -T 16 --prefix data/genomics/profile/metrsl/placement/runs/T1_og_LeuRS.LG -redo -quiet"
+    }
+   },
+   {
+    "run": "T1_og_LeuRS.C20",
+    "table": "main",
+    "alignment": "T1 (50% gap filter, 550 cols)",
+    "taxon_set": "LeuRS outgroup only",
+    "model": "LG+C20+F+G (PMSF)",
+    "n_taxa": 364,
+    "np_ligases": true,
+    "unrooted": false,
+    "set_label": "LeuRS\noutgroup only",
+    "model_label": "C20",
+    "metrsl": "100/100",
+    "metrs2": "97/99.7",
+    "metrs1": false,
+    "sister_support": "100/97.7",
+    "sister": "MetRS2 of Eisenbacteria CAIMUX01 + Fermentibacterota JAFGKV01 (MAGs)",
+    "sister_label": "2 MAGs",
+    "placement": "nested within MetRS2",
+    "metrs1_table": false,
+    "ufboot": {
+     "log": "data/genomics/profile/metrsl/placement/runs/T1_og_LeuRS.C20.log",
+     "converged": false,
+     "iterations": 1001,
+     "ufboot_replicates": 1000,
+     "nm": null,
+     "analyses_in_log": 1,
+     "command": "iqtree3 -s data/genomics/profile/metrsl/placement/aln/T1_og_LeuRS.afa -m LG+C20+F+G -ft data/genomics/profile/metrsl/placement/runs/T1_og_LeuRS.LG.treefile -B 1000 -alrt 1000 -T 16 --prefix data/genomics/profile/metrsl/placement/runs/T1_og_LeuRS.C20 -redo -quiet"
+    }
+   },
+   {
+    "run": "T1_og_ValRS.LG",
+    "table": "main",
+    "alignment": "T1 (50% gap filter, 550 cols)",
+    "taxon_set": "ValRS outgroup only",
+    "model": "LG+G4",
+    "n_taxa": 364,
+    "np_ligases": true,
+    "unrooted": false,
+    "set_label": "ValRS\noutgroup only",
+    "model_label": "LG",
+    "metrsl": "100/100",
+    "metrs2": "100/100",
+    "metrs1": false,
+    "sister_support": "100/78.1",
+    "sister": "MetRS2 of Eisenbacteria CAIMUX01 (MAG)",
+    "sister_label": "1 MAG",
+    "placement": "nested within MetRS2",
+    "metrs1_table": false,
+    "ufboot": {
+     "log": "data/genomics/profile/metrsl/placement/runs/T1_og_ValRS.LG.log",
+     "converged": false,
+     "iterations": 1001,
+     "ufboot_replicates": 1000,
+     "nm": null,
+     "analyses_in_log": 1,
+     "command": "iqtree3 -s data/genomics/profile/metrsl/placement/aln/T1_og_ValRS.afa -m LG+G4 -B 1000 -alrt 1000 -T 16 --prefix data/genomics/profile/metrsl/placement/runs/T1_og_ValRS.LG -redo -quiet"
+    }
+   },
+   {
+    "run": "T1_og_ValRS.C20",
+    "table": "main",
+    "alignment": "T1 (50% gap filter, 550 cols)",
+    "taxon_set": "ValRS outgroup only",
+    "model": "LG+C20+F+G (PMSF)",
+    "n_taxa": 364,
+    "np_ligases": true,
+    "unrooted": false,
+    "set_label": "ValRS\noutgroup only",
+    "model_label": "C20",
+    "metrsl": "100/100",
+    "metrs2": "100/99.9",
+    "metrs1": false,
+    "sister_support": "91/97.8",
+    "sister": "MetRS2 of Eisenbacteria CAIMUX01 + Fermentibacterota JAFGKV01 (MAGs)",
+    "sister_label": "2 MAGs",
+    "placement": "nested within MetRS2",
+    "metrs1_table": false,
+    "ufboot": {
+     "log": "data/genomics/profile/metrsl/placement/runs/T1_og_ValRS.C20.log",
+     "converged": false,
+     "iterations": 1001,
+     "ufboot_replicates": 1000,
+     "nm": null,
+     "analyses_in_log": 1,
+     "command": "iqtree3 -s data/genomics/profile/metrsl/placement/aln/T1_og_ValRS.afa -m LG+C20+F+G -ft data/genomics/profile/metrsl/placement/runs/T1_og_ValRS.LG.treefile -B 1000 -alrt 1000 -T 16 --prefix data/genomics/profile/metrsl/placement/runs/T1_og_ValRS.C20 -redo -quiet"
+    }
+   },
+   {
+    "run": "T1_KASSS.LG",
+    "table": "main",
+    "alignment": "T1 (50% gap filter, 550 cols)",
+    "taxon_set": "MetRS-L KASSS-type only",
+    "model": "LG+G4",
+    "n_taxa": 348,
+    "np_ligases": true,
+    "unrooted": false,
+    "set_label": "KASSS-type\nMetRS-L only",
+    "model_label": "LG",
+    "metrsl": "100/100",
+    "metrs2": "99/99.4",
+    "metrs1": false,
+    "sister_support": "95/92.4",
+    "sister": "NP ligases (5)",
+    "sister_label": "NP ligases (5)",
+    "placement": "other",
+    "metrs1_table": false,
+    "ufboot": {
+     "log": "data/genomics/profile/metrsl/placement/runs/T1_KASSS.LG.log",
+     "converged": true,
+     "iterations": 751,
+     "ufboot_replicates": 1000,
+     "nm": null,
+     "analyses_in_log": 1,
+     "command": "iqtree3 -s data/genomics/profile/metrsl/placement/aln/T1_KASSS.afa -m LG+G4 -B 1000 -alrt 1000 -T 16 --prefix data/genomics/profile/metrsl/placement/runs/T1_KASSS.LG -redo -quiet"
+    }
+   },
+   {
+    "run": "T1_KASSS.C20",
+    "table": "main",
+    "alignment": "T1 (50% gap filter, 550 cols)",
+    "taxon_set": "MetRS-L KASSS-type only",
+    "model": "LG+C20+F+G (PMSF)",
+    "n_taxa": 348,
+    "np_ligases": true,
+    "unrooted": false,
+    "set_label": "KASSS-type\nMetRS-L only",
+    "model_label": "C20",
+    "metrsl": "100/100",
+    "metrs2": "99/99.1",
+    "metrs1": false,
+    "sister_support": "99/95.5",
+    "sister": "MetRS2 of Eisenbacteria CAIMUX01 + Fermentibacterota JAFGKV01 (MAGs)",
+    "sister_label": "2 MAGs",
+    "placement": "nested within MetRS2",
+    "metrs1_table": false,
+    "ufboot": {
+     "log": "data/genomics/profile/metrsl/placement/runs/T1_KASSS.C20.log",
+     "converged": false,
+     "iterations": 1001,
+     "ufboot_replicates": 1000,
+     "nm": null,
+     "analyses_in_log": 1,
+     "command": "iqtree3 -s data/genomics/profile/metrsl/placement/aln/T1_KASSS.afa -m LG+C20+F+G -ft data/genomics/profile/metrsl/placement/runs/T1_KASSS.LG.treefile -B 1000 -alrt 1000 -T 16 --prefix data/genomics/profile/metrsl/placement/runs/T1_KASSS.C20 -redo -quiet"
+    }
+   },
+   {
+    "run": "T1_KMSKS.LG",
+    "table": "main",
+    "alignment": "T1 (50% gap filter, 550 cols)",
+    "taxon_set": "MetRS-L KMSKS-type only",
+    "model": "LG+G4",
+    "n_taxa": 328,
+    "np_ligases": true,
+    "unrooted": false,
+    "set_label": "KMSKS-type\nMetRS-L only",
+    "model_label": "LG",
+    "metrsl": "100/100",
+    "metrs2": "98/99.5",
+    "metrs1": false,
+    "sister_support": "98/58.8",
+    "sister": "MetRS2 of Eisenbacteria CAIMUX01 (MAG)",
+    "sister_label": "1 MAG",
+    "placement": "nested within MetRS2",
+    "metrs1_table": false,
+    "ufboot": {
+     "log": "data/genomics/profile/metrsl/placement/runs/T1_KMSKS.LG.log",
+     "converged": true,
+     "iterations": 745,
+     "ufboot_replicates": 1000,
+     "nm": null,
+     "analyses_in_log": 1,
+     "command": "iqtree3 -s data/genomics/profile/metrsl/placement/aln/T1_KMSKS.afa -m LG+G4 -B 1000 -alrt 1000 -T 16 --prefix data/genomics/profile/metrsl/placement/runs/T1_KMSKS.LG -redo -quiet"
+    }
+   },
+   {
+    "run": "T1_KMSKS.C20",
+    "table": "main",
+    "alignment": "T1 (50% gap filter, 550 cols)",
+    "taxon_set": "MetRS-L KMSKS-type only",
+    "model": "LG+C20+F+G (PMSF)",
+    "n_taxa": 328,
+    "np_ligases": true,
+    "unrooted": false,
+    "set_label": "KMSKS-type\nMetRS-L only",
+    "model_label": "C20",
+    "metrsl": "100/100",
+    "metrs2": "96/100",
+    "metrs1": false,
+    "sister_support": "90/59.7",
+    "sister": "archaeo-eukaryotic MetRS2 group (22: 14 archaeal + 6 bacterial MetRS2, human/yeast cytoplasmic MetRS)",
+    "sister_label": "AE MetRS2",
+    "placement": "nested within MetRS2",
+    "metrs1_table": false,
+    "ufboot": {
+     "log": "data/genomics/profile/metrsl/placement/runs/T1_KMSKS.C20.log",
+     "converged": false,
+     "iterations": 1001,
+     "ufboot_replicates": 1000,
+     "nm": null,
+     "analyses_in_log": 1,
+     "command": "iqtree3 -s data/genomics/profile/metrsl/placement/aln/T1_KMSKS.afa -m LG+C20+F+G -ft data/genomics/profile/metrsl/placement/runs/T1_KMSKS.LG.treefile -B 1000 -alrt 1000 -T 16 --prefix data/genomics/profile/metrsl/placement/runs/T1_KMSKS.C20 -redo -quiet"
+    }
+   },
+   {
+    "run": "T1_MRSLslow.LG",
+    "table": "main",
+    "alignment": "T1 (50% gap filter, 550 cols)",
+    "taxon_set": "slowest half of MetRS-L",
+    "model": "LG+G4",
+    "n_taxa": 338,
+    "np_ligases": true,
+    "unrooted": false,
+    "set_label": "slowest half\nof MetRS-L",
+    "model_label": "LG",
+    "metrsl": "100/100",
+    "metrs2": "99/100",
+    "metrs1": false,
+    "sister_support": "100/98.3",
+    "sister": "MetRS2 of Eisenbacteria CAIMUX01 + Fermentibacterota JAFGKV01 (MAGs)",
+    "sister_label": "2 MAGs",
+    "placement": "nested within MetRS2",
+    "metrs1_table": false,
+    "ufboot": {
+     "log": "data/genomics/profile/metrsl/placement/runs/T1_MRSLslow.LG.log",
+     "converged": false,
+     "iterations": 1001,
+     "ufboot_replicates": 1000,
+     "nm": null,
+     "analyses_in_log": 2,
+     "command": "iqtree3 -s data/genomics/profile/metrsl/placement/aln/T1_MRSLslow.afa -m LG+G4 -B 1000 -alrt 1000 -T 16 --prefix data/genomics/profile/metrsl/placement/runs/T1_MRSLslow.LG -quiet"
+    }
+   },
+   {
+    "run": "T1_MRSLslow.C20",
+    "table": "main",
+    "alignment": "T1 (50% gap filter, 550 cols)",
+    "taxon_set": "slowest half of MetRS-L",
+    "model": "LG+C20+F+G (PMSF)",
+    "n_taxa": 338,
+    "np_ligases": true,
+    "unrooted": false,
+    "set_label": "slowest half\nof MetRS-L",
+    "model_label": "C20",
+    "metrsl": "100/100",
+    "metrs2": "95/80",
+    "metrs1": false,
+    "sister_support": "95/80",
+    "sister": "all MetRS2 + NP ligases (119 + 5)",
+    "sister_label": "all MetRS2 + NP",
+    "placement": "sister to MetRS2",
+    "metrs1_table": false,
+    "ufboot": {
+     "log": "data/genomics/profile/metrsl/placement/runs/T1_MRSLslow.C20.log",
+     "converged": false,
+     "iterations": 1001,
+     "ufboot_replicates": 1000,
+     "nm": null,
+     "analyses_in_log": 1,
+     "command": "iqtree3 -s data/genomics/profile/metrsl/placement/aln/T1_MRSLslow.afa -m LG+C20+F+G -ft data/genomics/profile/metrsl/placement/runs/T1_MRSLslow.LG.treefile -B 1000 -alrt 1000 -T 16 --prefix data/genomics/profile/metrsl/placement/runs/T1_MRSLslow.C20 -quiet"
+    }
+   },
+   {
+    "run": "T1_noFastCanon.LG",
+    "table": "main",
+    "alignment": "T1 (50% gap filter, 550 cols)",
+    "taxon_set": "fastest 10% canonical removed",
+    "model": "LG+G4",
+    "n_taxa": 345,
+    "np_ligases": true,
+    "unrooted": false,
+    "set_label": "fastest 10% of\nMetRS removed",
+    "model_label": "LG",
+    "metrsl": "100/100",
+    "metrs2": "100/94.6",
+    "metrs1": false,
+    "sister_support": "100/94.6",
+    "sister": "all MetRS2 + NP ligases (97 + 5)",
+    "sister_label": "all MetRS2 + NP",
+    "placement": "sister to MetRS2",
+    "metrs1_table": false,
+    "ufboot": {
+     "log": "data/genomics/profile/metrsl/placement/runs/T1_noFastCanon.LG.log",
+     "converged": false,
+     "iterations": 1001,
+     "ufboot_replicates": 1000,
+     "nm": null,
+     "analyses_in_log": 2,
+     "command": "iqtree3 -s data/genomics/profile/metrsl/placement/aln/T1_noFastCanon.afa -m LG+G4 -B 1000 -alrt 1000 -T 16 --prefix data/genomics/profile/metrsl/placement/runs/T1_noFastCanon.LG -quiet"
+    }
+   },
+   {
+    "run": "T1_noFastCanon.C20",
+    "table": "main",
+    "alignment": "T1 (50% gap filter, 550 cols)",
+    "taxon_set": "fastest 10% canonical removed",
+    "model": "LG+C20+F+G (PMSF)",
+    "n_taxa": 345,
+    "np_ligases": true,
+    "unrooted": false,
+    "set_label": "fastest 10% of\nMetRS removed",
+    "model_label": "C20",
+    "metrsl": "100/100",
+    "metrs2": "96/98.1",
+    "metrs1": false,
+    "sister_support": "96/98.7",
+    "sister": "MetRS2 of Eisenbacteria CAIMUX01 + Fermentibacterota JAFGKV01 (MAGs)",
+    "sister_label": "2 MAGs",
+    "placement": "nested within MetRS2",
+    "metrs1_table": false,
+    "ufboot": {
+     "log": "data/genomics/profile/metrsl/placement/runs/T1_noFastCanon.C20.log",
+     "converged": false,
+     "iterations": 1001,
+     "ufboot_replicates": 1000,
+     "nm": null,
+     "analyses_in_log": 1,
+     "command": "iqtree3 -s data/genomics/profile/metrsl/placement/aln/T1_noFastCanon.afa -m LG+C20+F+G -ft data/genomics/profile/metrsl/placement/runs/T1_noFastCanon.LG.treefile -B 1000 -alrt 1000 -T 16 --prefix data/genomics/profile/metrsl/placement/runs/T1_noFastCanon.C20 -quiet"
+    }
+   },
+   {
+    "run": "T2_all.LG",
+    "table": "main",
+    "alignment": "T2 (trimAl gappyout, 760 cols)",
+    "taxon_set": "all taxa; 11 outgroups",
+    "model": "LG+G4",
+    "n_taxa": 373,
+    "np_ligases": true,
+    "unrooted": false,
+    "set_label": "T2, all taxa",
+    "model_label": "LG",
+    "metrsl": "100/100",
+    "metrs2": "99/100",
+    "metrs1": false,
+    "sister_support": "99/100",
+    "sister": "all MetRS2 + NP ligases (119 + 5)",
+    "sister_label": "all MetRS2 + NP",
+    "placement": "sister to MetRS2",
+    "metrs1_table": false,
+    "ufboot": {
+     "log": "data/genomics/profile/metrsl/placement/runs/T2_all.LG.log",
+     "converged": false,
+     "iterations": 1001,
+     "ufboot_replicates": 1000,
+     "nm": null,
+     "analyses_in_log": 1,
+     "command": "iqtree3 -s data/genomics/profile/metrsl/placement/aln/T2_all.afa -m LG+G4 -B 1000 -alrt 1000 -T 16 --prefix data/genomics/profile/metrsl/placement/runs/T2_all.LG -redo -quiet"
+    }
+   },
+   {
+    "run": "T2_all.C20",
+    "table": "main",
+    "alignment": "T2 (trimAl gappyout, 760 cols)",
+    "taxon_set": "all taxa; 11 outgroups",
+    "model": "LG+C20+F+G (PMSF)",
+    "n_taxa": 373,
+    "np_ligases": true,
+    "unrooted": false,
+    "set_label": "T2, all taxa",
+    "model_label": "C20",
+    "metrsl": "100/99.8",
+    "metrs2": "99/99.9",
+    "metrs1": false,
+    "sister_support": "48/0.2",
+    "sister": "NP ligases (5)",
+    "sister_label": "NP ligases (5)",
+    "placement": "other",
+    "metrs1_table": false,
+    "ufboot": {
+     "log": "data/genomics/profile/metrsl/placement/runs/T2_all.C20.log",
+     "converged": false,
+     "iterations": 1001,
+     "ufboot_replicates": 1000,
+     "nm": null,
+     "analyses_in_log": 1,
+     "command": "iqtree3 -s data/genomics/profile/metrsl/placement/aln/T2_all.afa -m LG+C20+F+G -ft data/genomics/profile/metrsl/placement/runs/T2_all.LG.treefile -B 1000 -alrt 1000 -T 16 --prefix data/genomics/profile/metrsl/placement/runs/T2_all.C20 -redo -quiet"
+    }
+   }
+  ],
+  "drawn_rows": {
+   "T1_noNP.C60": "Fig. 3A",
+   "T1_all.C60": "A"
+  },
+  "sister_names": {
+   "1 MAG": [
+    "MetRS2 of Eisenbacteria CAIMUX01 (MAG)"
+   ],
+   "2 MAGs": [
+    "MetRS2 of Eisenbacteria CAIMUX01 + Fermentibacterota JAFGKV01 (MAGs)"
+   ],
+   "AE MetRS2": [
+    "archaeo-eukaryotic MetRS2 group (22: 14 archaeal + 6 bacterial MetRS2, human/yeast cytoplasmic MetRS)"
+   ],
+   "all MetRS2": [
+    "all MetRS2 (119)"
+   ],
+   "NP ligases (5)": [
+    "NP ligases (5)"
+   ],
+   "all MetRS2 + NP": [
+    "all MetRS2 + NP ligases (119 + 5)",
+    "all MetRS2 + NP ligases (97 + 5)"
+   ]
+  },
+  "model_names": {
+   "LG": "LG+G4",
+   "C20": "LG+C20+F+G (PMSF)",
+   "C60": "LG+C60+F+G (PMSF)",
+   "MF": "Q.PFAM+R10 (ModelFinder BIC)"
+  },
+  "alignments": [
+   "T1 (50% gap filter, 550 cols)",
+   "T2 (trimAl gappyout, 760 cols)"
+  ],
+  "ufboot_not_converged": {
+   "n": 20,
+   "n_runs": 28,
+   "runs": [
+    "T1_all.LG",
+    "T1_all.C20",
+    "T1_all.MF",
+    "T1_noNP.LG",
+    "T1_noNP.C20",
+    "T1_none.C20",
+    "T1_og_CysRS.LG",
+    "T1_og_IleRS.LG",
+    "T1_og_LeuRS.LG",
+    "T1_og_LeuRS.C20",
+    "T1_og_ValRS.LG",
+    "T1_og_ValRS.C20",
+    "T1_KASSS.C20",
+    "T1_KMSKS.C20",
+    "T1_MRSLslow.LG",
+    "T1_MRSLslow.C20",
+    "T1_noFastCanon.LG",
+    "T1_noFastCanon.C20",
+    "T2_all.LG",
+    "T2_all.C20"
+   ],
+   "iteration_limit": 1000,
+   "replicates": 1000,
+   "converged_runs": [
+    "T1_all.C60",
+    "T1_noNP.C60",
+    "T1_none.LG",
+    "T1_none.C60",
+    "T1_og_CysRS.C20",
+    "T1_og_IleRS.C20",
+    "T1_KASSS.LG",
+    "T1_KMSKS.LG"
+   ],
+   "nm_runs": {
+    "T1_noNP.C60": {
+     "nm": 5000,
+     "iterations": 3700
+    }
+   }
+  },
+  "superseded": {
+   "T1_noNP.C60": {
+    "run": "T1_noNP.C60",
+    "dir": "data/placement_noNP/runs_nm1000",
+    "files": [
+     "data/placement_noNP/runs_nm1000/T1_noNP.C60.log",
+     "data/placement_noNP/runs_nm1000/T1_noNP.C60.iqtree",
+     "data/placement_noNP/runs_nm1000/T1_noNP.C60.treefile"
+    ],
+    "log": {
+     "log": "data/placement_noNP/runs_nm1000/T1_noNP.C60.log",
+     "converged": false,
+     "iterations": 1001,
+     "ufboot_replicates": 1000,
+     "nm": null,
+     "analyses_in_log": 1,
+     "command": "iqtree3 -s data/placement_noNP/aln/T1_noNP.afa -m LG+C60+F+G -ft data/placement_noNP/runs/T1_noNP.LG.treefile -B 1000 -alrt 1000 -T 30 --prefix data/placement_noNP/runs/T1_noNP.C60 -redo -quiet"
+    },
+    "log_now": {
+     "log": "data/placement_noNP/runs_converge/T1_noNP.C60.nm5000.log",
+     "converged": true,
+     "iterations": 3700,
+     "ufboot_replicates": 1000,
+     "nm": 5000,
+     "analyses_in_log": 1,
+     "command": "iqtree3 -s data/placement_noNP/aln/T1_noNP.afa -m LG+C60+F+G -ft data/placement_noNP/runs/T1_noNP.LG.treefile -B 1000 -nm 5000 -alrt 1000 -T 30 --prefix data/placement_noNP/runs_converge/T1_noNP.C60.nm5000 -redo -quiet"
+    },
+    "logL": -278926.4594,
+    "logL_now": -278916.1649,
+    "delta_logL": 10.29450000001816,
+    "same_command_but_nm_prefix": true,
+    "sister": {
+     "leaves": [
+      "MetRS2|Eisenbacteria|CAIMUX01|GCA_030431975.1",
+      "MetRS2|Fermentibacterota|JAFGKV01|GCA_030620115.1"
+     ],
+     "groups": {
+      "MetRS2": 2
+     },
+     "genomes": [
+      "Eisenbacteria CAIMUX01",
+      "Fermentibacterota JAFGKV01"
+     ],
+     "mags": true,
+     "support": "100/98.2",
+     "metrsl_support": "100/100",
+     "placement": "nested within MetRS2"
+    },
+    "sister_now": {
+     "leaves": [
+      "MetRS2|Acidobacteriota|CAINFC01|GCA_903847975.1",
+      "MetRS2|Acidobacteriota|UBA2201|GCA_037441225.1",
+      "MetRS2|Actinomycetota|JANYDT01|GCA_031383405.1",
+      "MetRS2|Actinomycetota|Rubrobacteraceae|GCF_000014185.1",
+      "MetRS2|Aenigmatarchaeota|JAGGXF01|GCA_021163205.1",
+      "MetRS2|Aenigmatarchaeota|WALA01|GCA_015522745.1",
+      "MetRS2|Altiarchaeota|IMC4|GCA_001742785.1",
+      "MetRS2|Arandabacterota|JAGLYR01|GCA_023132135.1",
+      "MetRS2|Armatimonadota|HRBIN17|GCF_030520105.1",
+      "MetRS2|Armatimonadota|UBA10988|GCA_020850355.1",
+      "MetRS2|Asgardarchaeota|Freyrarchaeaceae|GCA_038889235.1",
+      "MetRS2|Asgardarchaeota|Kariarchaeaceae|GCA_029882335.1",
+      "MetRS2|B1Sed10-29|JAGHAM01|GCA_021161465.1",
+      "MetRS2|B1Sed10-29|JAVZDC01|GCA_038874115.1",
+      "MetRS2|Bacillota|Bacillaceae_O|GCF_001644195.2",
+      "MetRS2|Bacillota|UBA1242|GCA_930990515.1",
+      "MetRS2|Bacteroidota_A|UBA2268|GCA_002839765.1",
+      "MetRS2|Bacteroidota_A|UBA8401|GCA_035298825.1",
+      "MetRS2|Bacteroidota|DASVHX01|GCA_038246075.1",
+      "MetRS2|Bacteroidota|M50B96|GCA_937954085.1",
+      "MetRS2|Bdellovibrionota_B|JAIBBU01|GCA_019694515.1",
+      "MetRS2|Bdellovibrionota_B|JAWKNZ01|GCA_041391425.1",
+      "MetRS2|Bdellovibrionota|JACOND01|GCA_015163855.1",
+      "MetRS2|Bdellovibrionota|JAMPXM01|GCA_937927435.1",
+      "MetRS2|Bipolaricaulota|DRXL01|GCA_947085185.1",
+      "MetRS2|CLD3|CLD3|GCA_008501735.1",
+      "MetRS2|CSSED10-310|JACPHN01|GCA_016188575.1",
+      "MetRS2|Calditrichota|J075|GCA_028284905.1",
+      "MetRS2|Chlamydiota|JAAKFQ01|GCA_041688145.1",
+      "MetRS2|Chlamydiota|JBFIDQ01|GCA_041603795.1",
+      "MetRS2|Chloroflexota|SZUA-161|GCA_021787935.1",
+      "MetRS2|Chloroflexota|VGZY01|GCA_016872355.1",
+      "MetRS2|Cloacimonadota|DAONDQ01|GCA_963662275.1",
+      "MetRS2|Cloacimonadota|JAJBBL01|GCA_019429305.1",
+      "MetRS2|Cyanobacteriota|Desertifilaceae|GCF_001746915.1",
+      "MetRS2|DYJV01|JALVYZ01|GCA_027037705.1",
+      "MetRS2|Desulfobacterota|Desulfomonilaceae|GCF_000266945.1",
+      "MetRS2|Desulfobacterota|JACKCP01|GCA_034007295.1",
+      "MetRS2|EX4484-52|GLR71|GCA_019429005.1",
+      "MetRS2|EX4484-52|WAPT01|GCA_029258795.1",
+      "MetRS2|Eisenbacteria|CAIMUX01|GCA_030431975.1",
+      "MetRS2|Eisenbacteria|JAHJDP01|GCA_018831195.1",
+      "MetRS2|Elusimicrobiota|JACQPE01|GCA_016180815.1",
+      "MetRS2|Elusimicrobiota|UBA9959|GCA_009773155.1",
+      "MetRS2|Fermentibacterota|Fermentibacteraceae|GCA_027067855.1",
+      "MetRS2|Fermentibacterota|JAFGKV01|GCA_030620115.1",
+      "MetRS2|Fibrobacterota|WRFX01|GCA_031254455.1",
+      "MetRS2|Fibrobacterota|XYB2-FULL-49-35|GCA_001789205.1",
+      "MetRS2|Fusobacteriota|UBA816|GCA_002313635.1",
+      "MetRS2|GCA-001730085|JADFSZ01|GCA_022560555.1",
+      "MetRS2|Gemmatimonadota|GWA2-58-10|GCA_021372515.1",
+      "MetRS2|Hadarchaeota|B88-G9|GCA_003660555.1",
+      "MetRS2|Halobacteriota|JAJOKI01|GCA_002813105.2",
+      "MetRS2|Halobacteriota|Methanocorpusculaceae|GCF_024170505.1",
+      "MetRS2|Hinthialibacterota|JAKPRU01|GCA_029570205.1",
+      "MetRS2|Hydrogenedentota|CAILVY01|GCA_937951485.1",
+      "MetRS2|Hydrothermarchaeota|JALTZZ01|GCA_027051165.1",
+      "MetRS2|Iainarchaeota|JAADDC01|GCA_027046625.1",
+      "MetRS2|Iainarchaeota|JAGGVJ01|GCA_021158055.1",
+      "MetRS2|JAAXHH01|JAAXHH01|GCA_963665755.1",
+      "MetRS2|JACRDV01|JACRDV01|GCA_024860865.1",
+      "MetRS2|JAFGBW01|JAFGBW01|GCA_016932965.1",
+      "MetRS2|JAFGND01|JAFGND01|GCA_016927185.1",
+      "MetRS2|JAGOBX01|JAGOBX01|GCA_036733285.1",
+      "MetRS2|Korarchaeota|JAOZGB01|GCA_037917685.1",
+      "MetRS2|Korarchaeota|Korarchaeaceae|GCF_000019605.1",
+      "MetRS2|Krumholzibacteriota|JAJRXK01|GCA_035268685.1",
+      "MetRS2|Latescibacterota|MVCY01|GCA_030608245.1",
+      "MetRS2|Lernaellota|Alcyoniellaceae|GCA_030765605.1",
+      "MetRS2|Lernaellota|JACKCT01|GCA_020845895.1",
+      "MetRS2|Margulisbacteria|JAYNIM01|GCA_038109055.1",
+      "MetRS2|Margulisbacteria|SXXA01|GCA_903864835.1",
+      "MetRS2|Marinisomatota|GCA-002707645|GCA_002718585.1",
+      "MetRS2|Methanobacteriota_B|Methanofastidiosaceae|GCA_003558335.1",
+      "MetRS2|Methanobacteriota_B|NM3|GCA_030603445.1",
+      "MetRS2|Methanobacteriota|DSM-23052|GCF_023167465.1",
+      "MetRS2|Methanobacteriota|Methanothermobacteraceae|GCF_000828575.1",
+      "MetRS2|Micrarchaeota|Anstonellaceae|GCA_026413765.1",
+      "MetRS2|Micrarchaeota|JAPLXB01|GCA_026396285.1",
+      "MetRS2|Moduliflexota|Moduliflexaceae|GCA_002748425.1",
+      "MetRS2|Muiribacteriota|JAQTZZ01|GCA_028687545.1",
+      "MetRS2|Myxococcota_A|UBA4427|GCA_031400655.1",
+      "MetRS2|Myxococcota|JAFGIB01|GCA_028817905.1",
+      "MetRS2|Nanobdellota|JACQNH01|GCA_023246445.1",
+      "MetRS2|Nanohalarchaeota|Nanosalinaceae|GCF_029232205.1",
+      "MetRS2|Nitrospinota|JACRLM01|GCA_016208975.1",
+      "MetRS2|Patescibacteriota|JAQWAS01|GCA_028707495.1",
+      "MetRS2|Planctomycetota|PLA2|GCA_027297745.1",
+      "MetRS2|Pseudomonadota|JBFEOO01|GCA_041550555.1",
+      "MetRS2|RBG-13-66-14|JAUVZD01|GCA_030602715.1",
+      "MetRS2|SAR324|JAOUEW01|GCA_029858505.1",
+      "MetRS2|SM23-31|JAUVVT01|GCA_030616165.1",
+      "MetRS2|SZUA-182|JAFGSM01|GCA_016934595.1",
+      "MetRS2|SpSt-1190|SpSt-1190|GCA_018220955.1",
+      "MetRS2|Spirochaetota|JAKPMW01|GCA_031283155.1",
+      "MetRS2|Sumerlaeota|SLMS01|GCA_038208905.1",
+      "MetRS2|TA06_A|SM23-81|GCA_001304015.1",
+      "MetRS2|TA06|JAUXAN01|GCA_030619885.1",
+      "MetRS2|Tectomicrobia|Entotheonellaceae|GCA_958295825.1",
+      "MetRS2|Thermoplasmatota|DHVEG-1|GCA_038884455.1",
+      "MetRS2|Thermoproteota|CALHIW01|GCA_038845975.1",
+      "MetRS2|UBA10199|JACPFF01|GCA_016210045.1",
+      "MetRS2|UBA3054|UBA3054|GCA_017963805.1",
+      "MetRS2|UBP15|JAJRTR01|GCA_024278215.1",
+      "MetRS2|UBP6|JAKLFG01|GCA_029573155.1",
+      "MetRS2|Undinarchaeota|Naiadarchaeaceae|GCA_014189685.1",
+      "MetRS2|Verrucomicrobiota|JABSQK01|GCA_022447755.1",
+      "MetRS2|Vulcanimicrobiota|JAKJGF01|GCA_022704525.1",
+      "MetRS2|WOR-3|WFZT01|GCA_027053075.1",
+      "MetRS2|Zhuqueibacterota|Oceaniaggregativiventaceae|GCA_014728085.1",
+      "REFCYTO|Human_MARS1|P56192",
+      "REFCYTO|Yeast_MES1|P00958",
+      "REFM2|Banthracis_SYM2|Q81XF9",
+      "REFM2|Bcereus_SYM2|Q815U6",
+      "REFM2|Ecoli|P00959",
+      "REFM2|Pabyssi|Q9V011",
+      "REFM2|Spneumoniae_metS2|A2MSJ4",
+      "REFM2|Xcitri|Q8PMP0",
+      "REFU|Cperfringens_CPF2846|A0A0H2YQC3"
+     ],
+     "groups": {
+      "MetRS2": 119
+     },
+     "genomes": [
+      "Acidobacteriota CAINFC01",
+      "Acidobacteriota UBA2201",
+      "Actinomycetota JANYDT01",
+      "Actinomycetota Rubrobacteraceae",
+      "Aenigmatarchaeota JAGGXF01",
+      "Aenigmatarchaeota WALA01",
+      "Altiarchaeota IMC4",
+      "Arandabacterota JAGLYR01",
+      "Armatimonadota HRBIN17",
+      "Armatimonadota UBA10988",
+      "Asgardarchaeota Freyrarchaeaceae",
+      "Asgardarchaeota Kariarchaeaceae",
+      "B1Sed10-29 JAGHAM01",
+      "B1Sed10-29 JAVZDC01",
+      "Bacillota Bacillaceae_O",
+      "Bacillota UBA1242",
+      "Bacteroidota DASVHX01",
+      "Bacteroidota M50B96",
+      "Bacteroidota_A UBA2268",
+      "Bacteroidota_A UBA8401",
+      "Banthracis_SYM2 Q81XF9",
+      "Bcereus_SYM2 Q815U6",
+      "Bdellovibrionota JACOND01",
+      "Bdellovibrionota JAMPXM01",
+      "Bdellovibrionota_B JAIBBU01",
+      "Bdellovibrionota_B JAWKNZ01",
+      "Bipolaricaulota DRXL01",
+      "CLD3 CLD3",
+      "CSSED10-310 JACPHN01",
+      "Calditrichota J075",
+      "Chlamydiota JAAKFQ01",
+      "Chlamydiota JBFIDQ01",
+      "Chloroflexota SZUA-161",
+      "Chloroflexota VGZY01",
+      "Cloacimonadota DAONDQ01",
+      "Cloacimonadota JAJBBL01",
+      "Cperfringens_CPF2846 A0A0H2YQC3",
+      "Cyanobacteriota Desertifilaceae",
+      "DYJV01 JALVYZ01",
+      "Desulfobacterota Desulfomonilaceae",
+      "Desulfobacterota JACKCP01",
+      "EX4484-52 GLR71",
+      "EX4484-52 WAPT01",
+      "Ecoli P00959",
+      "Eisenbacteria CAIMUX01",
+      "Eisenbacteria JAHJDP01",
+      "Elusimicrobiota JACQPE01",
+      "Elusimicrobiota UBA9959",
+      "Fermentibacterota Fermentibacteraceae",
+      "Fermentibacterota JAFGKV01",
+      "Fibrobacterota WRFX01",
+      "Fibrobacterota XYB2-FULL-49-35",
+      "Fusobacteriota UBA816",
+      "GCA-001730085 JADFSZ01",
+      "Gemmatimonadota GWA2-58-10",
+      "Hadarchaeota B88-G9",
+      "Halobacteriota JAJOKI01",
+      "Halobacteriota Methanocorpusculaceae",
+      "Hinthialibacterota JAKPRU01",
+      "Human_MARS1 P56192",
+      "Hydrogenedentota CAILVY01",
+      "Hydrothermarchaeota JALTZZ01",
+      "Iainarchaeota JAADDC01",
+      "Iainarchaeota JAGGVJ01",
+      "JAAXHH01 JAAXHH01",
+      "JACRDV01 JACRDV01",
+      "JAFGBW01 JAFGBW01",
+      "JAFGND01 JAFGND01",
+      "JAGOBX01 JAGOBX01",
+      "Korarchaeota JAOZGB01",
+      "Korarchaeota Korarchaeaceae",
+      "Krumholzibacteriota JAJRXK01",
+      "Latescibacterota MVCY01",
+      "Lernaellota Alcyoniellaceae",
+      "Lernaellota JACKCT01",
+      "Margulisbacteria JAYNIM01",
+      "Margulisbacteria SXXA01",
+      "Marinisomatota GCA-002707645",
+      "Methanobacteriota DSM-23052",
+      "Methanobacteriota Methanothermobacteraceae",
+      "Methanobacteriota_B Methanofastidiosaceae",
+      "Methanobacteriota_B NM3",
+      "Micrarchaeota Anstonellaceae",
+      "Micrarchaeota JAPLXB01",
+      "Moduliflexota Moduliflexaceae",
+      "Muiribacteriota JAQTZZ01",
+      "Myxococcota JAFGIB01",
+      "Myxococcota_A UBA4427",
+      "Nanobdellota JACQNH01",
+      "Nanohalarchaeota Nanosalinaceae",
+      "Nitrospinota JACRLM01",
+      "Pabyssi Q9V011",
+      "Patescibacteriota JAQWAS01",
+      "Planctomycetota PLA2",
+      "Pseudomonadota JBFEOO01",
+      "RBG-13-66-14 JAUVZD01",
+      "SAR324 JAOUEW01",
+      "SM23-31 JAUVVT01",
+      "SZUA-182 JAFGSM01",
+      "SpSt-1190 SpSt-1190",
+      "Spirochaetota JAKPMW01",
+      "Spneumoniae_metS2 A2MSJ4",
+      "Sumerlaeota SLMS01",
+      "TA06 JAUXAN01",
+      "TA06_A SM23-81",
+      "Tectomicrobia Entotheonellaceae",
+      "Thermoplasmatota DHVEG-1",
+      "Thermoproteota CALHIW01",
+      "UBA10199 JACPFF01",
+      "UBA3054 UBA3054",
+      "UBP15 JAJRTR01",
+      "UBP6 JAKLFG01",
+      "Undinarchaeota Naiadarchaeaceae",
+      "Verrucomicrobiota JABSQK01",
+      "Vulcanimicrobiota JAKJGF01",
+      "WOR-3 WFZT01",
+      "Xcitri Q8PMP0",
+      "Yeast_MES1 P00958",
+      "Zhuqueibacterota Oceaniaggregativiventaceae"
+     ],
+     "mags": false,
+     "support": "100/100",
+     "metrsl_support": "100/100",
+     "placement": "sister to MetRS2"
+    }
+   }
+  }
+ },
+ "c": {
+  "rer": {
+   "MetRSL": {
+    "median": 0.036,
+    "percentile": 86.8,
+    "p": 2.063951086754016e-06,
+    "stems": "6/8"
+   },
+   "MetRS": {
+    "median": 0.009,
+    "percentile": 63.4,
+    "p": 0.2325494858353685,
+    "stems": "5/8"
+   }
+  },
+  "n_core": 363
+ },
+ "d": {
+  "cys3his": {
+   "SG_SG_A": [
+    3.62,
+    3.97
+   ],
+   "H186_ND1_to_SG_A": 3.51,
+   "pLDDT": [
+    92.0,
+    87.0,
+    91.0,
+    88.4
+   ],
+   "KASSS": {
+    "C167": [
+     241,
+     243
+    ],
+    "C172": [
+     241,
+     243
+    ],
+    "C182": [
+     242,
+     243
+    ],
+    "H186": [
+     242,
+     243
+    ]
+   },
+   "KMSKS": {
+    "C167": [
+     48,
+     48
+    ],
+    "C172": [
+     48,
+     48
+    ],
+    "C182": [
+     48,
+     48
+    ],
+    "H186": [
+     9,
+     48
+    ]
+   }
+  },
+  "d1": {
+   "model_kind": "ESMFold2 single-sequence (esmfold2)",
+   "mean_plddt": 93.77,
+   "ptm": 0.96,
+   "n_res": 665,
+   "domains": [
+    {
+     "segment": "D1_Rossmann_N",
+     "start": 12,
+     "end": 141
+    },
+    {
+     "segment": "D2_insertion",
+     "start": 142,
+     "end": 213
+    },
+    {
+     "segment": "D3_Rossmann_C_KMSKS",
+     "start": 214,
+     "end": 483
+    },
+    {
+     "segment": "D4_Cterm",
+     "start": 484,
+     "end": 662
+    }
+   ],
+   "placements": {
+    "global": {
+     "tm_query": 0.64479,
+     "tm_ref": 0.90699,
+     "rmsd": 2.48,
+     "aligned": 457,
+     "clash_pairs_2p5A": 349,
+     "clash_nucleotides": 18,
+     "clash_protein_residues": 31,
+     "anticodon_arm_clash_pairs": 35,
+     "anticodon_min_dist_R506_A": 2.42,
+     "anticodon_min_dist_D652_A": 4.02,
+     "D4_residues_within_4p5A_of_34_36": [
+      497,
+      498,
+      499,
+      502,
+      503,
+      506,
+      507,
+      567,
+      568,
+      571,
+      575,
+      652,
+      656
+     ],
+     "end_nt": 74,
+     "end_nt_min_dist_HIGH_A": 24.73,
+     "clash_pairs_by_tRNA_region": {
+      "acceptor stem 1-7/66-72": 143,
+      "D arm 8-26": 5,
+      "anticodon arm 27-43": 35,
+      "variable loop 44-48": 0,
+      "T arm 49-65": 3,
+      "3' end 73-76": 163
+     },
+     "clash_pairs_by_domain": {
+      "D3_Rossmann_C_KMSKS": 256,
+      "D2_insertion": 55,
+      "D4_Cterm": 38
+     }
+    },
+    "D4": {
+     "tm_query": 0.78316,
+     "tm_ref": 0.32267,
+     "rmsd": 2.46,
+     "aligned": 161,
+     "clash_pairs_2p5A": 348,
+     "clash_nucleotides": 14,
+     "clash_protein_residues": 26,
+     "anticodon_arm_clash_pairs": 49,
+     "anticodon_min_dist_R506_A": 1.36,
+     "anticodon_min_dist_D652_A": 1.86,
+     "D4_residues_within_4p5A_of_34_36": [
+      497,
+      498,
+      499,
+      502,
+      503,
+      506,
+      507,
+      510,
+      511,
+      567,
+      568,
+      649,
+      650,
+      652,
+      653,
+      654,
+      656
+     ],
+     "end_nt": 74,
+     "end_nt_min_dist_HIGH_A": 24.37,
+     "clash_pairs_by_tRNA_region": {
+      "acceptor stem 1-7/66-72": 117,
+      "D arm 8-26": 17,
+      "anticodon arm 27-43": 49,
+      "variable loop 44-48": 0,
+      "T arm 49-65": 0,
+      "3' end 73-76": 165
+     },
+     "clash_pairs_by_domain": {
+      "D3_Rossmann_C_KMSKS": 202,
+      "D2_insertion": 80,
+      "D4_Cterm": 66
+     }
+    }
+   },
+   "chosen": "global",
+   "choice_basis": "total clashes within 5% (tie): fewer anticodon-arm clashes",
+   "ref_2CSX": {
+    "protein_chain": "B",
+    "tRNA_chain": "D",
+    "contacts": 90,
+    "anticodon": [
+     34,
+     35,
+     36
+    ],
+    "anticodon_seq": "CAU",
+    "end_nt": 74
+   },
+   "met": {
+    "tm_query": 0.69803,
+    "tm_ref": 0.8399,
+    "rmsd": 3.43,
+    "aligned": 515,
+    "min_dist_A": {
+     "N388": 3.47,
+     "Y392": 1.55,
+     "D65": 3.24,
+     "W344": 3.47,
+     "M23": 4.1,
+     "H31": 8.6,
+     "H34": 5.57,
+     "K433": 8.42
+    },
+    "min_dist_all_atoms_A": {
+     "N388": 3.47,
+     "Y392": 1.55,
+     "D65": 3.24,
+     "W344": 3.47,
+     "M23": 2.35,
+     "H31": 8.6,
+     "H34": 5.57,
+     "K433": 8.42
+    },
+    "clash_pairs_2p5A": 4
+   },
+   "d1_to_ecoli": {
+    "H31": "H21",
+    "H34": "H24",
+    "K433": "K332",
+    "N388": "I297",
+    "Y392": "H301",
+    "R506": "S394",
+    "D652": "A529",
+    "D65": "D52",
+    "W344": "W253",
+    "M23": "L13"
+   },
+   "view": {
+    "spin_deg": -180,
+    "tilt_deg": 15,
+    "visibility": {
+     "catalytic": 0.5,
+     "pocket": 0.214,
+     "anticodon": 0.538,
+     "anticodon_bases": 0.581,
+     "met": 0.444
+    }
+   }
+  }
+ }
+}

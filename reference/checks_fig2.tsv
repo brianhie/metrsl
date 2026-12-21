@@ -1,0 +1,34 @@
+figure	panel	claim	claim_source	recomputed	agrees	note
+fig2	b	scan re-run on the audited tiers: the raw-flag tests reproduced exactly first (all families x thresholds; controls; unions)	scan/test_{rel30,rel50,all30_single}.tsv, controls_rel30.tsv, metrsl_*.txt	21 replications identical	True	
+fig2	b	collapsed-family sensitivity carried over from the raw-tier run: the demoted clade is a whole family unit without MetRS-L (clade or sister), and no non-MetRS-L family can overtake the union by losing one unit	scan/collapse_rel30.txt	units 17 -> 16; union +11/-0; best other p 0.0156 > bound 0.00635	True	
+fig2	b	audited scan: 66,942 tested; unions MetRS-L 29:0, GatC 0:27, GlnRS 0:27, AsnA 13:4; KASSS family q 0.0638 (independent figure audit 2026-12-08)	figure audit notes	66,942 tested; MetRS-L (29, 0), GatC (0, 27), GlnRS (0, 27), AsnA (13, 4); q 0.0638	True	
+fig2	b	as clustered at 30%: KASSS 19:0 #1 gained (q 0.065), KMSKS 11:0 #3 (draft text)	draft text	ranks {384673: 3, 410219: 1}; q 0.065	True	
+fig2	b	MetRS-L union 29:0 (p 3.7e-9) is #1 in the gained direction genome-wide; 0 non-MetRS-L families with smaller p (analysis notes)	analysis notes	29:0 p=3.7e-09; non-MetRS-L with p<=: 0	True	
+fig2	c	reliable 29/27/0/4; sign test 29:0, p = 3.7e-9 (draft text; raw isolate flag)	draft text	29/27/0/4	True	
+fig2	c	audited: MetRS-L in 56/59 reliable clades; 56/57 also dropping the Colicola/WOR-3 artefacts (mless_clades)	analysis notes	56/59; 56/57 without ['Paludibacteraceae', 'UBA3072']	True	
+fig2	c	audited 2x2: reliable 29/27/0/3, sign test p 3.7e-9; single-MAG 32/49/3/181, p 4.2e-7 (independent figure audit 2026-12-08)	figure audit notes	29/27/0/3 p=3.7e-09; 32/49/3/181 p=4.2e-07	True	
+fig2	c	single-MAG loss clades carrying MetRS-L 81/264 (analysis notes; raw isolate flag)	analysis notes	81/264 (audited: 81/265)	True	
+fig2	c	draft text 'Loss clades: 56/60 reliable carry it' (raw isolate flag)	draft text	56/60	True	
+fig2	d	343/546 route-less vs 1,623/90,754 route-bearing; 37/38 isolates (draft text; all domains; raw flag = non-MAG)	draft text	343/546 vs 1623/90754	True	
+fig2	d	bacteria only: route-bearing 1,623/87,654, OR 89.6 (figure audit 2026-12-08, S11)	figure audit notes	343/546 vs 1623/87654, OR 89.6	True	
+fig2	d	MetRS-L in 37/37 cultured census route-less isolates; with the study set 61/61 cultured genomes = 54/54 strains (audit)	analysis notes	37/37; 61/61 genomes; 54/54 strains	True	
+fig2	d	families with >= 8 route-less HQ species and observed > expected: kept Ruminococcaceae, Bacteriovoracaceae, UBA1242, Atopobiaceae, Erysipelotrichaceae; dropped Lachnospiraceae, Oscillospiraceae, UBA660, Acutalibacteraceae, Muribaculaceae, CAG-272 (routeless_vs_incompleteness_summary.json)	data/analysis/routeless_vs_incompleteness_summary.json	kept Ruminococcaceae, Bacteriovoracaceae, UBA1242, Atopobiaceae, Erysipelotrichaceae; dropped Lachnospiraceae, Oscillospiraceae, UBA660, Acutalibacteraceae, Muribaculaceae, CAG-272; 0 differences from the reference TSV/JSON	True	
+fig2	d	per-family MetRS-L counts equal metrsl_gtdb_by_family.tsv	genomics_tables/metrsl_gtdb_by_family.tsv	5 families	True	
+fig2	d	Ruminococcaceae 88/97 vs 152/645; Erysipelotrichaceae 21/22 vs 0/233; Bacteriovoracaceae 66/71 vs 2/31 (draft text)	draft text	{'Ruminococcaceae': [88, 97, 152, 645], 'Erysipelotrichaceae': [21, 22, 0, 233], 'Bacteriovoracaceae': [66, 71, 2, 31]}	True	route-bearing denominators are HQ route-bearing members of the family
+fig2	e	per-family counts recomputed from the per-genome table equal the prep's families.tsv	src/prep_cor_tree.py	33 families, mismatches []	True	
+fig2	e	the MetRS-L families' MRCA is the order Coriobacteriales node (so the five are not one exclusive clade)	prep_cor_tree summary.json	MRCA 100:o__Coriobacteriales, exclusive False	True	
+fig2	e	MetRS-L in ~96-100% of route-bearing Atopobiaceae (draft text 'to verify'; 96% study set, 100% GTDB)	draft text	route-bearing HQ Atopobiaceae 111/115 = 0.965	True	
+fig2	f	f__UBA1242: tree tips = the family's HQ species representatives in the census	census	[291, 291]	True	
+fig2	f	f__UBA1242: MetRS-L track = per-genome MetRS-L calls (Fig 2D table)	metrsl_per_genome	114	True	
+fig2	f	reliable clades by MetRS-L pattern = panel c (pp, pm, mm; mp = 0)	fig2._clade_calls (panel c)	[27, 29, 3]	True	
+fig2	g	draft text: rho 0.80 without gltX (98.8th percentile of expressed genes); partial rho given gltX 0.56 (94th); leave-one-out 0.63-0.85	draft text	0.799 (98.8th); partial 0.562 (94.4th); LOO 0.63-0.85	True	
+fig2	h	tRNA-synt_1c carrier fractions equal neighbourhood_by_domain.tsv	neighbourhood_by_domain.tsv	104/343 vs 20/400	True	
+fig2	h	Queuosine_synth carrier fractions equal neighbourhood_by_domain.tsv	neighbourhood_by_domain.tsv	47/343 vs 137/400	True	
+fig2	h	QueH carrier fractions equal neighbourhood_by_domain.tsv	neighbourhood_by_domain.tsv	42/343 vs 183/400	True	
+fig2	h	Acetyltransf_1 carrier fractions equal neighbourhood_by_domain.tsv	neighbourhood_by_domain.tsv	16/343 vs 43/400	True	
+fig2	h	Cupin_2 carrier fractions equal neighbourhood_by_domain.tsv	neighbourhood_by_domain.tsv	6/343 vs 1/400	True	
+fig2	h	no cupin fusion in 743 carriers (analysis notes; draft text)	draft text	fusion 0/743	True	
+fig2	h	canonical MetRS co-present in 98.7% (1,948/1,973) of HQ carriers (analysis notes; draft text)	draft text	TIGR00398>=TC: 1935/1973 = 0.981; per-genome n_metrs (score_M>=400): 1830/1973 = 0.928	False	the definition is not recorded; the value depends on the canonical-MetRS threshold
+fig2	i	221 of 3,063 MetRS-L genes have a T-box; 9 in route-less genomes	analysis notes	221/3063; route-less 9	True	
+fig2	i	no AUG anywhere in MetRS-L T-boxes	analysis notes	Met_frame_any sum = 0	True	
+fig2	i	specifier calibration 0.909; Gln class n = 1	analysis notes	0.9093; Q n=1	True	

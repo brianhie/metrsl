@@ -1,0 +1,1651 @@
+{
+ "a": {
+  "frameshift_blastx": {
+   "n_routeless_genomes": 47,
+   "n_sister_genomes": 15,
+   "routeless_route_gene_regions": 0,
+   "sister_found": {
+    "GatA": [
+     12,
+     12
+    ],
+    "GatB": [
+     12,
+     12
+    ],
+    "GatC": [
+     12,
+     12
+    ],
+    "GlnRS": [
+     4,
+     4
+    ]
+   },
+   "routeless_genomes_with_hit": {
+    "GatA": [
+     0,
+     47
+    ],
+    "GatB": [
+     0,
+     47
+    ],
+    "GatC": [
+     0,
+     47
+    ],
+    "GlnRS": [
+     0,
+     47
+    ]
+   }
+  }
+ },
+ "b": {
+  "n_models": 1358,
+  "rows": [
+   {
+    "member": "gatA",
+    "pos_min": 2303.0,
+    "lpar_esm2_max": 27.0,
+    "decoy_max": 27.0
+   },
+   {
+    "member": "gatB",
+    "pos_min": 1991.0,
+    "lpar_esm2_max": 37.0,
+    "decoy_max": 37.0
+   },
+   {
+    "member": "gatC",
+    "pos_min": 182.0,
+    "lpar_esm2_max": 24.0,
+    "decoy_max": 24.0
+   },
+   {
+    "member": "gatE",
+    "pos_min": 5040.0,
+    "lpar_esm2_max": 100.0,
+    "decoy_max": 100.0
+   },
+   {
+    "member": "yqeY",
+    "pos_min": 860.0,
+    "lpar_esm2_max": 22.0,
+    "decoy_max": 22.0
+   },
+   {
+    "member": "glnS",
+    "pos_min": 3103.0,
+    "lpar_esm2_max": 463.0,
+    "decoy_max": 463.0
+   },
+   {
+    "member": "glnS_Drad",
+    "pos_min": 2586.0,
+    "lpar_esm2_max": 442.0,
+    "decoy_max": 442.0
+   },
+   {
+    "member": "GLN4",
+    "pos_min": 2212.0,
+    "lpar_esm2_max": 454.0,
+    "decoy_max": 454.0
+   },
+   {
+    "member": "gatD",
+    "pos_min": 3169.0,
+    "lpar_esm2_max": 987.0,
+    "decoy_max": 987.0
+   },
+   {
+    "member": "gltX",
+    "pos_min": 1730.0,
+    "lpar_esm2_max": 1811.0,
+    "decoy_max": 1811.0
+   }
+  ],
+  "dots_offset_vertically": [
+   "GluRS"
+  ],
+  "gatD_top_hit": {
+   "locus": "APAR_RS01570",
+   "protein_id": "WP_012808392.1",
+   "bits": 987.0,
+   "product": "asparaginase",
+   "best_member": "ansA"
+  },
+  "top_hits": {
+   "GatA": {
+    "locus": "APAR_RS04890",
+    "protein_id": "WP_012809037.1",
+    "bits": 27.0,
+    "product": "ABC transporter substrate-binding protein"
+   },
+   "GatB": {
+    "locus": "APAR_RS05660",
+    "protein_id": "WP_012809190.1",
+    "bits": 37.0,
+    "product": "glutamine synthetase III family protein"
+   },
+   "GatC": {
+    "locus": "APAR_RS07365",
+    "protein_id": "WP_012808652.1",
+    "bits": 24.0,
+    "product": "hypothetical protein"
+   },
+   "GatE": {
+    "locus": "APAR_RS02170",
+    "protein_id": "WP_012808509.1",
+    "bits": 100.0,
+    "product": "aspartate--tRNA ligase"
+   },
+   "YqeY": {
+    "locus": "APAR_RS05895",
+    "protein_id": "WP_012809237.1",
+    "bits": 22.0,
+    "product": "50S ribosomal protein L29"
+   },
+   "GlnRS (E. coli)": {
+    "locus": "APAR_RS02595",
+    "protein_id": "WP_012808593.1",
+    "bits": 463.0,
+    "product": "glutamate--tRNA ligase"
+   },
+   "GlnRS (D. rad.)": {
+    "locus": "APAR_RS02595",
+    "protein_id": "WP_012808593.1",
+    "bits": 442.0,
+    "product": "glutamate--tRNA ligase"
+   },
+   "GlnRS (yeast)": {
+    "locus": "APAR_RS02595",
+    "protein_id": "WP_012808593.1",
+    "bits": 454.0,
+    "product": "glutamate--tRNA ligase"
+   },
+   "GatD*": {
+    "locus": "APAR_RS01570",
+    "protein_id": "WP_012808392.1",
+    "bits": 987.0,
+    "product": "asparaginase"
+   },
+   "GluRS": {
+    "locus": "APAR_RS02595",
+    "protein_id": "WP_012808593.1",
+    "bits": 1811.0,
+    "product": "glutamate--tRNA ligase"
+   }
+  },
+  "gln_rows_same_locus": true
+ },
+ "c": {
+  "n_routeless_isolates": 47,
+  "n_GatCAB_isolates": 164,
+  "n_GlnRS_isolates": 83,
+  "n_routeless_isolates_audited_cultured": 47,
+  "bits": {
+   "GatA": {
+    "routeless_prot_max": 16.0,
+    "sixframe_unexplained_max": 14.5,
+    "TC": 481.1,
+    "route_bearing_min": 361.7,
+    "route_bearing_median": 536.2,
+    "route_bearing_max": 643.4
+   },
+   "GatB": {
+    "routeless_prot_max": 19.2,
+    "sixframe_unexplained_max": 9.6,
+    "TC": 314.8,
+    "route_bearing_min": 420.7,
+    "route_bearing_median": 480.95000000000005,
+    "route_bearing_max": 609.8
+   },
+   "GatC": {
+    "routeless_prot_max": 16.3,
+    "sixframe_unexplained_max": 15.0,
+    "TC": 47.1,
+    "route_bearing_min": 12.3,
+    "route_bearing_median": 53.5,
+    "route_bearing_max": 91.1
+   },
+   "GatE": {
+    "routeless_prot_max": 18.4,
+    "sixframe_unexplained_max": 0.0,
+    "TC": 319.55,
+    "route_bearing_min": 69.8,
+    "route_bearing_median": 95.75,
+    "route_bearing_max": 144.9
+   },
+   "GatD*": {
+    "routeless_prot_max": 234.5,
+    "sixframe_unexplained_max": 59.9,
+    "TC": 324.0,
+    "route_bearing_min": 0.0,
+    "route_bearing_median": 187.05,
+    "route_bearing_max": 219.6
+   },
+   "GlnRS*": {
+    "routeless_prot_max": 78.3,
+    "sixframe_unexplained_max": 12.0,
+    "TC": 425.8,
+    "route_bearing_min": 505.5,
+    "route_bearing_median": 781.0,
+    "route_bearing_max": 891.5
+   }
+  },
+  "beta_barrel_sixframe_unexplained_max": 13.0,
+  "paralog_regions": {
+   "GatD_asparaginase": [
+    30,
+    31
+   ],
+   "GlnRS_GluRS": [
+    46,
+    66
+   ],
+   "GlnRS_GluQRS": [
+    19,
+    66
+   ],
+   "other_route_gene_regions": 0
+  }
+ },
+ "d": {
+  "model": {
+   "mag_categories": [
+    "derived from metagenome",
+    "derived from single cell"
+   ],
+   "finals": [
+    "routeless",
+    "bearing",
+    "bearing_rescued"
+   ],
+   "k": "number of routes ('+' count + 1); route-less and NONE: 1",
+   "isolates_P": 0.0,
+   "test": "one-sided Poisson P(X >= observed | expected)",
+   "bh_over": "families with an HQ bacterial species",
+   "q_threshold": 0.05,
+   "families_hq": 4428,
+   "families_with_routeless": 115,
+   "hq_species": 88200,
+   "hq_mag_species": 56053,
+   "rescued": 8,
+   "rescued_k1": 8,
+   "routeless_total": 546,
+   "expected_total": 1402.04413115851
+  },
+  "classes": {
+   "most": 28,
+   "some": 2,
+   "none": 85
+  },
+  "families": {
+   "Ruminococcaceae": {
+    "routeless": 97,
+    "routeless_metrsl": 88,
+    "hq_species": 742,
+    "expected": 21.387067610000003,
+    "obs_over_exp": 4.5354511319095225,
+    "poisson_p": 7.241510958334875e-33,
+    "bh_q": 1.0688470174502276e-29
+   },
+   "Bacteriovoracaceae": {
+    "routeless": 71,
+    "routeless_metrsl": 66,
+    "hq_species": 102,
+    "expected": 3.495903360000001,
+    "obs_over_exp": 20.309485900662878,
+    "poisson_p": 1.4669128057091525e-65,
+    "bh_q": 6.4954899036801275e-62
+   },
+   "UBA1242": {
+    "routeless": 57,
+    "routeless_metrsl": 53,
+    "hq_species": 288,
+    "expected": 9.44838545,
+    "obs_over_exp": 6.032776742824352,
+    "poisson_p": 9.145502540397132e-26,
+    "bh_q": 1.0124071312219626e-22
+   },
+   "Atopobiaceae": {
+    "routeless": 55,
+    "routeless_metrsl": 53,
+    "hq_species": 170,
+    "expected": 4.338099999999999,
+    "obs_over_exp": 12.678361494663566,
+    "poisson_p": 1.2552967157174162e-40,
+    "bh_q": 2.7792269285983592e-37
+   },
+   "Lachnospiraceae": {
+    "routeless": 26,
+    "routeless_metrsl": 19,
+    "hq_species": 2287,
+    "expected": 27.89234443,
+    "obs_over_exp": 0.9321554186759338,
+    "poisson_p": 0.6655014468150632,
+    "bh_q": 1.0
+   },
+   "Erysipelotrichaceae": {
+    "routeless": 22,
+    "routeless_metrsl": 21,
+    "hq_species": 255,
+    "expected": 7.21209521,
+    "obs_over_exp": 3.050431165896935,
+    "poisson_p": 7.150681793755453e-06,
+    "bh_q": 0.006332643796549829
+   },
+   "Oscillospiraceae": {
+    "routeless": 12,
+    "routeless_metrsl": 0,
+    "hq_species": 720,
+    "expected": 22.81229459,
+    "obs_over_exp": 0.5260321337977251,
+    "poisson_p": 0.9950899890562859,
+    "bh_q": 1.0
+   },
+   "UBA660": {
+    "routeless": 10,
+    "routeless_metrsl": 0,
+    "hq_species": 706,
+    "expected": 47.666199999999996,
+    "obs_over_exp": 0.2097922637004838,
+    "poisson_p": 0.9999999999914614,
+    "bh_q": 1.0
+   },
+   "Acutalibacteraceae": {
+    "routeless": 9,
+    "routeless_metrsl": 5,
+    "hq_species": 883,
+    "expected": 13.02042862,
+    "obs_over_exp": 0.6912214845351228,
+    "poisson_p": 0.9011726159691822,
+    "bh_q": 1.0
+   },
+   "Muribaculaceae": {
+    "routeless": 9,
+    "routeless_metrsl": 0,
+    "hq_species": 413,
+    "expected": 13.334400000000002,
+    "obs_over_exp": 0.6749460043196543,
+    "poisson_p": 0.9145794401524194,
+    "bh_q": 1.0
+   },
+   "CAG-272": {
+    "routeless": 8,
+    "routeless_metrsl": 3,
+    "hq_species": 250,
+    "expected": 9.02915131,
+    "obs_over_exp": 0.8860190426911785,
+    "poisson_p": 0.6795060481092898,
+    "bh_q": 1.0
+   },
+   "Bacteroidaceae": {
+    "routeless": 7,
+    "routeless_metrsl": 0,
+    "hq_species": 764,
+    "expected": 23.8878,
+    "obs_over_exp": 0.29303661283165466,
+    "poisson_p": 0.9999856814650875,
+    "bh_q": 1.0
+   },
+   "CAG-508": {
+    "routeless": 6,
+    "routeless_metrsl": 0,
+    "hq_species": 491,
+    "expected": 19.25110321,
+    "obs_over_exp": 0.3116704499762536,
+    "poisson_p": 0.9998729380854787,
+    "bh_q": 1.0
+   },
+   "Monoglobaceae": {
+    "routeless": 6,
+    "routeless_metrsl": 5,
+    "hq_species": 22,
+    "expected": 0.8675,
+    "obs_over_exp": 6.916426512968299,
+    "poisson_p": 0.0002831231739638586,
+    "bh_q": 0.17909563061599512
+   },
+   "Paludibacteraceae": {
+    "routeless": 6,
+    "routeless_metrsl": 0,
+    "hq_species": 253,
+    "expected": 8.10432432,
+    "obs_over_exp": 0.7403454949591652,
+    "poisson_p": 0.8181346024912756,
+    "bh_q": 1.0
+   },
+   "Borkfalkiaceae": {
+    "routeless": 5,
+    "routeless_metrsl": 0,
+    "hq_species": 301,
+    "expected": 13.547210010000002,
+    "obs_over_exp": 0.3690796847697203,
+    "poisson_p": 0.9974837615276754,
+    "bh_q": 1.0
+   },
+   "UBA932": {
+    "routeless": 5,
+    "routeless_metrsl": 0,
+    "hq_species": 347,
+    "expected": 14.899579950000003,
+    "obs_over_exp": 0.3355799302248114,
+    "poisson_p": 0.9990761179866741,
+    "bh_q": 1.0
+   },
+   "Chitinophagaceae": {
+    "routeless": 4,
+    "routeless_metrsl": 0,
+    "hq_species": 1093,
+    "expected": 5.84008835,
+    "obs_over_exp": 0.6849211450713755,
+    "poisson_p": 0.833945854893575,
+    "bh_q": 1.0
+   },
+   "Rikenellaceae": {
+    "routeless": 4,
+    "routeless_metrsl": 0,
+    "hq_species": 171,
+    "expected": 6.6687,
+    "obs_over_exp": 0.5998170557979816,
+    "poisson_p": 0.8992439917332534,
+    "bh_q": 1.0
+   },
+   "Alteromonadaceae": {
+    "routeless": 3,
+    "routeless_metrsl": 0,
+    "hq_species": 566,
+    "expected": 1.9094250700000008,
+    "obs_over_exp": 1.5711535619462662,
+    "poisson_p": 0.2988247558865767,
+    "bh_q": 1.0
+   },
+   "CAG-239": {
+    "routeless": 3,
+    "routeless_metrsl": 0,
+    "hq_species": 182,
+    "expected": 2.9566000000000003,
+    "obs_over_exp": 1.0146790232023268,
+    "poisson_p": 0.5670165220186455,
+    "bh_q": 1.0
+   },
+   "Clostridiaceae": {
+    "routeless": 3,
+    "routeless_metrsl": 2,
+    "hq_species": 295,
+    "expected": 2.55781166,
+    "obs_over_exp": 1.172877599596211,
+    "poisson_p": 0.4709284848100089,
+    "bh_q": 1.0
+   },
+   "Dysgonomonadaceae": {
+    "routeless": 3,
+    "routeless_metrsl": 0,
+    "hq_species": 85,
+    "expected": 1.6109000000000004,
+    "obs_over_exp": 1.8623129927369788,
+    "poisson_p": 0.21946216834300555,
+    "bh_q": 1.0
+   },
+   "Flavobacteriaceae": {
+    "routeless": 3,
+    "routeless_metrsl": 0,
+    "hq_species": 2117,
+    "expected": 17.03892061,
+    "obs_over_exp": 0.17606749093245525,
+    "poisson_p": 0.9999935014795359,
+    "bh_q": 1.0
+   },
+   "P3": {
+    "routeless": 3,
+    "routeless_metrsl": 0,
+    "hq_species": 136,
+    "expected": 4.8856089,
+    "obs_over_exp": 0.6140483328495655,
+    "poisson_p": 0.8653769294535003,
+    "bh_q": 1.0
+   },
+   "RGIG8002": {
+    "routeless": 3,
+    "routeless_metrsl": 3,
+    "hq_species": 3,
+    "expected": 0.06679999999999997,
+    "obs_over_exp": 44.91017964071858,
+    "poisson_p": 4.7255945230982414e-05,
+    "bh_q": 0.034874887580465024
+   },
+   "RGVZ01": {
+    "routeless": 3,
+    "routeless_metrsl": 3,
+    "hq_species": 7,
+    "expected": 0.5251999999999997,
+    "obs_over_exp": 5.712109672505716,
+    "poisson_p": 0.016370655014461683,
+    "bh_q": 1.0
+   },
+   "VadinHA17": {
+    "routeless": 3,
+    "routeless_metrsl": 0,
+    "hq_species": 113,
+    "expected": 1.6627724871590002,
+    "obs_over_exp": 1.8042155635650288,
+    "poisson_p": 0.23298334986123104,
+    "bh_q": 1.0
+   },
+   "Acidaminobacteraceae": {
+    "routeless": 2,
+    "routeless_metrsl": 2,
+    "hq_species": 41,
+    "expected": 1.0213720399999997,
+    "obs_over_exp": 1.9581503327621936,
+    "poisson_p": 0.2721028596055363,
+    "bh_q": 1.0
+   },
+   "Anaeroplasmataceae": {
+    "routeless": 2,
+    "routeless_metrsl": 0,
+    "hq_species": 54,
+    "expected": 2.1608000000000005,
+    "obs_over_exp": 0.9255831173639391,
+    "poisson_p": 0.6357718565217676,
+    "bh_q": 1.0
+   },
+   "CAG-1252": {
+    "routeless": 2,
+    "routeless_metrsl": 0,
+    "hq_species": 9,
+    "expected": 0.4463999999999999,
+    "obs_over_exp": 4.480286738351255,
+    "poisson_p": 0.07440850274612888,
+    "bh_q": 1.0
+   },
+   "DUPQ01": {
+    "routeless": 2,
+    "routeless_metrsl": 1,
+    "hq_species": 6,
+    "expected": 0.25815073,
+    "obs_over_exp": 7.747411754365366,
+    "poisson_p": 0.028105249466948992,
+    "bh_q": 1.0
+   },
+   "GCA-2748055": {
+    "routeless": 2,
+    "routeless_metrsl": 0,
+    "hq_species": 20,
+    "expected": 0.31242242000000015,
+    "obs_over_exp": 6.401589232936609,
+    "poisson_p": 0.03973675141487368,
+    "bh_q": 1.0
+   },
+   "Ozemobacteraceae": {
+    "routeless": 2,
+    "routeless_metrsl": 2,
+    "hq_species": 17,
+    "expected": 0.8793292899999999,
+    "obs_over_exp": 2.2744607995487107,
+    "poisson_p": 0.21996332209635766,
+    "bh_q": 1.0
+   },
+   "UBA10450": {
+    "routeless": 2,
+    "routeless_metrsl": 0,
+    "hq_species": 85,
+    "expected": 2.0622995800000004,
+    "obs_over_exp": 0.9697912075412437,
+    "poisson_p": 0.6105942615614743,
+    "bh_q": 1.0
+   },
+   "UBA3072": {
+    "routeless": 2,
+    "routeless_metrsl": 0,
+    "hq_species": 6,
+    "expected": 0.2931,
+    "obs_over_exp": 6.8236096895257585,
+    "poisson_p": 0.035415233164191144,
+    "bh_q": 1.0
+   },
+   "UBA9959": {
+    "routeless": 2,
+    "routeless_metrsl": 0,
+    "hq_species": 42,
+    "expected": 1.64845995,
+    "obs_over_exp": 1.2132536189308087,
+    "poisson_p": 0.4905795794981392,
+    "bh_q": 1.0
+   },
+   "UMGS124": {
+    "routeless": 2,
+    "routeless_metrsl": 2,
+    "hq_species": 10,
+    "expected": 0.3361999999999997,
+    "obs_over_exp": 5.948839976204645,
+    "poisson_p": 0.04531156279106762,
+    "bh_q": 1.0
+   },
+   "Vibrionaceae": {
+    "routeless": 2,
+    "routeless_metrsl": 0,
+    "hq_species": 356,
+    "expected": 0.21909377000000024,
+    "obs_over_exp": 9.128511504457647,
+    "poisson_p": 0.020767325046387865,
+    "bh_q": 1.0
+   },
+   "WQUN01": {
+    "routeless": 2,
+    "routeless_metrsl": 2,
+    "hq_species": 18,
+    "expected": 0.3939282000000001,
+    "obs_over_exp": 5.077067343744366,
+    "poisson_p": 0.05993136971748629,
+    "bh_q": 1.0
+   },
+   "Weeksellaceae": {
+    "routeless": 2,
+    "routeless_metrsl": 0,
+    "hq_species": 414,
+    "expected": 2.203670860000001,
+    "obs_over_exp": 0.9075765516089818,
+    "poisson_p": 0.6463238319063873,
+    "bh_q": 1.0
+   },
+   "2-01-FULL-46-14": {
+    "routeless": 1,
+    "routeless_metrsl": 0,
+    "hq_species": 5,
+    "expected": 0.15900000000000014,
+    "obs_over_exp": 6.289308176100623,
+    "poisson_p": 0.1470036410308687,
+    "bh_q": 1.0
+   },
+   "Anaerotignaceae": {
+    "routeless": 1,
+    "routeless_metrsl": 0,
+    "hq_species": 66,
+    "expected": 0.9608332299999998,
+    "obs_over_exp": 1.0407633382954504,
+    "poisson_p": 0.6174260189852284,
+    "bh_q": 1.0
+   },
+   "Anaerovoracaceae": {
+    "routeless": 1,
+    "routeless_metrsl": 0,
+    "hq_species": 269,
+    "expected": 8.55660735,
+    "obs_over_exp": 0.11686874938815557,
+    "poisson_p": 0.9998077295051386,
+    "bh_q": 1.0
+   },
+   "Aristaeellaceae": {
+    "routeless": 1,
+    "routeless_metrsl": 0,
+    "hq_species": 197,
+    "expected": 7.22672096,
+    "obs_over_exp": 0.13837534416162098,
+    "poisson_p": 0.9992730995046366,
+    "bh_q": 1.0
+   },
+   "B18-G4": {
+    "routeless": 1,
+    "routeless_metrsl": 0,
+    "hq_species": 7,
+    "expected": 0.17813928,
+    "obs_over_exp": 5.613585055468956,
+    "poisson_p": 0.16317413773446343,
+    "bh_q": 1.0
+   },
+   "B36-G15": {
+    "routeless": 1,
+    "routeless_metrsl": 0,
+    "hq_species": 1,
+    "expected": 0.08540000000000003,
+    "obs_over_exp": 11.709601873536295,
+    "poisson_p": 0.08185504704111697,
+    "bh_q": 1.0
+   },
+   "BACL12": {
+    "routeless": 1,
+    "routeless_metrsl": 0,
+    "hq_species": 14,
+    "expected": 0.5557,
+    "obs_over_exp": 1.7995321216483715,
+    "poisson_p": 0.4263294487715095,
+    "bh_q": 1.0
+   },
+   "CAG-826": {
+    "routeless": 1,
+    "routeless_metrsl": 0,
+    "hq_species": 206,
+    "expected": 9.71713965,
+    "obs_over_exp": 0.10291094252206204,
+    "poisson_p": 0.9999397579322583,
+    "bh_q": 1.0
+   },
+   "CALGFH01": {
+    "routeless": 1,
+    "routeless_metrsl": 0,
+    "hq_species": 7,
+    "expected": 0.38460000000000005,
+    "obs_over_exp": 2.600104004160166,
+    "poisson_p": 0.31927712909762074,
+    "bh_q": 1.0
+   },
+   "Cellulosilyticaceae": {
+    "routeless": 1,
+    "routeless_metrsl": 1,
+    "hq_species": 23,
+    "expected": 0.15918799000000008,
+    "obs_over_exp": 6.281880938379833,
+    "poisson_p": 0.14716398074478748,
+    "bh_q": 1.0
+   },
+   "Cloacimonadaceae": {
+    "routeless": 1,
+    "routeless_metrsl": 0,
+    "hq_species": 50,
+    "expected": 1.3764288551930002,
+    "obs_over_exp": 0.7265177536980522,
+    "poisson_p": 0.7475214173855083,
+    "bh_q": 1.0
+   },
+   "Coxiellaceae": {
+    "routeless": 1,
+    "routeless_metrsl": 0,
+    "hq_species": 35,
+    "expected": 0.3715153900000001,
+    "obs_over_exp": 2.6916785331557858,
+    "poisson_p": 0.3103116085568936,
+    "bh_q": 1.0
+   },
+   "DATFIM01": {
+    "routeless": 1,
+    "routeless_metrsl": 0,
+    "hq_species": 1,
+    "expected": 0.04290000000000005,
+    "obs_over_exp": 23.310023310023283,
+    "poisson_p": 0.04199281400424607,
+    "bh_q": 1.0
+   },
+   "DSM-8532": {
+    "routeless": 1,
+    "routeless_metrsl": 1,
+    "hq_species": 31,
+    "expected": 0.22921076999999992,
+    "obs_over_exp": 4.362796739437681,
+    "poisson_p": 0.20483908022531933,
+    "bh_q": 1.0
+   },
+   "DSQY01": {
+    "routeless": 1,
+    "routeless_metrsl": 0,
+    "hq_species": 12,
+    "expected": 0.20991996000000024,
+    "obs_over_exp": 4.7637204199162335,
+    "poisson_p": 0.18935087227023223,
+    "bh_q": 1.0
+   },
+   "DT-38": {
+    "routeless": 1,
+    "routeless_metrsl": 0,
+    "hq_species": 2,
+    "expected": 0.05400000000000005,
+    "obs_over_exp": 18.5185185185185,
+    "poisson_p": 0.05256789349820176,
+    "bh_q": 1.0
+   },
+   "DUEL01": {
+    "routeless": 1,
+    "routeless_metrsl": 0,
+    "hq_species": 13,
+    "expected": 0.5211298500000001,
+    "obs_over_exp": 1.918907542908931,
+    "poisson_p": 0.4061507917429253,
+    "bh_q": 1.0
+   },
+   "DYEP01": {
+    "routeless": 1,
+    "routeless_metrsl": 0,
+    "hq_species": 2,
+    "expected": 0.09556888999999992,
+    "obs_over_exp": 10.463656112360422,
+    "poisson_p": 0.09114425157552555,
+    "bh_q": 1.0
+   },
+   "Defluviitaleaceae": {
+    "routeless": 1,
+    "routeless_metrsl": 1,
+    "hq_species": 5,
+    "expected": 0.09260000000000002,
+    "obs_over_exp": 10.79913606911447,
+    "poisson_p": 0.0884419493985406,
+    "bh_q": 1.0
+   },
+   "Desulfomonilaceae": {
+    "routeless": 1,
+    "routeless_metrsl": 0,
+    "hq_species": 22,
+    "expected": 0.3156000000000001,
+    "obs_over_exp": 3.168567807351076,
+    "poisson_p": 0.27064886771977564,
+    "bh_q": 1.0
+   },
+   "E44-bin80": {
+    "routeless": 1,
+    "routeless_metrsl": 0,
+    "hq_species": 2,
+    "expected": 0.14849999999999997,
+    "obs_over_exp": 6.734006734006735,
+    "poisson_p": 0.13799999282950123,
+    "bh_q": 1.0
+   },
+   "Eggerthellaceae": {
+    "routeless": 1,
+    "routeless_metrsl": 1,
+    "hq_species": 193,
+    "expected": 4.747000000000002,
+    "obs_over_exp": 0.21065936380872122,
+    "poisson_p": 0.9913223107396798,
+    "bh_q": 1.0
+   },
+   "F082": {
+    "routeless": 1,
+    "routeless_metrsl": 0,
+    "hq_species": 128,
+    "expected": 2.006482093806,
+    "obs_over_exp": 0.49838471177340427,
+    "poisson_p": 0.8655391356701567,
+    "bh_q": 1.0
+   },
+   "Flexibacteraceae": {
+    "routeless": 1,
+    "routeless_metrsl": 0,
+    "hq_species": 13,
+    "expected": 0.2430483399999998,
+    "obs_over_exp": 4.1144078581240295,
+    "poisson_p": 0.21576639699710845,
+    "bh_q": 1.0
+   },
+   "GCA-2862545": {
+    "routeless": 1,
+    "routeless_metrsl": 1,
+    "hq_species": 11,
+    "expected": 0.43035920999999994,
+    "obs_over_exp": 2.323640291095432,
+    "poisson_p": 0.34972453268543613,
+    "bh_q": 1.0
+   },
+   "Gemellaceae": {
+    "routeless": 1,
+    "routeless_metrsl": 0,
+    "hq_species": 27,
+    "expected": 0.3570000000000001,
+    "obs_over_exp": 2.801120448179271,
+    "poisson_p": 0.3002275022653891,
+    "bh_q": 1.0
+   },
+   "JAADED01": {
+    "routeless": 1,
+    "routeless_metrsl": 0,
+    "hq_species": 17,
+    "expected": 0.6110237800000002,
+    "obs_over_exp": 1.6365975150754355,
+    "poisson_p": 0.45720511802544267,
+    "bh_q": 1.0
+   },
+   "JAAKFR01": {
+    "routeless": 1,
+    "routeless_metrsl": 0,
+    "hq_species": 12,
+    "expected": 0.4236000000000001,
+    "obs_over_exp": 2.3607176581680824,
+    "poisson_p": 0.3453142961774862,
+    "bh_q": 1.0
+   },
+   "JAAYOS01": {
+    "routeless": 1,
+    "routeless_metrsl": 0,
+    "hq_species": 7,
+    "expected": 0.13877258000000003,
+    "obs_over_exp": 7.206034506240352,
+    "poisson_p": 0.12957404177777607,
+    "bh_q": 1.0
+   },
+   "JAFGRV01": {
+    "routeless": 1,
+    "routeless_metrsl": 1,
+    "hq_species": 2,
+    "expected": 0.07544024999999997,
+    "obs_over_exp": 13.25552341091129,
+    "poisson_p": 0.0726648628468455,
+    "bh_q": 1.0
+   },
+   "JAGOPY01": {
+    "routeless": 1,
+    "routeless_metrsl": 0,
+    "hq_species": 2,
+    "expected": 0.055962439999999974,
+    "obs_over_exp": 17.869127936523146,
+    "poisson_p": 0.05442534899268995,
+    "bh_q": 1.0
+   },
+   "JAHJCW01": {
+    "routeless": 1,
+    "routeless_metrsl": 0,
+    "hq_species": 2,
+    "expected": 0.08939983999999995,
+    "obs_over_exp": 11.185702345776017,
+    "poisson_p": 0.08552014516032415,
+    "bh_q": 1.0
+   },
+   "JAHJIN01": {
+    "routeless": 1,
+    "routeless_metrsl": 0,
+    "hq_species": 1,
+    "expected": 0.06599999999999995,
+    "obs_over_exp": 15.151515151515163,
+    "poisson_p": 0.06386913570838108,
+    "bh_q": 1.0
+   },
+   "JAJVIH01": {
+    "routeless": 1,
+    "routeless_metrsl": 0,
+    "hq_species": 1,
+    "expected": 0.04180000000000006,
+    "obs_over_exp": 23.92344497607652,
+    "poisson_p": 0.04093842629272685,
+    "bh_q": 1.0
+   },
+   "JAKOTC01": {
+    "routeless": 1,
+    "routeless_metrsl": 1,
+    "hq_species": 2,
+    "expected": 0.08010000000000006,
+    "obs_over_exp": 12.484394506866408,
+    "poisson_p": 0.07697596063257503,
+    "bh_q": 1.0
+   },
+   "JAOAQY01": {
+    "routeless": 1,
+    "routeless_metrsl": 1,
+    "hq_species": 1,
+    "expected": 0.042099999999999915,
+    "obs_over_exp": 23.75296912114019,
+    "poisson_p": 0.04122610161138352,
+    "bh_q": 1.0
+   },
+   "JAUPVS01": {
+    "routeless": 1,
+    "routeless_metrsl": 0,
+    "hq_species": 4,
+    "expected": 0.14900000000000013,
+    "obs_over_exp": 6.711409395973148,
+    "poisson_p": 0.13843088510104182,
+    "bh_q": 1.0
+   },
+   "MED-G16": {
+    "routeless": 1,
+    "routeless_metrsl": 0,
+    "hq_species": 4,
+    "expected": 0.23350000000000004,
+    "obs_over_exp": 4.282655246252676,
+    "poisson_p": 0.2082424042597526,
+    "bh_q": 1.0
+   },
+   "Marinifilaceae": {
+    "routeless": 1,
+    "routeless_metrsl": 0,
+    "hq_species": 71,
+    "expected": 1.0036235599999999,
+    "obs_over_exp": 0.9963895227808325,
+    "poisson_p": 0.6334511798079892,
+    "bh_q": 1.0
+   },
+   "Microbacteriaceae": {
+    "routeless": 1,
+    "routeless_metrsl": 0,
+    "hq_species": 1175,
+    "expected": 8.6598,
+    "obs_over_exp": 0.1154761079932562,
+    "poisson_p": 0.9998265810127672,
+    "bh_q": 1.0
+   },
+   "Moritellaceae": {
+    "routeless": 1,
+    "routeless_metrsl": 0,
+    "hq_species": 12,
+    "expected": 0.06959999999999988,
+    "obs_over_exp": 14.367816091954047,
+    "poisson_p": 0.0672331479646372,
+    "bh_q": 1.0
+   },
+   "Oligoflexaceae": {
+    "routeless": 1,
+    "routeless_metrsl": 1,
+    "hq_species": 6,
+    "expected": 0.14415792999999993,
+    "obs_over_exp": 6.936836565286422,
+    "poisson_p": 0.1342489907949781,
+    "bh_q": 1.0
+   },
+   "Pasteurellaceae": {
+    "routeless": 1,
+    "routeless_metrsl": 0,
+    "hq_species": 202,
+    "expected": 0.6983999999999999,
+    "obs_over_exp": 1.4318442153493702,
+    "poisson_p": 0.5026195237541975,
+    "bh_q": 1.0
+   },
+   "Prolixibacteraceae": {
+    "routeless": 1,
+    "routeless_metrsl": 0,
+    "hq_species": 183,
+    "expected": 1.64990733,
+    "obs_over_exp": 0.6060946465399363,
+    "poisson_p": 0.8079322932895523,
+    "bh_q": 1.0
+   },
+   "Pumilibacteraceae": {
+    "routeless": 1,
+    "routeless_metrsl": 1,
+    "hq_species": 71,
+    "expected": 1.4341059000000005,
+    "obs_over_exp": 0.6972985746729022,
+    "poisson_p": 0.7616716418335012,
+    "bh_q": 1.0
+   },
+   "RBG-16-43-9": {
+    "routeless": 1,
+    "routeless_metrsl": 0,
+    "hq_species": 4,
+    "expected": 0.28869999999999996,
+    "obs_over_exp": 3.463803255975061,
+    "poisson_p": 0.25076305722678977,
+    "bh_q": 1.0
+   },
+   "Rhabdochlamydiaceae": {
+    "routeless": 1,
+    "routeless_metrsl": 0,
+    "hq_species": 51,
+    "expected": 2.5368,
+    "obs_over_exp": 0.3941974140649637,
+    "poisson_p": 0.9208808235029675,
+    "bh_q": 1.0
+   },
+   "Rs-D84": {
+    "routeless": 1,
+    "routeless_metrsl": 0,
+    "hq_species": 144,
+    "expected": 6.814399999999999,
+    "obs_over_exp": 0.1467480629255694,
+    "poisson_p": 0.9989021482903729,
+    "bh_q": 1.0
+   },
+   "SZUA-534": {
+    "routeless": 1,
+    "routeless_metrsl": 0,
+    "hq_species": 20,
+    "expected": 0.37356836999999976,
+    "obs_over_exp": 2.6768861614274266,
+    "poisson_p": 0.3117260726007635,
+    "bh_q": 1.0
+   },
+   "Saprospiraceae": {
+    "routeless": 1,
+    "routeless_metrsl": 0,
+    "hq_species": 475,
+    "expected": 4.515943870000001,
+    "obs_over_exp": 0.22143765041968952,
+    "poisson_p": 0.9890667193404955,
+    "bh_q": 1.0
+   },
+   "Silvanigrellaceae": {
+    "routeless": 1,
+    "routeless_metrsl": 1,
+    "hq_species": 15,
+    "expected": 0.4388000000000001,
+    "obs_over_exp": 2.2789425706472195,
+    "poisson_p": 0.3551902713197976,
+    "bh_q": 1.0
+   },
+   "Sphaerochaetaceae": {
+    "routeless": 1,
+    "routeless_metrsl": 0,
+    "hq_species": 119,
+    "expected": 4.847599999999998,
+    "obs_over_exp": 0.20628764749566803,
+    "poisson_p": 0.9921528117808813,
+    "bh_q": 1.0
+   },
+   "Streptococcaceae": {
+    "routeless": 1,
+    "routeless_metrsl": 0,
+    "hq_species": 645,
+    "expected": 1.988000000000001,
+    "obs_over_exp": 0.5030181086519112,
+    "poisson_p": 0.8630309101303827,
+    "bh_q": 1.0
+   },
+   "Sulfomarinibacteraceae": {
+    "routeless": 1,
+    "routeless_metrsl": 0,
+    "hq_species": 19,
+    "expected": 0.2232203979160001,
+    "obs_over_exp": 4.479877329025769,
+    "poisson_p": 0.20006147491933274,
+    "bh_q": 1.0
+   },
+   "Treponemataceae": {
+    "routeless": 1,
+    "routeless_metrsl": 0,
+    "hq_species": 199,
+    "expected": 7.4556447299999995,
+    "obs_over_exp": 0.13412656265342193,
+    "poisson_p": 0.9994218312228924,
+    "bh_q": 1.0
+   },
+   "Turicibacteraceae": {
+    "routeless": 1,
+    "routeless_metrsl": 1,
+    "hq_species": 6,
+    "expected": 0.03269999999999995,
+    "obs_over_exp": 30.58103975535173,
+    "poisson_p": 0.03217113529950178,
+    "bh_q": 1.0
+   },
+   "UBA10151": {
+    "routeless": 1,
+    "routeless_metrsl": 0,
+    "hq_species": 42,
+    "expected": 1.5699999999999996,
+    "obs_over_exp": 0.6369426751592359,
+    "poisson_p": 0.7919548176429794,
+    "bh_q": 1.0
+   },
+   "UBA10324": {
+    "routeless": 1,
+    "routeless_metrsl": 0,
+    "hq_species": 18,
+    "expected": 0.24250000000000005,
+    "obs_over_exp": 4.123711340206185,
+    "poisson_p": 0.21533625242127757,
+    "bh_q": 1.0
+   },
+   "UBA10428": {
+    "routeless": 1,
+    "routeless_metrsl": 0,
+    "hq_species": 21,
+    "expected": 0.6287055299999998,
+    "obs_over_exp": 1.5905697536969339,
+    "poisson_p": 0.4667183284724389,
+    "bh_q": 1.0
+   },
+   "UBA12470": {
+    "routeless": 1,
+    "routeless_metrsl": 0,
+    "hq_species": 5,
+    "expected": 0.09619999999999995,
+    "obs_over_exp": 10.3950103950104,
+    "poisson_p": 0.09171765856643846,
+    "bh_q": 1.0
+   },
+   "UBA1924": {
+    "routeless": 1,
+    "routeless_metrsl": 0,
+    "hq_species": 166,
+    "expected": 3.720871220000001,
+    "obs_over_exp": 0.2687542623418178,
+    "poisson_p": 0.9757871360773607,
+    "bh_q": 1.0
+   },
+   "UBA2100": {
+    "routeless": 1,
+    "routeless_metrsl": 0,
+    "hq_species": 66,
+    "expected": 2.7477,
+    "obs_over_exp": 0.3639407504458274,
+    "poisson_p": 0.9359249354936144,
+    "bh_q": 1.0
+   },
+   "UBA2103": {
+    "routeless": 1,
+    "routeless_metrsl": 0,
+    "hq_species": 122,
+    "expected": 3.426999999999999,
+    "obs_over_exp": 0.291800408520572,
+    "poisson_p": 0.9675157525176902,
+    "bh_q": 1.0
+   },
+   "UBA2242": {
+    "routeless": 1,
+    "routeless_metrsl": 0,
+    "hq_species": 9,
+    "expected": 0.2601915879430001,
+    "obs_over_exp": 3.8433217918600384,
+    "poisson_p": 0.2290961242335218,
+    "bh_q": 1.0
+   },
+   "UBA2363": {
+    "routeless": 1,
+    "routeless_metrsl": 0,
+    "hq_species": 5,
+    "expected": 0.1091000000000002,
+    "obs_over_exp": 9.165902841429864,
+    "poisson_p": 0.10335925106001191,
+    "bh_q": 1.0
+   },
+   "UBA4055": {
+    "routeless": 1,
+    "routeless_metrsl": 0,
+    "hq_species": 10,
+    "expected": 0.5379999999999998,
+    "obs_over_exp": 1.8587360594795546,
+    "poisson_p": 0.4160850848473711,
+    "bh_q": 1.0
+   },
+   "UBA5734": {
+    "routeless": 1,
+    "routeless_metrsl": 0,
+    "hq_species": 24,
+    "expected": 0.28909730999999994,
+    "obs_over_exp": 3.4590429084241574,
+    "poisson_p": 0.2510606774288667,
+    "bh_q": 1.0
+   },
+   "UBA6126": {
+    "routeless": 1,
+    "routeless_metrsl": 0,
+    "hq_species": 4,
+    "expected": 0.11430641999999999,
+    "obs_over_exp": 8.748415005911305,
+    "poisson_p": 0.1080154079162267,
+    "bh_q": 1.0
+   },
+   "UBA6539": {
+    "routeless": 1,
+    "routeless_metrsl": 0,
+    "hq_species": 11,
+    "expected": 0.47850000000000015,
+    "obs_over_exp": 2.0898641588296756,
+    "poisson_p": 0.38028773662663806,
+    "bh_q": 1.0
+   },
+   "UBA7960": {
+    "routeless": 1,
+    "routeless_metrsl": 0,
+    "hq_species": 29,
+    "expected": 0.21333668624999988,
+    "obs_over_exp": 4.687426328672529,
+    "poisson_p": 0.19211591204257314,
+    "bh_q": 1.0
+   },
+   "UBA922": {
+    "routeless": 1,
+    "routeless_metrsl": 0,
+    "hq_species": 50,
+    "expected": 1.4189000000000003,
+    "obs_over_exp": 0.7047713017125942,
+    "poisson_p": 0.7580199513937617,
+    "bh_q": 1.0
+   },
+   "UBA929": {
+    "routeless": 1,
+    "routeless_metrsl": 1,
+    "hq_species": 14,
+    "expected": 0.5042852499999999,
+    "obs_over_exp": 1.9830046585736945,
+    "poisson_p": 0.39606291477047756,
+    "bh_q": 1.0
+   },
+   "UMGS1253": {
+    "routeless": 1,
+    "routeless_metrsl": 0,
+    "hq_species": 4,
+    "expected": 0.09884024999999991,
+    "obs_over_exp": 10.117335801963279,
+    "poisson_p": 0.09411258802092395,
+    "bh_q": 1.0
+   },
+   "Wenzhouxiangellaceae": {
+    "routeless": 1,
+    "routeless_metrsl": 0,
+    "hq_species": 36,
+    "expected": 0.63535249,
+    "obs_over_exp": 1.573929457646416,
+    "poisson_p": 0.47025127572454617,
+    "bh_q": 1.0
+   }
+  },
+  "significant": [
+   {
+    "family": "Bacteriovoracaceae",
+    "routeless": 71,
+    "routeless_metrsl": 66,
+    "expected": 3.495903360000001,
+    "poisson_p": 1.4669128057091525e-65,
+    "q": 6.4954899036801275e-62
+   },
+   {
+    "family": "Atopobiaceae",
+    "routeless": 55,
+    "routeless_metrsl": 53,
+    "expected": 4.338099999999999,
+    "poisson_p": 1.2552967157174162e-40,
+    "q": 2.7792269285983592e-37
+   },
+   {
+    "family": "Ruminococcaceae",
+    "routeless": 97,
+    "routeless_metrsl": 88,
+    "expected": 21.387067610000003,
+    "poisson_p": 7.241510958334875e-33,
+    "q": 1.0688470174502276e-29
+   },
+   {
+    "family": "UBA1242",
+    "routeless": 57,
+    "routeless_metrsl": 53,
+    "expected": 9.44838545,
+    "poisson_p": 9.145502540397132e-26,
+    "q": 1.0124071312219626e-22
+   },
+   {
+    "family": "Erysipelotrichaceae",
+    "routeless": 22,
+    "routeless_metrsl": 21,
+    "expected": 7.21209521,
+    "poisson_p": 7.150681793755453e-06,
+    "q": 0.006332643796549829
+   },
+   {
+    "family": "RGIG8002",
+    "routeless": 3,
+    "routeless_metrsl": 3,
+    "expected": 0.06679999999999997,
+    "poisson_p": 4.7255945230982414e-05,
+    "q": 0.034874887580465024
+   }
+  ],
+  "significant_frac_metrsl": {
+   "min": 0.9072164948453608,
+   "max": 1.0,
+   "min_family": "Ruminococcaceae",
+   "max_q": 0.034874887580465024
+  },
+  "no_metrsl_routeless": {
+   "n": 85,
+   "above_line": 51,
+   "above_line_routeless_le2": 47,
+   "above_line_routeless_le2_max_expected": 1.64845995,
+   "min_p": {
+    "family": "Vibrionaceae",
+    "routeless": 2,
+    "expected": 0.21909377000000024,
+    "p": 0.020767325046387865,
+    "q": 1.0
+   },
+   "ge3_above": [
+    {
+     "family": "Alteromonadaceae",
+     "routeless": 3,
+     "expected": 1.9094250700000008,
+     "p": 0.2988247558865767
+    },
+    {
+     "family": "CAG-239",
+     "routeless": 3,
+     "expected": 2.9566000000000003,
+     "p": 0.5670165220186455
+    },
+    {
+     "family": "Dysgonomonadaceae",
+     "routeless": 3,
+     "expected": 1.6109000000000004,
+     "p": 0.21946216834300555
+    },
+    {
+     "family": "VadinHA17",
+     "routeless": 3,
+     "expected": 1.6627724871590002,
+     "p": 0.23298334986123104
+    }
+   ]
+  },
+  "families_without_metrsl": {
+   "n": 4324,
+   "routeless": 150,
+   "expected": 1222.34157660629,
+   "ratio": 0.1227152891391129
+  },
+  "families_with_metrsl": {
+   "n": 104,
+   "routeless": 396,
+   "expected": 179.70255455222,
+   "ratio": 2.2036414617852627
+  },
+  "metrsl_below_line": [
+   {
+    "family": "Lachnospiraceae",
+    "routeless": 26,
+    "routeless_metrsl": 19,
+    "expected": 27.89234443,
+    "obs_over_exp": 0.9321554186759338
+   },
+   {
+    "family": "Acutalibacteraceae",
+    "routeless": 9,
+    "routeless_metrsl": 5,
+    "expected": 13.02042862,
+    "obs_over_exp": 0.6912214845351228
+   },
+   {
+    "family": "CAG-272",
+    "routeless": 8,
+    "routeless_metrsl": 3,
+    "expected": 9.02915131,
+    "obs_over_exp": 0.8860190426911785
+   }
+  ],
+  "fig2d_dropped": [
+   "Lachnospiraceae",
+   "Oscillospiraceae",
+   "UBA660",
+   "Acutalibacteraceae",
+   "Muribaculaceae",
+   "CAG-272"
+  ],
+  "summary_as_reference": {
+   "families_hq": 4428,
+   "families_with_routeless": 115,
+   "routeless_total": 546,
+   "expected_total": 1402.0,
+   "significant_q05": [
+    {
+     "family": "Bacteriovoracaceae",
+     "routeless": 71,
+     "routeless_metrsl": 66,
+     "expected": 3.5,
+     "q": 6.5e-62
+    },
+    {
+     "family": "Atopobiaceae",
+     "routeless": 55,
+     "routeless_metrsl": 53,
+     "expected": 4.34,
+     "q": 2.8e-37
+    },
+    {
+     "family": "Ruminococcaceae",
+     "routeless": 97,
+     "routeless_metrsl": 88,
+     "expected": 21.39,
+     "q": 1.1e-29
+    },
+    {
+     "family": "UBA1242",
+     "routeless": 57,
+     "routeless_metrsl": 53,
+     "expected": 9.45,
+     "q": 1e-22
+    },
+    {
+     "family": "Erysipelotrichaceae",
+     "routeless": 22,
+     "routeless_metrsl": 21,
+     "expected": 7.21,
+     "q": 0.0063
+    },
+    {
+     "family": "RGIG8002",
+     "routeless": 3,
+     "routeless_metrsl": 3,
+     "expected": 0.07,
+     "q": 0.035
+    }
+   ],
+   "significant_min_frac_metrsl": 0.91,
+   "no_metrsl_routeless_families": 85,
+   "no_metrsl_min_p": {
+    "family": "Vibrionaceae",
+    "routeless": 2,
+    "expected": 0.22,
+    "p": 0.021,
+    "q": 1.0
+   },
+   "families_without_metrsl": {
+    "n": 4324,
+    "routeless": 150,
+    "expected": 1222.3,
+    "ratio": 0.12
+   },
+   "families_with_metrsl": {
+    "n": 104,
+    "routeless": 396,
+    "expected": 179.7,
+    "ratio": 2.2
+   },
+   "routeless_ge3": {
+    "families": 28,
+    "above": 13,
+    "above_without_metrsl_majority": [
+     "Alteromonadaceae",
+     "CAG-239",
+     "Dysgonomonadaceae",
+     "VadinHA17"
+    ]
+   },
+   "routeless_ge4": {
+    "families": 19,
+    "above": 6,
+    "above_without_metrsl_majority": []
+   },
+   "fig2d_rule": {
+    "min_routeless": 8,
+    "families_ge8": 11,
+    "kept": [
+     "Ruminococcaceae",
+     "Bacteriovoracaceae",
+     "UBA1242",
+     "Atopobiaceae",
+     "Erysipelotrichaceae"
+    ],
+    "dropped": [
+     "Lachnospiraceae",
+     "Oscillospiraceae",
+     "UBA660",
+     "Acutalibacteraceae",
+     "Muribaculaceae",
+     "CAG-272"
+    ]
+   }
+  },
+  "coincident_labels": [
+   [
+    {
+     "family": "Acutalibacteraceae",
+     "routeless": 9,
+     "expected": 13.02042862,
+     "cls": "most"
+    },
+    {
+     "family": "Muribaculaceae",
+     "routeless": 9,
+     "expected": 13.334400000000002,
+     "cls": "none"
+    }
+   ]
+  ]
+ },
+ "e": {
+  "species": {
+   "without": [
+    59,
+    69
+   ],
+   "with_": [
+    6,
+    129
+   ],
+   "OR": 120.95,
+   "p": 1.2070274239879673e-32
+  },
+  "genomes": {
+   "without": [
+    128,
+    165
+   ],
+   "with_": [
+    8,
+    304
+   ],
+   "p": 9.481232275781909e-70
+  },
+  "counterexample_genomes": {
+   "total": 203,
+   "by_check": {
+    "no MetRS-L-like (best L-hit is canonical MetRS)": 193,
+    "MetRS-L fragment/short gene present": 9,
+    "weak MetRS-L-like (L>M, 100-300)": 1
+   },
+   "non_MAG_without_MetRSL": 1,
+   "cultured_without_MetRSL": 0,
+   "flagged": {
+    "GCF_002464935.1": {
+     "organism": "Candidatus Enterovibrio escicola",
+     "tier": "uncultured_or_single_cell",
+     "isolation_source": "escal light organ",
+     "host": "Melanocetus johnsonii",
+     "assemblies": {
+      "n": 9,
+      "glnS_intact": 6,
+      "glnS_absent": 3,
+      "absent": [
+       "GCF_002464935.1",
+       "GCF_008692535.1",
+       "GCF_008692555.1"
+      ],
+      "absent_nearest_is_glnS_plus": 3,
+      "nearest": {
+       "GCF_002464935.1": [
+        "GCF_008692525.1",
+        0.0010987
+       ],
+       "GCF_008692535.1": [
+        "GCF_008692465.1",
+        0.00818231
+       ],
+       "GCF_008692555.1": [
+        "GCF_008692385.1",
+        0.00141006
+       ]
+      }
+     }
+    }
+   }
+  },
+  "counterexample_sentence": "203 route-less high-quality genomes lack a full-length MetRS-L: 9 carry a fragment, 1 a weak hit, 193 none; none is a cultured isolate (non-MAG GCF_002464935.1 is an uncultured symbiont; glnS intact in 6/9 assemblies)"
+ }
+}
