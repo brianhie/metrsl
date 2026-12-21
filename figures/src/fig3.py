@@ -32,17 +32,18 @@ def LAYOUT():
     model, one camera) and E = signatures (same place as before); the pocket table + logos move from D to F (bottom row).
     2026-12-21 (letter page, 171.9 mm at true size, packed, horizontal): three rows of two, A | B, C | D, E | F (letters unchanged);
     the pocket renders keep their 52 mm width (registered in numbers_fig3 'render')."""
-    H = 177
+    H = 182
+    dy3 = 5.0         # block under the structure; row 3 offset vs the 2026-12-21 first pass
     L = {
         "a": (0, 3.5, 86, 72),
         "b": (124.5, 9.5, 46.5, 55),
-        "c": (1, 79, 59, 54.5),
-        "d": [(63.9, 79, 52, 54.5), (119.9, 79, 52, 54.5)],
-        "e": [(7, 143.5, 12.5, 11), (23.5, 143.5, 17, 11), (7, 160.5, 12.5, 11), (23.5, 160.5, 17, 11)],
-        "f": [(65.5, 138.5, 41.8, 33), (113, 138.5, 57.5, 12), (113, 156.5, 57.5, 12)],
+        "c": (1, 82, 66, 52),
+        "d": [(72.4, 82, 48, 52), (123.9, 82, 48, 52)],
+        "e": [(7, 143.5 + dy3, 12.5, 11), (23.5, 143.5 + dy3, 17, 11), (7, 160.5 + dy3, 12.5, 11), (23.5, 160.5 + dy3, 17, 11)],
+        "f": [(65.5, 138.5 + dy3, 41.8, 33), (113, 138.5 + dy3, 57.5, 12), (113, 156.5 + dy3, 57.5, 12)],
     }
-    letters = {"a": (0, 0), "b": (88, 0), "c": (0, 75.5), "d": (62, 75.5), "e": (0, 134), "f": (41.5, 134)}
-    funcs = {"a": lambda ax, R: panel_a(ax, R, geom=(22.5, 37.0, 33.5)), "b": panel_b, "c": lambda ax, R: panel_c_overlay(ax, R, key=False),
+    letters = {"a": (0, 0), "b": (88, 0), "c": (0, 78.5), "d": (70.5, 78.5), "e": (0, 134 + dy3), "f": (41.5, 134 + dy3)}
+    funcs = {"a": lambda ax, R: panel_a(ax, R, geom=(22.5, 37.0, 33.5)), "b": panel_b, "c": lambda ax, R: panel_c_overlay(ax, R, key=False, metrics_below=True),
              "d": panel_pocket, "e": panel_e, "f": lambda axes, R: panel_d(axes, Remap(R, {"d": "f"}))}
     return H, L, letters, funcs
 
@@ -1525,7 +1526,10 @@ def domain_key(ax, x, y, keys=None, wmax=None, fs=None, three_d=False, extra=())
     return x, y
 
 
-def panel_c_overlay(ax, R, key=True):
+MET_BAND = 10.4          # mm under the structure for the pLDDT/RMSD block when metrics_below
+
+
+def panel_c_overlay(ax, R, key=True, metrics_below=False):
     """The D1
     MetRS-L ESMFold2 model coloured by domain, superposed on PDB 1F4L (E. coli MetRS) in light grey (src/prep_d1_overlay.py:
     TM-align matrix of prep_d1, re-run and checked). No tRNA, Met, residue labels or construct key (those are in Extended Data).
@@ -1554,7 +1558,7 @@ def panel_c_overlay(ax, R, key=True):
     img = _crop(plt.imread(sm["render"]["png"]), pad=4)
     ih, iw = img.shape[:2]
     top = 7.0 + (2.6 if key else 0.0)                       # title + key band (mm)
-    hh = Hh - top
+    hh = Hh - top - (MET_BAND if metrics_below else 0.0)    # metrics_below (2026-12-21): the pLDDT/RMSD block under the structure
     ww = min(W, hh * iw / ih)
     hh = ww * ih / iw
     ax.text(0, 0.2, italic_taxa("B. fibrisolvens MetRS-L, ESMFold2 model"), ha="left", va="top", fontsize=FS_TITLE, color=INK,
@@ -1579,7 +1583,12 @@ def panel_c_overlay(ax, R, key=True):
     corners = [("top-left", 0.0, top + 0.6), ("top-right", W - bw_, top + 0.6), ("bottom-right", W - bw_, Hh - bh_),
                ("bottom-left", 0.0, Hh - bh_)]
     # the structure keeps its full size; it is right-aligned, centred or left-aligned in the box, whichever first leaves a clear corner
-    pick = next(((x0, nm, xa, ya) for x0 in (W - ww, (W - ww) / 2, 0.0) for nm, xa, ya in corners if clear(x0, xa, ya)), None)
+    if metrics_below:                                       # structure centred under the header, the block left-aligned with it below
+        corners = [("below", (W - ww) / 2, top + hh + 1.0)]          # 1 mm under the image (the clearance check keeps 0.8 mm)
+        if top + hh + 1.0 + bh_ > Hh + 1e-6:
+            raise ValueError(f"3C: the pLDDT/RMSD block does not fit under the structure ({top + hh + 1.0 + bh_:.1f} > {Hh:.1f} mm)")
+    pick = next(((x0, nm, xa, ya) for x0 in (((W - ww) / 2,) if metrics_below else (W - ww, (W - ww) / 2, 0.0))
+                 for nm, xa, ya in corners if clear(x0, xa, ya)), None)
     if pick is None:
         raise ValueError(f"3C: the pLDDT/RMSD block ({bw_:.1f} x {bh_:.1f} mm) overlaps the structure in every corner")
     x0, _, xa, ya = pick

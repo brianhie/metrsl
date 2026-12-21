@@ -15,16 +15,16 @@ def layout_fig1():
     # 2026-12-21 (letter page, 171.9 mm wide at true size, packed, horizontal): left column A over C; right column the tree B
     # (one-column ring key in its lower-right corner; the left call-out sits in the gutter over C's first bar) over D (12 x 27
     # waffle + key); E (the two neighbourhoods side by side, one bp scale) and F (proteomics, one header line) across the width
-    H = 161.5
+    H = 165
     L = {
         "a": (1, 4.5, 79, 38.5),
         "b": (70, 0, 101.9, 72),
         "c": (25, 49.5, 52, 44),
-        "d": (83, 74.5, 88.9, 24),
-        "e": [(22, 106, 60, 13), (111, 106, 60.9, 13)],
-        "f": [(31, 129.5, 78, 22), (124, 126.5, 46, 25)],
+        "d": (83, 78.5, 88.9, 24),
+        "e": [(22, 109.5, 60, 13), (111, 109.5, 60.9, 13)],
+        "f": [(31, 133, 78, 22), (124, 130, 46, 25)],
     }
-    letters = {"a": (0, 0), "b": (82, 0), "c": (0, 45), "d": (82, 71), "e": (0, 102), "f": (0, 122)}
+    letters = {"a": (0, 0), "b": (82, 0), "c": (0, 45), "d": (82, 75), "e": (0, 105.5), "f": (0, 125.5)}
     funcs = {"a": F.panel_a,
              "b": lambda ax, R: F.panel_b(ax, R, u=21.5, cx=43.0, cy=34.0, leg_x=76.0, leg_y=52.0, leg_ncol=1, sb_at=(14.0, 70.0)),
              "c": F.panel_c,

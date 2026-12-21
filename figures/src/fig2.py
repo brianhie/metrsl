@@ -29,7 +29,7 @@ def LAYOUT():
     2026-12-21 (letter page, 171.9 mm at true size, packed): the same rows re-sized to the 171.9 mm width; the two 2x2s of C
     stacked at the right of row 1."""
     import fig3 as F3
-    H = 200
+    H = 205.5
     L = {
         "a": (1, 4, 46, 51),
         "b": (61, 5, 61, 37),
@@ -37,12 +37,12 @@ def LAYOUT():
         "d": (22, 66, 22, 33),
         "e": (86, 61.5, 85.9, 44.5),
         "f": [(16, 111.5, 118, 21.5), (147.5, 119.5, 23.5, 9)],
-        "g": [(14, 143.5, 112, 13), (148, 138.5, 21, 18)],
-        "h": (27, 169.5, 53, 24),
-        "i": (110.5, 172.5, 49.5, 17.5),
+        "g": [(14, 145, 112, 13), (148, 140, 21, 18)],
+        "h": (27, 172.5, 53, 24),
+        "i": (110.5, 176, 49.5, 19),
     }
-    letters = {"a": (0, 0), "b": (49, 0), "c": (126, 0), "d": (0, 57.5), "e": (82, 57.5), "f": (0, 107.5), "g": (0, 133),
-               "h": (0, 162.5), "i": (82, 162.5)}
+    letters = {"a": (0, 0), "b": (49, 0), "c": (126, 0), "d": (0, 57.5), "e": (82, 57.5), "f": (0, 107.5), "g": (0, 135.5),
+               "h": (0, 166), "i": (82, 166)}
     funcs = {"a": lambda ax, R: panel_a(ax, R, ylo=17.0), "b": panel_b, "c": panel_c, "d": panel_d,
              "e": lambda ax, R: panel_e_tree(ax, R, tw=13.5), "f": lambda axs, R: panel_conv(axs, R, key_dx_mm=-2.5),
              "g": lambda axs, R: F3.panel_h_expr(axs, Remap(R, {"h": "g"})),

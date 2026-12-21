@@ -184,20 +184,20 @@ Measured on a Linux x86_64 server (4 CPU cores and 16 GB allocated; each step ru
 
 | step | wall time | peak memory |
 |---|---|---|
-| prep `tree` (prep_gtdb_tree.py) | 1.0 min | 0.6 GB |
+| prep `tree` (prep_gtdb_tree.py) | 60 s | 0.6 GB |
 | prep `struct` (prep_domains.py) | 1 s | 0.2 GB |
-| prep `struct` (prep_struct.py) | 44 s | 0.7 GB |
-| prep `d1` (prep_d1.py) | 21 s | 1.0 GB |
+| prep `struct` (prep_struct.py) | 45 s | 0.7 GB |
+| prep `d1` (prep_d1.py) | 20 s | 1.0 GB |
 | prep `d1_overlay` (prep_d1_overlay.py) | 1.3 min | 1.2 GB |
 | prep `pocket` (prep_pocket.py) | 46 s | 0.8 GB |
-| prep `cor_tree` (prep_cor_tree.py) | 19 s | 0.5 GB |
-| prep `family_trees` (prep_family_tree.py f__UBA1242) | 4 s | 0.4 GB |
-| prep `scan_audit` (prep_scan_audit.py) | 9.3 min | 4.2 GB |
-| figure `fig1` | 12 s | 0.6 GB |
+| prep `cor_tree` (prep_cor_tree.py) | 20 s | 0.5 GB |
+| prep `family_trees` (prep_family_tree.py f__UBA1242) | 5 s | 0.4 GB |
+| prep `scan_audit` (prep_scan_audit.py) | 5.4 min | 4.2 GB |
+| figure `fig1` | 13 s | 0.6 GB |
 | figure `fig2` | 11 s | 0.6 GB |
-| figure `fig3` | 11 s | 0.5 GB |
+| figure `fig3` | 10 s | 0.5 GB |
 | figure `fig4` | 3 s | 0.2 GB |
-| figure `ed1` | 3 s | 0.3 GB |
+| figure `ed1` | 4 s | 0.3 GB |
 | figure `ed2` | 7 s | 0.4 GB |
 | figure `ed3` | 4 s | 0.2 GB |
 | figure `ed4` | 3 s | 0.3 GB |
@@ -207,7 +207,7 @@ Measured on a Linux x86_64 server (4 CPU cores and 16 GB allocated; each step ru
 | figure `ed8` | 2 s | 0.2 GB |
 | figure `ed9` | 5 s | 0.2 GB |
 | legends (`make_legends.py`) | 1 s | 0.1 GB |
-| total | 15 min | 4.2 GB (largest step) |
+| total | 12 min | 4.2 GB (largest step) |
 
 Prep caches are built once; later runs of `./make_all.sh` only draw the figures and legends.
 

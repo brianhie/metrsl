@@ -543,8 +543,8 @@
    "clip_front_A": 9.0
   },
   "render": {
-   "width_mm": 52.0,
-   "height_mm": 50.1,
+   "width_mm": 48.0,
+   "height_mm": 46.2,
    "extent_A": [
     -10.07,
     12.57,

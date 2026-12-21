@@ -860,7 +860,7 @@ _sd = f4b["representative"]["sum_abs_dev_from_median"]
 _r7, _r3 = f4d["robustness"]["0.7"], f4d["robustness"]["0.3"]
 _r7m = sorted(set(_r7["metrsl"]["0.02pct_Ara"]) | set(_r7["metrsl"]["0.2pct_Ara"]))
 _r7c = sorted({a for v in _r7["controls"].values() for a in v}); _r3c = sorted({a for v in _r3["controls"].values() for a in v})
-A("\n## Figure 4 | MetRS-L partially complements *glnS1*(ts) *E. coli* at 42 °C; its catalytic mutant and canonical MetRS do not\n")
+A("\n## Figure 4 | MetRS-L partially complements *glnS1*(ts) *E. coli* at 42 °C\n")
 A("**A**, The assay. *E. coli* AB4143 and AB4135 (both *glnS1*(ts) *glnX44*; AB4143 also *rpsL71*) carry a temperature-sensitive GlnRS: "
   "they grow at 30 °C and stop at 42 °C, where tRNA^Gln is no longer charged. *E. coli* has no GatCAB and its GluRS does not make "
   "Glu-tRNA^Gln, so growth at 42 °C needs another source of charged tRNA^Gln. Test genes are expressed from P_BAD on pAM014 (*araC*, "
