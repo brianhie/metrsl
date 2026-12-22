@@ -21,3 +21,20 @@ ed5	f	data/omics_results/tbox_calib_specifier.tsv	canonical-aaRS T-box calibrati
 ed5	f	data/omics_results/tbox_calib_antiterminator_WC_all_discs.tsv	canonical-aaRS T-box calibration: cognate codon at the specifier window (aa M row = canonical MetRS); antiterminator N	src/fig3.py:panel_i
 ed5	g	data/omics_results/metrsl_tbox_per_carrier.tsv	tbox in {self, opstart}; codon_K, codon_Kplus1, Met/Lys/Gln_frame_any, antiterminator_N, route (RF00230 cmsearch of the MetRS-L carriers)	src/fig3.py:panel_i
 ed5	g	data/omics_results/tbox_lys_pattern_test.tsv	rows 'canonical LysRS T-boxes' and 'MetRS-L T-box rows (incl. operon-start windows)'; columns n, CAA_at_K, AAA_or_AAG_at_K	src/fig3.py:panel_i
+ed5	h	data/omics_results/rnaseq_per_run.tsv	R. albus 7 runs: MetRSL_TPM, aaRS_median_TPM; summary ratios	src/fig3.py:panel_h_expr
+ed5	h	data/omics_results/rnaseq_summary.tsv	R. albus 7 runs: MetRSL_TPM, aaRS_median_TPM; summary ratios	src/fig3.py:panel_h_expr
+ed5	h	data/omics_results/rnaseq_robustness.tsv	row 'all 27 runs (study-centred)' x module aaRS_minus_gltX: rho_MetRSL_module, MetRSL_pct_all_expressed, partial_rho_given_gltX, partial_MetRSL_pct_all_expressed; 'leave out study *' rows (same module) for the range	src/fig3.py:panel_h_expr
+ed5	i	data/genomics/profile/metrsl/neighbourhood_domains.tsv	+-5 genes around MetRS-L in all route-less + a random sample of route-bearing carriers; Pfam-A domains per gene; offset 0 = MetRS-L itself	src/fig3.py:panel_f
+ed5	i	data/genomics/profile/metrsl/neighbourhood_by_domain.tsv	cross-check of the per-domain carrier fractions	src/fig3.py:panel_f
+ed5	i	data/genomics/census_gtdb/metrsl_per_genome.tsv.gz	canonical MetRS co-presence among HQ MetRS-L carriers (n_metrs > 0)	src/fig3.py:panel_f
+ed5	i	data/genomics/census_gtdb/metrsl/part_000.tsv	canonical MetRS = protein with TIGR00398 (score_metG) >= trusted cutoff 336.35 and score_M > score_L	src/fig3.py:panel_f
+ed5	i	data/genomics/census_gtdb/metrsl/part_001.tsv	canonical MetRS = protein with TIGR00398 (score_metG) >= trusted cutoff 336.35 and score_M > score_L	src/fig3.py:panel_f
+ed5	i	data/genomics/census_gtdb/metrsl/part_002.tsv	canonical MetRS = protein with TIGR00398 (score_metG) >= trusted cutoff 336.35 and score_M > score_L	src/fig3.py:panel_f
+ed5	i	data/genomics/census_gtdb/metrsl/part_003.tsv	canonical MetRS = protein with TIGR00398 (score_metG) >= trusted cutoff 336.35 and score_M > score_L	src/fig3.py:panel_f
+ed5	i	data/genomics/census_gtdb/metrsl/part_004.tsv	canonical MetRS = protein with TIGR00398 (score_metG) >= trusted cutoff 336.35 and score_M > score_L	src/fig3.py:panel_f
+ed5	i	data/genomics/census_gtdb/metrsl/part_005.tsv	canonical MetRS = protein with TIGR00398 (score_metG) >= trusted cutoff 336.35 and score_M > score_L	src/fig3.py:panel_f
+ed5	i	data/genomics/census_gtdb/metrsl/part_006.tsv	canonical MetRS = protein with TIGR00398 (score_metG) >= trusted cutoff 336.35 and score_M > score_L	src/fig3.py:panel_f
+ed5	i	data/genomics/census_gtdb/metrsl/part_007.tsv	canonical MetRS = protein with TIGR00398 (score_metG) >= trusted cutoff 336.35 and score_M > score_L	src/fig3.py:panel_f
+ed5	i	data/genomics/census_gtdb/metrsl/part_008.tsv	canonical MetRS = protein with TIGR00398 (score_metG) >= trusted cutoff 336.35 and score_M > score_L	src/fig3.py:panel_f
+ed5	i	data/genomics/census_gtdb/metrsl/part_009.tsv	canonical MetRS = protein with TIGR00398 (score_metG) >= trusted cutoff 336.35 and score_M > score_L	src/fig3.py:panel_f
+ed5	i	data/genomics_tables/rs18740_partner.tsv	section colocation_pm3: RS18740 homolog within +-3 genes of MetRS-L (k/n per group)	src/fig3.py:panel_f

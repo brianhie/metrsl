@@ -111,5 +111,644 @@
    "routeless": 3,
    "GlnRS": 81
   }
+ },
+ "c": {
+  "HQ_all_domains": 91415,
+  "HQ_archaea": 3112,
+  "HQ_bacteria_by_route": {
+   "bearing": 87646,
+   "routeless": 546,
+   "unknown_control_failed": 101,
+   "bearing_rescued": 8,
+   "unknown_not_verified": 2
+  },
+  "routeless_HQ": 546,
+  "HQ": 88303,
+  "frac_routeless_HQ_pct": 0.62,
+  "routeless_isolates": 37,
+  "routeless_isolates_raw_flag": 38,
+  "routeless_flagged_uncultured": [
+   "GCF_002464935.1"
+  ],
+  "isolate_audit": {
+   "genomes": 62,
+   "census": 38,
+   "study_set": 47,
+   "both": 23,
+   "tiers": {
+    "cultured_documented": 50,
+    "cultured_inferred": 11,
+    "uncultured_or_single_cell": 1
+   },
+   "culture_modes": {
+    "axenic": 45,
+    "prey-dependent co-culture (BALO)": 13,
+    "facultatively prey-independent (B. stolpii)": 3
+   },
+   "cultured_with_MetRSL": [
+    61,
+    61
+   ],
+   "strains_with_MetRSL": [
+    54,
+    54
+   ],
+   "uncultured": [
+    {
+     "acc": "GCF_002464935.1",
+     "gtdb_species": "Enterovibrio escacola",
+     "ncbi_organism": "Candidatus Enterovibrio escicola",
+     "isolation_source": "escal light organ",
+     "host": "Melanocetus johnsonii",
+     "evidence": "candidatus;light organ;metagenom;symbiont",
+     "metrsl_uniform": false
+    }
+   ]
+  },
+  "n_phyla_with_routeless": 23,
+  "n_families_with_routeless": 115,
+  "families_shown": {
+   "Ruminococcaceae": [
+    97,
+    746,
+    12
+   ],
+   "Bacteriovoracaceae": [
+    71,
+    104,
+    10
+   ],
+   "UBA1242": [
+    57,
+    291,
+    0
+   ],
+   "Atopobiaceae": [
+    55,
+    170,
+    12
+   ],
+   "Lachnospiraceae": [
+    26,
+    2287,
+    3
+   ],
+   "Erysipelotrichaceae": [
+    22,
+    257,
+    0
+   ],
+   "Oscillospiraceae": [
+    12,
+    724,
+    0
+   ],
+   "UBA660": [
+    10,
+    708,
+    0
+   ],
+   "Acutalibacteraceae": [
+    9,
+    884,
+    0
+   ],
+   "Muribaculaceae": [
+    9,
+    413,
+    0
+   ],
+   "CAG-272": [
+    8,
+    252,
+    0
+   ],
+   "Bacteroidaceae": [
+    7,
+    764,
+    0
+   ]
+  },
+  "other_families": [
+   103,
+   163,
+   0
+  ]
+ },
+ "d": {
+  "rows": [
+   {
+    "group": "Other Actinomycetota",
+    "kind": "outgroup",
+    "bearing": [
+     0,
+     10595
+    ],
+    "routeless": [
+     0,
+     2
+    ],
+    "families": null
+   },
+   {
+    "group": "Coriobacteriaceae",
+    "kind": "family",
+    "bearing": [
+     694,
+     725
+    ],
+    "routeless": [
+     0,
+     0
+    ],
+    "families": null
+   },
+   {
+    "group": "Atopobiaceae",
+    "kind": "family",
+    "bearing": [
+     111,
+     115
+    ],
+    "routeless": [
+     53,
+     55
+    ],
+    "families": null
+   },
+   {
+    "group": "UMGS124",
+    "kind": "family",
+    "bearing": [
+     8,
+     8
+    ],
+    "routeless": [
+     2,
+     2
+    ],
+    "families": null
+   },
+   {
+    "group": "JAEZZM01",
+    "kind": "family",
+    "bearing": [
+     3,
+     3
+    ],
+    "routeless": [
+     0,
+     0
+    ],
+    "families": null
+   },
+   {
+    "group": "JAEZXW01",
+    "kind": "family",
+    "bearing": [
+     0,
+     0
+    ],
+    "routeless": [
+     0,
+     0
+    ],
+    "families": null
+   },
+   {
+    "group": "Eggerthellaceae",
+    "kind": "family",
+    "bearing": [
+     188,
+     192
+    ],
+    "routeless": [
+     1,
+     1
+    ],
+    "families": null
+   },
+   {
+    "group": "UBA8131",
+    "kind": "family",
+    "bearing": [
+     4,
+     4
+    ],
+    "routeless": [
+     0,
+     0
+    ],
+    "families": null
+   },
+   {
+    "group": "CADBOM01",
+    "kind": "family",
+    "bearing": [
+     4,
+     4
+    ],
+    "routeless": [
+     0,
+     0
+    ],
+    "families": null
+   },
+   {
+    "group": "RUG844",
+    "kind": "family",
+    "bearing": [
+     1,
+     1
+    ],
+    "routeless": [
+     0,
+     0
+    ],
+    "families": null
+   },
+   {
+    "group": "RUG033",
+    "kind": "family",
+    "bearing": [
+     1,
+     1
+    ],
+    "routeless": [
+     0,
+     0
+    ],
+    "families": null
+   },
+   {
+    "group": "QAMH01",
+    "kind": "family",
+    "bearing": [
+     15,
+     16
+    ],
+    "routeless": [
+     0,
+     0
+    ],
+    "families": null
+   },
+   {
+    "group": "Anaerosomatales",
+    "kind": "order",
+    "bearing": [
+     0,
+     71
+    ],
+    "routeless": [
+     0,
+     0
+    ],
+    "families": 19
+   },
+   {
+    "group": "WRKU01",
+    "kind": "order",
+    "bearing": [
+     1,
+     6
+    ],
+    "routeless": [
+     0,
+     0
+    ],
+    "families": 3
+   },
+   {
+    "group": "Bacillota (all families)",
+    "kind": "legend",
+    "bearing": [
+     498,
+     15423
+    ],
+    "routeless": [
+     212,
+     293
+    ],
+    "families": null
+   }
+  ],
+  "order_families": {
+   "Anaerosomatales": [
+    {
+     "family": "Anaerosomataceae",
+     "bearing": [
+      0,
+      29
+     ],
+     "routeless": [
+      0,
+      0
+     ]
+    },
+    {
+     "family": "PALSA-660",
+     "bearing": [
+      0,
+      6
+     ],
+     "routeless": [
+      0,
+      0
+     ]
+    },
+    {
+     "family": "JBAZZO01",
+     "bearing": [
+      0,
+      1
+     ],
+     "routeless": [
+      0,
+      0
+     ]
+    },
+    {
+     "family": "JAJZPX01",
+     "bearing": [
+      0,
+      1
+     ],
+     "routeless": [
+      0,
+      0
+     ]
+    },
+    {
+     "family": "JAUVQN01",
+     "bearing": [
+      0,
+      0
+     ],
+     "routeless": [
+      0,
+      0
+     ]
+    },
+    {
+     "family": "D1FN1-002",
+     "bearing": [
+      0,
+      2
+     ],
+     "routeless": [
+      0,
+      0
+     ]
+    },
+    {
+     "family": "JBBILP01",
+     "bearing": [
+      0,
+      0
+     ],
+     "routeless": [
+      0,
+      0
+     ]
+    },
+    {
+     "family": "Kmv31",
+     "bearing": [
+      0,
+      1
+     ],
+     "routeless": [
+      0,
+      0
+     ]
+    },
+    {
+     "family": "UBA912",
+     "bearing": [
+      0,
+      2
+     ],
+     "routeless": [
+      0,
+      0
+     ]
+    },
+    {
+     "family": "JAHIQC01",
+     "bearing": [
+      0,
+      0
+     ],
+     "routeless": [
+      0,
+      0
+     ]
+    },
+    {
+     "family": "CAMTYE01",
+     "bearing": [
+      0,
+      0
+     ],
+     "routeless": [
+      0,
+      0
+     ]
+    },
+    {
+     "family": "JAGXFU01",
+     "bearing": [
+      0,
+      1
+     ],
+     "routeless": [
+      0,
+      0
+     ]
+    },
+    {
+     "family": "JAENZW01",
+     "bearing": [
+      0,
+      2
+     ],
+     "routeless": [
+      0,
+      0
+     ]
+    },
+    {
+     "family": "JAUXNU01",
+     "bearing": [
+      0,
+      1
+     ],
+     "routeless": [
+      0,
+      0
+     ]
+    },
+    {
+     "family": "SLCP01",
+     "bearing": [
+      0,
+      9
+     ],
+     "routeless": [
+      0,
+      0
+     ]
+    },
+    {
+     "family": "UBA3086",
+     "bearing": [
+      0,
+      1
+     ],
+     "routeless": [
+      0,
+      0
+     ]
+    },
+    {
+     "family": "PHET01",
+     "bearing": [
+      0,
+      9
+     ],
+     "routeless": [
+      0,
+      0
+     ]
+    },
+    {
+     "family": "JAAXUF01",
+     "bearing": [
+      0,
+      6
+     ],
+     "routeless": [
+      0,
+      0
+     ]
+    },
+    {
+     "family": "JACRBU01",
+     "bearing": [
+      0,
+      0
+     ],
+     "routeless": [
+      0,
+      0
+     ]
+    }
+   ],
+   "WRKU01": [
+    {
+     "family": "WQUG01",
+     "bearing": [
+      1,
+      3
+     ],
+     "routeless": [
+      0,
+      0
+     ]
+    },
+    {
+     "family": "WRKU01",
+     "bearing": [
+      0,
+      1
+     ],
+     "routeless": [
+      0,
+      0
+     ]
+    },
+    {
+     "family": "JAENWW01",
+     "bearing": [
+      0,
+      2
+     ],
+     "routeless": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "pooled": {
+   "coriobacteriales": {
+    "bearing": [
+     1029,
+     1069
+    ],
+    "routeless": [
+     56,
+     58
+    ]
+   },
+   "other_orders": {
+    "bearing": [
+     1,
+     77
+    ],
+    "routeless": [
+     0,
+     0
+    ]
+   },
+   "other_actinomycetota": {
+    "bearing": [
+     0,
+     10595
+    ],
+    "routeless": [
+     0,
+     2
+    ]
+   },
+   "coriobacteriales_small_families": {
+    "bearing": [
+     13,
+     13
+    ],
+    "routeless": [
+     0,
+     0
+    ]
+   }
+  },
+  "clade": {
+   "metrsl_families": [
+    "Coriobacteriaceae",
+    "Eggerthellaceae",
+    "Atopobiaceae",
+    "QAMH01",
+    "UMGS124"
+   ],
+   "mrca": "100:o__Coriobacteriales",
+   "mrca_species": 1735,
+   "exclusive": false,
+   "other_families": {
+    "UBA8131": 34,
+    "CADBOM01": 6,
+    "RUG844": 3,
+    "JAEZZM01": 3,
+    "RUG033": 2,
+    "JAEZXW01": 1
+   },
+   "support": 100.0,
+   "outgroup_species": 133,
+   "outgroup_classes": 9,
+   "outgroup_support": 61.0,
+   "class_species": 1848,
+   "families": 33
+  },
+  "support_threshold": 95
  }
 }

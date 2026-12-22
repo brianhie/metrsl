@@ -333,5 +333,97 @@
    ],
    "source": "table"
   }
+ },
+ "h": {
+  "expression": {
+   "n_runs": 27,
+   "ratio_median": 0.59,
+   "over_gltX": 1.05,
+   "rho": {
+    "definition": "Spearman rho; log TPM centred within study; aaRS module without gltX",
+    "rho": 0.799,
+    "pct_all_expressed": 98.8,
+    "n_module_genes": 19,
+    "aaRS_LOO_median": 0.41,
+    "partial_given_gltX": 0.562,
+    "partial_pct_all_expressed": 94.4,
+    "loo_study": [
+     0.633,
+     0.851
+    ],
+    "n_loo": 3,
+    "n_studies": 3,
+    "n_expressed_genes": 3777,
+    "bioproject_centred_all_aaRS": 0.803,
+    "n_BioProjects": 5
+   }
+  }
+ },
+ "i": {
+  "canonical_MetRS_variants": {
+   "TIGR00398_TC": [
+    1935,
+    1973
+   ],
+   "n_metrs_scoreM400": [
+    1830,
+    1973
+   ]
+  },
+  "flanks": {
+   "GluRS (tRNA-synt_1c)": [
+    104,
+    343,
+    20,
+    400
+   ],
+   "QueA": [
+    47,
+    343,
+    137,
+    400
+   ],
+   "QueH": [
+    42,
+    343,
+    183,
+    400
+   ],
+   "GNAT": [
+    16,
+    343,
+    43,
+    400
+   ],
+   "cupin (Cupin_2)": [
+    6,
+    343,
+    1,
+    400
+   ],
+   "Lys N6-hydroxylase": [
+    0,
+    343,
+    0,
+    400
+   ]
+  },
+  "cupin_fusion": [
+   0,
+   743
+  ],
+  "canonical_MetRS_copresence": [
+   1935,
+   1973
+  ],
+  "rs18740_colocation": [
+   2,
+   1966
+  ],
+  "hq_carriers": {
+   "all": 1973,
+   "with_route_call": 1966,
+   "without_route_call": 7
+  }
  }
 }

@@ -17,15 +17,21 @@ ed6	b	data/placement_noNP/runs_nm1000/T1_noNP.C60.treefile	superseded first run 
 ed6	b	data/placement_noNP/runs/T1_noNP.C60.iqtree	current T1_noNP.C60 report: logL (must equal the run table's)	src/fig3.py:panel_ed5b
 ed6	c	data/genomics/profile/core_conv/targeted/metrsl_rer.tsv	within_routeless_median, stem_residuals (MetRSL, MetRS)	src/fig3.py:panel_g
 ed6	c	data/genomics/profile/core_conv/rer_per_gene.tsv	fg_median of the core genes (calibration)	src/fig3.py:panel_g
-ed6	d	cache/struct_d1/d1_summary.json	D1 MetRS-L ESMFold2 model with tRNA^Met (2CSX) and L-Met (1F4L) placed by TM-align superposition; clashes, anticodon distances and the render frame from src/prep_d1.py	src/fig3.py:panel_c
-ed6	d	cache/struct_d1/render_d1.png	D1 MetRS-L ESMFold2 model with tRNA^Met (2CSX) and L-Met (1F4L) placed by TM-align superposition; clashes, anticodon distances and the render frame from src/prep_d1.py	src/fig3.py:panel_c
-ed6	d	data/genomics/struct/metrsl_members/pdb/Bfib_MetRSL.pdb	ESMFold2 single-sequence model of B. fibrisolvens DSM 3071 MetRS-L (WP_242951204.1); pLDDT in B-factors	src/prep_d1.py
-ed6	d	data/genomics/struct/metrsl_members/metrics/Bfib_MetRSL.json	ESMFold2 metrics (pLDDT, pTM)	src/prep_d1.py
+ed6	d	cache/struct_d1/d1_summary.json	D1 MetRS-L AlphaFold3 model with tRNA^Met (2CSX) and L-Met (1F4L) placed by TM-align superposition; clashes, anticodon distances and the render frame from src/prep_d1.py	src/fig3.py:panel_c
+ed6	d	cache/struct_d1/render_d1.png	D1 MetRS-L AlphaFold3 model with tRNA^Met (2CSX) and L-Met (1F4L) placed by TM-align superposition; clashes, anticodon distances and the render frame from src/prep_d1.py	src/fig3.py:panel_c
+ed6	d	data/structures/af3_metrsl_d1/D1MetRSL_AF3_fullMSA_top_dropin.pdb	AlphaFold3 model of B. fibrisolvens DSM 3071 MetRS-L (WP_242951204.1), full MSA (UniRef90, MGnify, small BFD, UniProt), no templates, top-ranked sample; pLDDT in B-factors	src/prep_d1.py
+ed6	d	data/structures/af3_metrsl_d1/D1MetRSL_AF3_fullMSA_top_metrics.json	AlphaFold3 metrics (pLDDT, pTM, ranking score)	src/prep_d1.py
 ed6	d	cache/struct_d1/2CSX.cif	RCSB entries 2CSX (A. aeolicus MetRS-tRNA^Met) and 1F4L (E. coli MetRS-Met) used only as superposition templates	src/prep_d1.py
 ed6	d	cache/struct/ecoli_1F4L_A.pdb	RCSB entries 2CSX (A. aeolicus MetRS-tRNA^Met) and 1F4L (E. coli MetRS-Met) used only as superposition templates	src/prep_d1.py
 ed6	d	cache/struct/ecoli_1F4L_Met.pdb	RCSB entries 2CSX (A. aeolicus MetRS-tRNA^Met) and 1F4L (E. coli MetRS-Met) used only as superposition templates	src/prep_d1.py
 ed6	d	data/genomics/profile/metrsl/segments/segment_annotation.tsv	domain bounds of Bfib_MetRSL (structure-based segmentation, as in 3b)	src/prep_d1.py
 ed6	d	data/recomputed/ids/conservation_bfib_sites_public.tsv	conservation of D1 C167/C172/C182/H186 in KASSS-type and KMSKS-type representatives (experiments/src/conservation.py; reference columns with public protein ids)	src/fig3.py:panel_c
-ed6	d	data/experiments/data/ortholog_properties.tsv	cross-check of pLDDT / pTM (experiments package)	src/fig3.py:panel_c
+ed6	d	data/analysis/structure_checks/af3_full_summary.json	cross-check of mean pLDDT (CA) / pTM of the AlphaFold3 full-MSA top sample	src/fig3.py:panel_c
 ed6	d	data/experiments/constructs.tsv	E. coli equivalents stated for the ordered mutants (cross-check of the structural alignment)	src/fig3.py:panel_c
-ed6	d	data/experiments/data/position_map.tsv	per-residue minimum distance to the 1F4L Met (cross-check)	src/fig3.py:panel_c
+ed6	d	data/analysis/structure_checks/pocket_compare.tsv	cross-check: Y392 / N388 minimum heavy-atom distance to the carried-over Met, AF3 full-MSA top sample	src/fig3.py:panel_c
+ed6	e	data/recomputed/ids/reps_ref_public.aln	columns at E. coli MetRS 21-24 (HIGH) and 332-336 (KMSKS); subtype = KMSK[ST] regex on the representative	src/fig3.py:panel_e
+ed6	e	data/experiments/data/position_map.tsv	TM-align (struct_resnum) of the D1 model on E. coli MetRS at K332 and K335	src/fig3.py:panel_e
+ed6	e	data/genomics/profile/metrsl/gtdb_metrsl.faa	one MetRS-L per carrier (header acc|status|family|genus); subtype by KMSK[ST] / K[AS]SS (metrsl_subtypes.py rule)	src/fig3.py:_subtype_census
+ed6	e	data/genomics_tables/metrsl_subtypes.tsv	metrsl_subtypes.py outputs (subtype x status; family x subtype x status): must equal the recomputation	src/fig3.py:_subtype_census
+ed6	e	data/genomics/profile/metrsl/metrsl_subtypes_by_family.tsv	metrsl_subtypes.py outputs (subtype x status; family x subtype x status): must equal the recomputation	src/fig3.py:_subtype_census
+ed6	f	data/recomputed/ids/reps_ref_public.aln	MAFFT alignment of the MetRS-L representatives (70% id) + refs; columns at 1F4L positions; RL/RB from leaf names	src/fig3.py:panel_d

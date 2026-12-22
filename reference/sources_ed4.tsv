@@ -6,11 +6,11 @@ ed4	b	data/genomics/profile/enabler_cross_annot.tsv	families >=95% in a loss-pro
 ed4	c	data/genomics/profile/core_conv/rer_per_gene.tsv	fraction of route-less stems with positive RER residual; p_emp of convergent substitutions	src/fig2.py:_g3
 ed4	c	data/genomics/profile/core_conv/convsub_per_gene.tsv	fraction of route-less stems with positive RER residual; p_emp of convergent substitutions	src/fig2.py:_g3
 ed4	d	data/genomics_tables/moonlighting_screen.tsv	stems_positive/n_stems per amidation-family gene; p_emp convergent substitutions	src/fig2.py:_g4
-ed4	e	data/recomputed/s4ef_orfs_v2/s4e_summary.json	n_orfs_discovery, n_routeless, n_sister, gatgln_ge20 (cross-check)	src/fig2.py:_g5
-ed4	e	data/recomputed/s4ef_orfs_v2/s4e_controls.tsv	hidden-gene controls: n, recovered (own-family model >= 25 bits)	src/fig2.py:_g5
-ed4	e	data/recomputed/s4ef_orfs_v2/s4e_controls_orfs.tsv	lesion fragments: in_frame, recovered	src/fig2.py:_g5
-ed4	e	data/recomputed/s4ef_orfs_v2/orfs.tsv	discovery ORFs (set D_*) by role, seq_md5	src/fig2.py:_g5
-ed4	e	data/recomputed/s4ef_orfs_v2/hmm_route.tsv	route-model hits (E <= 10) per unique ORF protein (target = seq_md5); Gat/GlnRS-specific = mkey in ORF_GATGLN	src/fig2.py:_g5
-ed4	f	data/recomputed/s4ef_orfs_v2/foldlib_best.tsv	folded ORFs: gatgln_member, gatgln_bits, gatgln_decoy_max (decoy maximum of that member: best score of any ESMFold2 model of the RefSeq L. parvula proteome), gatgln_prob, gatgln_above_decoy_max, afdb_swissprot_best_theader; discovery sets D_* vs hidden route genes (H_*) and lesion fragments (L_*)	src/fig2.py:_g6
-ed4	f	data/recomputed/s4ef_orfs_v2/s4f_numbers.json	cross-check: discovery maximum ratio, ORFs above the decoy maximum, positives without a fold hit	src/fig2.py:_g6
+ed4	e	data/recomputed/s3ef_orfs_v2/s3e_summary.json	n_orfs_discovery, n_routeless, n_sister, gatgln_ge20 (cross-check)	src/fig2.py:_g5
+ed4	e	data/recomputed/s3ef_orfs_v2/s3e_controls.tsv	hidden-gene controls: n, recovered (own-family model >= 25 bits)	src/fig2.py:_g5
+ed4	e	data/recomputed/s3ef_orfs_v2/s3e_controls_orfs.tsv	lesion fragments: in_frame, recovered	src/fig2.py:_g5
+ed4	e	data/recomputed/s3ef_orfs_v2/orfs.tsv	discovery ORFs (set D_*) by role, seq_md5	src/fig2.py:_g5
+ed4	e	data/recomputed/s3ef_orfs_v2/hmm_route.tsv	route-model hits (E <= 10) per unique ORF protein (target = seq_md5); Gat/GlnRS-specific = mkey in ORF_GATGLN	src/fig2.py:_g5
+ed4	f	data/recomputed/s3ef_orfs_v2/foldlib_best.tsv	folded ORFs: gatgln_member, gatgln_bits, gatgln_decoy_max (decoy maximum of that member: best score of any ESMFold2 model of the RefSeq L. parvula proteome), gatgln_prob, gatgln_above_decoy_max, afdb_swissprot_best_theader; discovery sets D_* vs hidden route genes (H_*) and lesion fragments (L_*)	src/fig2.py:_g6
+ed4	f	data/recomputed/s3ef_orfs_v2/s3f_numbers.json	cross-check: discovery maximum ratio, ORFs above the decoy maximum, positives without a fold hit	src/fig2.py:_g6
 ed4	g	data/genomics/interact/esm2_complexes/metrics	ESMFold2 multi-chain + ipSAE (interaction sets A-C); id prefix -> category	src/fig2.py:panel_h

@@ -1580,72 +1580,184 @@
   ]
  },
  "e": {
-  "species": {
-   "without": [
-    59,
-    69
-   ],
-   "with_": [
-    6,
-    129
-   ],
-   "OR": 120.95,
-   "p": 1.2070274239879673e-32
+  "all": {
+   "isolate": 19,
+   "multi": 40,
+   "single": 265,
+   "ge2": 52,
+   "total": 324
   },
-  "genomes": {
-   "without": [
-    128,
-    165
-   ],
-   "with_": [
-    8,
-    304
-   ],
-   "p": 9.481232275781909e-70
+  "strict": {
+   "isolate": 19,
+   "multi": 37,
+   "single": 229,
+   "ge2": 49,
+   "total": 285
   },
-  "counterexample_genomes": {
-   "total": 203,
-   "by_check": {
-    "no MetRS-L-like (best L-hit is canonical MetRS)": 193,
-    "MetRS-L fragment/short gene present": 9,
-    "weak MetRS-L-like (L>M, 100-300)": 1
-   },
-   "non_MAG_without_MetRSL": 1,
-   "cultured_without_MetRSL": 0,
-   "flagged": {
-    "GCF_002464935.1": {
-     "organism": "Candidatus Enterovibrio escicola",
-     "tier": "uncultured_or_single_cell",
-     "isolation_source": "escal light organ",
-     "host": "Melanocetus johnsonii",
-     "assemblies": {
-      "n": 9,
-      "glnS_intact": 6,
-      "glnS_absent": 3,
-      "absent": [
-       "GCF_002464935.1",
-       "GCF_008692535.1",
-       "GCF_008692555.1"
-      ],
-      "absent_nearest_is_glnS_plus": 3,
-      "nearest": {
-       "GCF_002464935.1": [
-        "GCF_008692525.1",
-        0.0010987
-       ],
-       "GCF_008692535.1": [
-        "GCF_008692465.1",
-        0.00818231
-       ],
-       "GCF_008692555.1": [
-        "GCF_008692385.1",
-        0.00141006
-       ]
-      }
-     }
-    }
+  "all_raw_flag": {
+   "isolate": 20,
+   "multi": 40,
+   "single": 264,
+   "ge2": 52,
+   "total": 324
+  },
+  "strict_raw_flag": {
+   "isolate": 20,
+   "multi": 37,
+   "single": 228,
+   "ge2": 49,
+   "total": 285
+  },
+  "moved_to_single": [
+   {
+    "example": "GCF_002464935.1",
+    "family": "f__Vibrionaceae",
+    "mL_routeless": 0.0
    }
+  ],
+  "single_with_MetRSL": 81,
+  "single_without_MetRSL": 184,
+  "artifact_rate_without": [
+   59,
+   69,
+   0.855
+  ],
+  "artifact_rate_with": [
+   6,
+   129,
+   0.047
+  ],
+  "corrected_total": {
+   "estimate": 162.9,
+   "lo": 145.2,
+   "hi": 184.7,
+   "ci": "Clopper-Pearson"
   },
-  "counterexample_sentence": "203 route-less high-quality genomes lack a full-length MetRS-L: 9 carry a fragment, 1 a weak hit, 193 none; none is a cultured isolate (non-MAG GCF_002464935.1 is an uncultured symbiont; glnS intact in 6/9 assemblies)"
+  "corrected_total_raw_flag": {
+   "estimate": 163.8,
+   "lo": 146.2,
+   "hi": 185.4
+  },
+  "min_species_per_stratum": 10,
+  "stratified": {
+   "phylum": {
+    "estimate": 164.0,
+    "rates": {
+     "no MetRS-L / p__Pseudomonadota (pooled)": "59/69",
+     "MetRS-L / p__Bdellovibrionota_B (pooled)": "6/129",
+     "no MetRS-L / p__Desulfobacterota (pooled)": "59/69",
+     "MetRS-L / p__Myxococcota (pooled)": "6/129",
+     "no MetRS-L / p__Myxococcota (pooled)": "59/69",
+     "MetRS-L / p__Bdellovibrionota": "1/19",
+     "no MetRS-L / p__Acidobacteriota (pooled)": "59/69",
+     "no MetRS-L / p__Bacteroidota": "22/28",
+     "no MetRS-L / p__UBA4055 (pooled)": "59/69",
+     "no MetRS-L / p__Marinisomatota (pooled)": "59/69",
+     "no MetRS-L / p__WOR-3 (pooled)": "59/69",
+     "no MetRS-L / p__Cloacimonadota (pooled)": "59/69",
+     "no MetRS-L / p__Zixibacteria (pooled)": "59/69",
+     "no MetRS-L / p__Verrucomicrobiota (pooled)": "59/69",
+     "no MetRS-L / p__Chlamydiota (pooled)": "59/69",
+     "no MetRS-L / p__Planctomycetota (pooled)": "59/69",
+     "no MetRS-L / p__Elusimicrobiota (pooled)": "59/69",
+     "no MetRS-L / p__Actinomycetota (pooled)": "59/69",
+     "MetRS-L / p__Actinomycetota": "2/21",
+     "no MetRS-L / p__Patescibacteriota (pooled)": "59/69",
+     "no MetRS-L / p__Chloroflexota (pooled)": "59/69",
+     "no MetRS-L / p__Bacillota": "24/26",
+     "MetRS-L / p__Bacillota": "1/86",
+     "no MetRS-L / p__Caldisericota (pooled)": "59/69",
+     "no MetRS-L / p__Spirochaetota (pooled)": "59/69",
+     "MetRS-L / p__Spirochaetota (pooled)": "6/129"
+    },
+    "singletons_own_stratum": 214,
+    "singletons_pooled": 51,
+    "strata_with_own_rate": [
+     "MetRS-L / p__Actinomycetota",
+     "MetRS-L / p__Bacillota",
+     "MetRS-L / p__Bdellovibrionota",
+     "no MetRS-L / p__Bacillota",
+     "no MetRS-L / p__Bacteroidota"
+    ]
+   },
+   "CheckM2 completeness": {
+    "estimate": 162.8,
+    "rates": {
+     "no MetRS-L / 90\u201395%": "39/44",
+     "no MetRS-L / \u226595%": "20/25",
+     "MetRS-L / 90\u201395%": "3/43",
+     "MetRS-L / \u226595%": "3/86"
+    },
+    "singletons_own_stratum": 265,
+    "singletons_pooled": 0,
+    "strata_with_own_rate": [
+     "MetRS-L / 90\u201395%",
+     "MetRS-L / \u226595%",
+     "no MetRS-L / 90\u201395%",
+     "no MetRS-L / \u226595%"
+    ]
+   },
+   "CheckM2 completeness, finer bins": {
+    "estimate": 163.7,
+    "rates": {
+     "no MetRS-L / <93%": "27/29",
+     "no MetRS-L / \u226596%": "17/20",
+     "no MetRS-L / 93\u201396%": "15/20",
+     "MetRS-L / 93\u201396%": "1/23",
+     "MetRS-L / <93%": "3/29",
+     "MetRS-L / \u226596%": "2/77"
+    },
+    "singletons_own_stratum": 265,
+    "singletons_pooled": 0,
+    "strata_with_own_rate": [
+     "MetRS-L / 93\u201396%",
+     "MetRS-L / <93%",
+     "MetRS-L / \u226596%",
+     "no MetRS-L / 93\u201396%",
+     "no MetRS-L / <93%",
+     "no MetRS-L / \u226596%"
+    ]
+   },
+   "leave-one-phylum-out": {
+    "range": [
+     154.2,
+     165.4
+    ],
+    "per_phylum": {
+     "p__Acidobacteriota": 160.6,
+     "p__Actinomycetota": 164.1,
+     "p__Bacillota": 164.8,
+     "p__Bacteroidota": 154.2,
+     "p__Bdellovibrionota": 163.0,
+     "p__Bdellovibrionota_B": 163.5,
+     "p__Caldisericota": 160.6,
+     "p__Desulfobacterota": 163.3,
+     "p__Muiribacteriota": 162.9,
+     "p__Myxococcota": 163.5,
+     "p__Pseudomonadota": 165.4,
+     "p__Spirochaetota": 163.3,
+     "p__Verrucomicrobiota": 163.7,
+     "p__WOR-3": 163.7
+    },
+    "min_at": "p__Bacteroidota",
+    "max_at": "p__Pseudomonadota"
+   },
+   "no MetRS-L split": {
+    "estimate": 237.0,
+    "rate": "65/198"
+   },
+   "sensitivity_range": [
+    154.2,
+    165.4
+   ]
+  },
+  "single_estimated_real": {
+   "estimate": 103.9,
+   "lo": 86.2,
+   "hi": 125.7,
+   "of": 265,
+   "squares": 104,
+   "artefact_squares": 161
+  }
  }
 }

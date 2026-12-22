@@ -522,520 +522,73 @@
   ]
  },
  "e": {
-  "rows": [
-   {
-    "group": "Other Actinomycetota",
-    "kind": "outgroup",
-    "bearing": [
-     0,
-     10595
-    ],
-    "routeless": [
-     0,
-     2
-    ],
-    "families": null
-   },
-   {
-    "group": "Coriobacteriaceae",
-    "kind": "family",
-    "bearing": [
-     694,
-     725
-    ],
-    "routeless": [
-     0,
-     0
-    ],
-    "families": null
-   },
-   {
-    "group": "Atopobiaceae",
-    "kind": "family",
-    "bearing": [
-     111,
-     115
-    ],
-    "routeless": [
-     53,
-     55
-    ],
-    "families": null
-   },
-   {
-    "group": "UMGS124",
-    "kind": "family",
-    "bearing": [
-     8,
-     8
-    ],
-    "routeless": [
-     2,
-     2
-    ],
-    "families": null
-   },
-   {
-    "group": "JAEZZM01",
-    "kind": "family",
-    "bearing": [
-     3,
-     3
-    ],
-    "routeless": [
-     0,
-     0
-    ],
-    "families": null
-   },
-   {
-    "group": "JAEZXW01",
-    "kind": "family",
-    "bearing": [
-     0,
-     0
-    ],
-    "routeless": [
-     0,
-     0
-    ],
-    "families": null
-   },
-   {
-    "group": "Eggerthellaceae",
-    "kind": "family",
-    "bearing": [
-     188,
-     192
-    ],
-    "routeless": [
-     1,
-     1
-    ],
-    "families": null
-   },
-   {
-    "group": "UBA8131",
-    "kind": "family",
-    "bearing": [
-     4,
-     4
-    ],
-    "routeless": [
-     0,
-     0
-    ],
-    "families": null
-   },
-   {
-    "group": "CADBOM01",
-    "kind": "family",
-    "bearing": [
-     4,
-     4
-    ],
-    "routeless": [
-     0,
-     0
-    ],
-    "families": null
-   },
-   {
-    "group": "RUG844",
-    "kind": "family",
-    "bearing": [
-     1,
-     1
-    ],
-    "routeless": [
-     0,
-     0
-    ],
-    "families": null
-   },
-   {
-    "group": "RUG033",
-    "kind": "family",
-    "bearing": [
-     1,
-     1
-    ],
-    "routeless": [
-     0,
-     0
-    ],
-    "families": null
-   },
-   {
-    "group": "QAMH01",
-    "kind": "family",
-    "bearing": [
-     15,
-     16
-    ],
-    "routeless": [
-     0,
-     0
-    ],
-    "families": null
-   },
-   {
-    "group": "Anaerosomatales",
-    "kind": "order",
-    "bearing": [
-     0,
-     71
-    ],
-    "routeless": [
-     0,
-     0
-    ],
-    "families": 19
-   },
-   {
-    "group": "WRKU01",
-    "kind": "order",
-    "bearing": [
-     1,
-     6
-    ],
-    "routeless": [
-     0,
-     0
-    ],
-    "families": 3
-   },
-   {
-    "group": "Bacillota (all families)",
-    "kind": "legend",
-    "bearing": [
-     498,
-     15423
-    ],
-    "routeless": [
-     212,
-     293
-    ],
-    "families": null
-   }
-  ],
-  "order_families": {
-   "Anaerosomatales": [
-    {
-     "family": "Anaerosomataceae",
-     "bearing": [
-      0,
-      29
-     ],
-     "routeless": [
-      0,
-      0
-     ]
-    },
-    {
-     "family": "PALSA-660",
-     "bearing": [
-      0,
-      6
-     ],
-     "routeless": [
-      0,
-      0
-     ]
-    },
-    {
-     "family": "JBAZZO01",
-     "bearing": [
-      0,
-      1
-     ],
-     "routeless": [
-      0,
-      0
-     ]
-    },
-    {
-     "family": "JAJZPX01",
-     "bearing": [
-      0,
-      1
-     ],
-     "routeless": [
-      0,
-      0
-     ]
-    },
-    {
-     "family": "JAUVQN01",
-     "bearing": [
-      0,
-      0
-     ],
-     "routeless": [
-      0,
-      0
-     ]
-    },
-    {
-     "family": "D1FN1-002",
-     "bearing": [
-      0,
-      2
-     ],
-     "routeless": [
-      0,
-      0
-     ]
-    },
-    {
-     "family": "JBBILP01",
-     "bearing": [
-      0,
-      0
-     ],
-     "routeless": [
-      0,
-      0
-     ]
-    },
-    {
-     "family": "Kmv31",
-     "bearing": [
-      0,
-      1
-     ],
-     "routeless": [
-      0,
-      0
-     ]
-    },
-    {
-     "family": "UBA912",
-     "bearing": [
-      0,
-      2
-     ],
-     "routeless": [
-      0,
-      0
-     ]
-    },
-    {
-     "family": "JAHIQC01",
-     "bearing": [
-      0,
-      0
-     ],
-     "routeless": [
-      0,
-      0
-     ]
-    },
-    {
-     "family": "CAMTYE01",
-     "bearing": [
-      0,
-      0
-     ],
-     "routeless": [
-      0,
-      0
-     ]
-    },
-    {
-     "family": "JAGXFU01",
-     "bearing": [
-      0,
-      1
-     ],
-     "routeless": [
-      0,
-      0
-     ]
-    },
-    {
-     "family": "JAENZW01",
-     "bearing": [
-      0,
-      2
-     ],
-     "routeless": [
-      0,
-      0
-     ]
-    },
-    {
-     "family": "JAUXNU01",
-     "bearing": [
-      0,
-      1
-     ],
-     "routeless": [
-      0,
-      0
-     ]
-    },
-    {
-     "family": "SLCP01",
-     "bearing": [
-      0,
-      9
-     ],
-     "routeless": [
-      0,
-      0
-     ]
-    },
-    {
-     "family": "UBA3086",
-     "bearing": [
-      0,
-      1
-     ],
-     "routeless": [
-      0,
-      0
-     ]
-    },
-    {
-     "family": "PHET01",
-     "bearing": [
-      0,
-      9
-     ],
-     "routeless": [
-      0,
-      0
-     ]
-    },
-    {
-     "family": "JAAXUF01",
-     "bearing": [
-      0,
-      6
-     ],
-     "routeless": [
-      0,
-      0
-     ]
-    },
-    {
-     "family": "JACRBU01",
-     "bearing": [
-      0,
-      0
-     ],
-     "routeless": [
-      0,
-      0
-     ]
-    }
+  "species": {
+   "without": [
+    59,
+    69
    ],
-   "WRKU01": [
-    {
-     "family": "WQUG01",
-     "bearing": [
-      1,
-      3
-     ],
-     "routeless": [
-      0,
-      0
-     ]
-    },
-    {
-     "family": "WRKU01",
-     "bearing": [
-      0,
-      1
-     ],
-     "routeless": [
-      0,
-      0
-     ]
-    },
-    {
-     "family": "JAENWW01",
-     "bearing": [
-      0,
-      2
-     ],
-     "routeless": [
-      0,
-      0
-     ]
-    }
-   ]
+   "with_": [
+    6,
+    129
+   ],
+   "OR": 120.95,
+   "p": 1.2070274239879673e-32
   },
-  "pooled": {
-   "coriobacteriales": {
-    "bearing": [
-     1029,
-     1069
-    ],
-    "routeless": [
-     56,
-     58
-    ]
+  "genomes": {
+   "without": [
+    128,
+    165
+   ],
+   "with_": [
+    8,
+    304
+   ],
+   "p": 9.481232275781909e-70
+  },
+  "counterexample_genomes": {
+   "total": 203,
+   "by_check": {
+    "no MetRS-L-like (best L-hit is canonical MetRS)": 193,
+    "MetRS-L fragment/short gene present": 9,
+    "weak MetRS-L-like (L>M, 100-300)": 1
    },
-   "other_orders": {
-    "bearing": [
-     1,
-     77
-    ],
-    "routeless": [
-     0,
-     0
-    ]
-   },
-   "other_actinomycetota": {
-    "bearing": [
-     0,
-     10595
-    ],
-    "routeless": [
-     0,
-     2
-    ]
-   },
-   "coriobacteriales_small_families": {
-    "bearing": [
-     13,
-     13
-    ],
-    "routeless": [
-     0,
-     0
-    ]
+   "non_MAG_without_MetRSL": 1,
+   "cultured_without_MetRSL": 0,
+   "flagged": {
+    "GCF_002464935.1": {
+     "organism": "Candidatus Enterovibrio escicola",
+     "tier": "uncultured_or_single_cell",
+     "isolation_source": "escal light organ",
+     "host": "Melanocetus johnsonii",
+     "assemblies": {
+      "n": 9,
+      "glnS_intact": 6,
+      "glnS_absent": 3,
+      "absent": [
+       "GCF_002464935.1",
+       "GCF_008692535.1",
+       "GCF_008692555.1"
+      ],
+      "absent_nearest_is_glnS_plus": 3,
+      "nearest": {
+       "GCF_002464935.1": [
+        "GCF_008692525.1",
+        0.0010987
+       ],
+       "GCF_008692535.1": [
+        "GCF_008692465.1",
+        0.00818231
+       ],
+       "GCF_008692555.1": [
+        "GCF_008692385.1",
+        0.00141006
+       ]
+      }
+     }
+    }
    }
   },
-  "clade": {
-   "metrsl_families": [
-    "Coriobacteriaceae",
-    "Eggerthellaceae",
-    "Atopobiaceae",
-    "QAMH01",
-    "UMGS124"
-   ],
-   "mrca": "100:o__Coriobacteriales",
-   "mrca_species": 1735,
-   "exclusive": false,
-   "other_families": {
-    "UBA8131": 34,
-    "CADBOM01": 6,
-    "RUG844": 3,
-    "JAEZZM01": 3,
-    "RUG033": 2,
-    "JAEZXW01": 1
-   },
-   "support": 100.0,
-   "outgroup_species": 133,
-   "outgroup_classes": 9,
-   "outgroup_support": 61.0,
-   "class_species": 1848,
-   "families": 33
-  },
-  "support_threshold": 95
+  "counterexample_sentence": "203 route-less high-quality genomes lack a full-length MetRS-L: 9 carry a fragment, 1 a weak hit, 193 none; none is a cultured isolate (non-MAG GCF_002464935.1 is an uncultured symbiont; glnS intact in 6/9 assemblies)"
  },
  "f": {
   "family": {
@@ -1423,99 +976,9 @@
      "-"
     ]
    }
-  },
-  "expression": {
-   "n_runs": 27,
-   "ratio_median": 0.59,
-   "over_gltX": 1.05,
-   "rho": {
-    "definition": "Spearman rho; log TPM centred within study; aaRS module without gltX",
-    "rho": 0.799,
-    "pct_all_expressed": 98.8,
-    "n_module_genes": 19,
-    "aaRS_LOO_median": 0.41,
-    "partial_given_gltX": 0.562,
-    "partial_pct_all_expressed": 94.4,
-    "loo_study": [
-     0.633,
-     0.851
-    ],
-    "n_loo": 3,
-    "n_studies": 3,
-    "n_expressed_genes": 3777,
-    "bioproject_centred_all_aaRS": 0.803,
-    "n_BioProjects": 5
-   }
   }
  },
  "h": {
-  "canonical_MetRS_variants": {
-   "TIGR00398_TC": [
-    1935,
-    1973
-   ],
-   "n_metrs_scoreM400": [
-    1830,
-    1973
-   ]
-  },
-  "flanks": {
-   "GluRS (tRNA-synt_1c)": [
-    104,
-    343,
-    20,
-    400
-   ],
-   "QueA": [
-    47,
-    343,
-    137,
-    400
-   ],
-   "QueH": [
-    42,
-    343,
-    183,
-    400
-   ],
-   "GNAT": [
-    16,
-    343,
-    43,
-    400
-   ],
-   "cupin (Cupin_2)": [
-    6,
-    343,
-    1,
-    400
-   ],
-   "Lys N6-hydroxylase": [
-    0,
-    343,
-    0,
-    400
-   ]
-  },
-  "cupin_fusion": [
-   0,
-   743
-  ],
-  "canonical_MetRS_copresence": [
-   1935,
-   1973
-  ],
-  "rs18740_colocation": [
-   2,
-   1966
-  ],
-  "hq_carriers": {
-   "all": 1973,
-   "with_route_call": 1966,
-   "without_route_call": 7
-  }
- },
- "i": {
   "n_carriers": 3063,
   "n_tbox": 221,
   "n_tbox_by_kind": {

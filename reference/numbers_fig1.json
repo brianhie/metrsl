@@ -69,310 +69,14 @@
   }
  },
  "c": {
-  "HQ_all_domains": 91415,
-  "HQ_archaea": 3112,
-  "HQ_bacteria_by_route": {
-   "bearing": 87646,
-   "routeless": 546,
-   "unknown_control_failed": 101,
-   "bearing_rescued": 8,
-   "unknown_not_verified": 2
-  },
-  "routeless_HQ": 546,
-  "HQ": 88303,
-  "frac_routeless_HQ_pct": 0.62,
-  "routeless_isolates": 37,
-  "routeless_isolates_raw_flag": 38,
-  "routeless_flagged_uncultured": [
-   "GCF_002464935.1"
-  ],
-  "isolate_audit": {
-   "genomes": 62,
-   "census": 38,
-   "study_set": 47,
-   "both": 23,
-   "tiers": {
-    "cultured_documented": 50,
-    "cultured_inferred": 11,
-    "uncultured_or_single_cell": 1
-   },
-   "culture_modes": {
-    "axenic": 45,
-    "prey-dependent co-culture (BALO)": 13,
-    "facultatively prey-independent (B. stolpii)": 3
-   },
-   "cultured_with_MetRSL": [
-    61,
-    61
-   ],
-   "strains_with_MetRSL": [
-    54,
-    54
-   ],
-   "uncultured": [
-    {
-     "acc": "GCF_002464935.1",
-     "gtdb_species": "Enterovibrio escacola",
-     "ncbi_organism": "Candidatus Enterovibrio escicola",
-     "isolation_source": "escal light organ",
-     "host": "Melanocetus johnsonii",
-     "evidence": "candidatus;light organ;metagenom;symbiont",
-     "metrsl_uniform": false
-    }
-   ]
-  },
-  "n_phyla_with_routeless": 23,
-  "n_families_with_routeless": 115,
-  "families_shown": {
-   "Ruminococcaceae": [
-    97,
-    746,
-    12
-   ],
-   "Bacteriovoracaceae": [
-    71,
-    104,
-    10
-   ],
-   "UBA1242": [
-    57,
-    291,
-    0
-   ],
-   "Atopobiaceae": [
-    55,
-    170,
-    12
-   ],
-   "Lachnospiraceae": [
-    26,
-    2287,
-    3
-   ],
-   "Erysipelotrichaceae": [
-    22,
-    257,
-    0
-   ],
-   "Oscillospiraceae": [
-    12,
-    724,
-    0
-   ],
-   "UBA660": [
-    10,
-    708,
-    0
-   ],
-   "Acutalibacteraceae": [
-    9,
-    884,
-    0
-   ],
-   "Muribaculaceae": [
-    9,
-    413,
-    0
-   ],
-   "CAG-272": [
-    8,
-    252,
-    0
-   ],
-   "Bacteroidaceae": [
-    7,
-    764,
-    0
-   ]
-  },
-  "other_families": [
-   103,
-   163,
-   0
-  ]
- },
- "d": {
-  "all": {
+  "tiers": {
    "isolate": 19,
    "multi": 40,
    "single": 265,
-   "ge2": 52,
    "total": 324
-  },
-  "strict": {
-   "isolate": 19,
-   "multi": 37,
-   "single": 229,
-   "ge2": 49,
-   "total": 285
-  },
-  "all_raw_flag": {
-   "isolate": 20,
-   "multi": 40,
-   "single": 264,
-   "ge2": 52,
-   "total": 324
-  },
-  "strict_raw_flag": {
-   "isolate": 20,
-   "multi": 37,
-   "single": 228,
-   "ge2": 49,
-   "total": 285
-  },
-  "moved_to_single": [
-   {
-    "example": "GCF_002464935.1",
-    "family": "f__Vibrionaceae",
-    "mL_routeless": 0.0
-   }
-  ],
-  "single_with_MetRSL": 81,
-  "single_without_MetRSL": 184,
-  "artifact_rate_without": [
-   59,
-   69,
-   0.855
-  ],
-  "artifact_rate_with": [
-   6,
-   129,
-   0.047
-  ],
-  "corrected_total": {
-   "estimate": 162.9,
-   "lo": 145.2,
-   "hi": 184.7,
-   "ci": "Clopper-Pearson"
-  },
-  "corrected_total_raw_flag": {
-   "estimate": 163.8,
-   "lo": 146.2,
-   "hi": 185.4
-  },
-  "min_species_per_stratum": 10,
-  "stratified": {
-   "phylum": {
-    "estimate": 164.0,
-    "rates": {
-     "no MetRS-L / p__Pseudomonadota (pooled)": "59/69",
-     "MetRS-L / p__Bdellovibrionota_B (pooled)": "6/129",
-     "no MetRS-L / p__Desulfobacterota (pooled)": "59/69",
-     "MetRS-L / p__Myxococcota (pooled)": "6/129",
-     "no MetRS-L / p__Myxococcota (pooled)": "59/69",
-     "MetRS-L / p__Bdellovibrionota": "1/19",
-     "no MetRS-L / p__Acidobacteriota (pooled)": "59/69",
-     "no MetRS-L / p__Bacteroidota": "22/28",
-     "no MetRS-L / p__UBA4055 (pooled)": "59/69",
-     "no MetRS-L / p__Marinisomatota (pooled)": "59/69",
-     "no MetRS-L / p__WOR-3 (pooled)": "59/69",
-     "no MetRS-L / p__Cloacimonadota (pooled)": "59/69",
-     "no MetRS-L / p__Zixibacteria (pooled)": "59/69",
-     "no MetRS-L / p__Verrucomicrobiota (pooled)": "59/69",
-     "no MetRS-L / p__Chlamydiota (pooled)": "59/69",
-     "no MetRS-L / p__Planctomycetota (pooled)": "59/69",
-     "no MetRS-L / p__Elusimicrobiota (pooled)": "59/69",
-     "no MetRS-L / p__Actinomycetota (pooled)": "59/69",
-     "MetRS-L / p__Actinomycetota": "2/21",
-     "no MetRS-L / p__Patescibacteriota (pooled)": "59/69",
-     "no MetRS-L / p__Chloroflexota (pooled)": "59/69",
-     "no MetRS-L / p__Bacillota": "24/26",
-     "MetRS-L / p__Bacillota": "1/86",
-     "no MetRS-L / p__Caldisericota (pooled)": "59/69",
-     "no MetRS-L / p__Spirochaetota (pooled)": "59/69",
-     "MetRS-L / p__Spirochaetota (pooled)": "6/129"
-    },
-    "singletons_own_stratum": 214,
-    "singletons_pooled": 51,
-    "strata_with_own_rate": [
-     "MetRS-L / p__Actinomycetota",
-     "MetRS-L / p__Bacillota",
-     "MetRS-L / p__Bdellovibrionota",
-     "no MetRS-L / p__Bacillota",
-     "no MetRS-L / p__Bacteroidota"
-    ]
-   },
-   "CheckM2 completeness": {
-    "estimate": 162.8,
-    "rates": {
-     "no MetRS-L / 90\u201395%": "39/44",
-     "no MetRS-L / \u226595%": "20/25",
-     "MetRS-L / 90\u201395%": "3/43",
-     "MetRS-L / \u226595%": "3/86"
-    },
-    "singletons_own_stratum": 265,
-    "singletons_pooled": 0,
-    "strata_with_own_rate": [
-     "MetRS-L / 90\u201395%",
-     "MetRS-L / \u226595%",
-     "no MetRS-L / 90\u201395%",
-     "no MetRS-L / \u226595%"
-    ]
-   },
-   "CheckM2 completeness, finer bins": {
-    "estimate": 163.7,
-    "rates": {
-     "no MetRS-L / <93%": "27/29",
-     "no MetRS-L / \u226596%": "17/20",
-     "no MetRS-L / 93\u201396%": "15/20",
-     "MetRS-L / 93\u201396%": "1/23",
-     "MetRS-L / <93%": "3/29",
-     "MetRS-L / \u226596%": "2/77"
-    },
-    "singletons_own_stratum": 265,
-    "singletons_pooled": 0,
-    "strata_with_own_rate": [
-     "MetRS-L / 93\u201396%",
-     "MetRS-L / <93%",
-     "MetRS-L / \u226596%",
-     "no MetRS-L / 93\u201396%",
-     "no MetRS-L / <93%",
-     "no MetRS-L / \u226596%"
-    ]
-   },
-   "leave-one-phylum-out": {
-    "range": [
-     154.2,
-     165.4
-    ],
-    "per_phylum": {
-     "p__Acidobacteriota": 160.6,
-     "p__Actinomycetota": 164.1,
-     "p__Bacillota": 164.8,
-     "p__Bacteroidota": 154.2,
-     "p__Bdellovibrionota": 163.0,
-     "p__Bdellovibrionota_B": 163.5,
-     "p__Caldisericota": 160.6,
-     "p__Desulfobacterota": 163.3,
-     "p__Muiribacteriota": 162.9,
-     "p__Myxococcota": 163.5,
-     "p__Pseudomonadota": 165.4,
-     "p__Spirochaetota": 163.3,
-     "p__Verrucomicrobiota": 163.7,
-     "p__WOR-3": 163.7
-    },
-    "min_at": "p__Bacteroidota",
-    "max_at": "p__Pseudomonadota"
-   },
-   "no MetRS-L split": {
-    "estimate": 237.0,
-    "rate": "65/198"
-   },
-   "sensitivity_range": [
-    154.2,
-    165.4
-   ]
-  },
-  "single_estimated_real": {
-   "estimate": 103.9,
-   "lo": 86.2,
-   "hi": 125.7,
-   "of": 265,
-   "squares": 104,
-   "artefact_squares": 161
   }
  },
- "e": {
+ "d": {
   "loci": [
    {
     "pair": "ATO_gat_Aminutum_vs_Adeltae",
@@ -388,7 +92,7 @@
    }
   ]
  },
- "f": {
+ "e": {
   "stage": "final",
   "label": "final_lt2kDa_2ppm",
   "per_organism": {
@@ -1517,7 +1221,6 @@
     "events": 25
    }
   },
-  "title": "Excess Glu at Gln codons in vivo \u2264 0.37 pp (upper 95% bound across all 6 variants, all Gln and CAG)",
   "robust_bound": {
    "value": 0.003631786796,
    "over": "across all 6 variants"
@@ -1609,103 +1312,34 @@
     "proteins": 1592
    }
   },
-  "excess_strip": [
-   {
-    "variant": "primary",
-    "view": "all",
-    "codon": "any",
+  "excess_primary": {
+   "All Gln": {
     "diff": 0.0005405403076,
-    "lo": -0.001002423897,
-    "hi": 0.002164103882
+    "ci": [
+     -0.001002423897,
+     0.002164103882
+    ],
+    "mde": 0.002200039334,
+    "verdict": "excluded"
    },
-   {
-    "variant": "primary",
-    "view": "all",
-    "codon": "CAG",
+   "CAA": {
+    "diff": -0.004171725474,
+    "ci": [
+     -0.0103541905,
+     0.0007867296209
+    ],
+    "mde": 0.007612928467,
+    "verdict": "excluded"
+   },
+   "CAG": {
     "diff": 0.0008572558817,
-    "lo": -0.0007076793934,
-    "hi": 0.002579503314
-   },
-   {
-    "variant": "primary",
-    "view": "single_site",
-    "codon": "any",
-    "diff": 0.0009680869987,
-    "lo": -0.0009952997389,
-    "hi": 0.003174091927
-   },
-   {
-    "variant": "primary",
-    "view": "single_site",
-    "codon": "CAG",
-    "diff": 0.001232401656,
-    "lo": -0.0007750060254,
-    "hi": 0.003631786796
-   },
-   {
-    "variant": "controls without E. hallii",
-    "view": "all",
-    "codon": "any",
-    "diff": 0.0006719867373,
-    "lo": -0.0008137430639,
-    "hi": 0.002280660081
-   },
-   {
-    "variant": "controls without E. hallii",
-    "view": "all",
-    "codon": "CAG",
-    "diff": 0.001084944423,
-    "lo": -0.0004164799799,
-    "hi": 0.002705770382
-   },
-   {
-    "variant": "controls without E. hallii",
-    "view": "single_site",
-    "codon": "any",
-    "diff": 0.0002370273033,
-    "lo": -0.001922198443,
-    "hi": 0.002457116801
-   },
-   {
-    "variant": "controls without E. hallii",
-    "view": "single_site",
-    "codon": "CAG",
-    "diff": 0.0005046190463,
-    "lo": -0.001801809707,
-    "hi": 0.003035063951
-   },
-   {
-    "variant": "E. hallii with the study's EH1-only DB",
-    "view": "all",
-    "codon": "any",
-    "diff": -0.0005591440815,
-    "lo": -0.002321990354,
-    "hi": 0.001123716868
-   },
-   {
-    "variant": "E. hallii with the study's EH1-only DB",
-    "view": "all",
-    "codon": "CAG",
-    "diff": -8.096215546e-05,
-    "lo": -0.001745427617,
-    "hi": 0.001665036135
-   },
-   {
-    "variant": "E. hallii with the study's EH1-only DB",
-    "view": "single_site",
-    "codon": "any",
-    "diff": -0.001670163968,
-    "lo": -0.004992498354,
-    "hi": 0.001168144575
-   },
-   {
-    "variant": "E. hallii with the study's EH1-only DB",
-    "view": "single_site",
-    "codon": "CAG",
-    "diff": -0.000832801735,
-    "lo": -0.003947608795,
-    "hi": 0.001954051851
+    "ci": [
+     -0.0007076793934,
+     0.002579503314
+    ],
+    "mde": 0.002319124007,
+    "verdict": "not met"
    }
-  ]
+  }
  }
 }

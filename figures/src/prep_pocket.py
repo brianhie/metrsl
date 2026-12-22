@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Fig 3 pocket zoom prep: the amino-acid pocket of E. coli MetRS (crystal, PDB 1F4L chain A, with its bound
-L-Met) next to the same region of the B. fibrisolvens DSM 3071 (D1) MetRS-L ESMFold2 model, both drawn with one camera.
+L-Met) next to the same region of the B. fibrisolvens DSM 3071 (D1) MetRS-L model (AlphaFold3, full MSA, since 2026-12-21), both drawn
+with one camera.
 
 Homology placement only (no docking, no co-folding): 1F4L is brought into the D1 model frame with prep_d1.py's TM-align rotation
 matrix (tm_global_1F4L.txt; x_D1 = U^T (x_1F4L - t)). TM-align is re-run only to read its residue alignment (1F4L residue -> D1
@@ -120,7 +121,17 @@ pair = (sc_centroid(c2[301]) - sc_centroid(c2[297])) + (sc_centroid(c1[392]) - s
 vx = pair - (pair @ vz) * vz; vx /= np.linalg.norm(vx)
 vy = np.cross(vz, vx)
 Q = np.vstack([vx, vy, vz])                       # rows: screen x, screen y, toward the camera
-print(f"camera: {occ} atoms in front of the Met; view vector {np.round(vz, 3).tolist()}", flush=True)
+print(f"camera search: {occ} atoms in front of the Met; view vector {np.round(vz, 3).tolist()} (not used, see below)", flush=True)
+# 2026-12-21 (AlphaFold3 model): keep the camera of the ESMFold2 pocket render - rotation from a fit of the MetRS-L backbone near the
+# Met onto that render's display file (the camera stays centred on the carried-over Met, CLIP_FRONT in front of it)
+from frame_ref import fit_to_reference, REF_DIR
+near_ = {r.id[1] for r in c1 if r.id[0] == " " and min(np.linalg.norm(met_xyz - a.coord, axis=1).min() for a in r) < CONTEXT_A}
+_R, _t, _rms, _n = fit_to_reference(c1, f"{REF_DIR}/struct_pocket/disp_metrsl.pdb", resnums=near_)
+Q = _R
+vz = Q[2]; occ = int((((allp - cen) @ vz > 2.0) & ((allp - cen) @ vz < 15.0)
+                      & (np.linalg.norm((allp - cen) - np.outer((allp - cen) @ vz, vz), axis=1) < 5.0)).sum())
+print(f"camera: the ESMFold2 render's rotation (fit of {_n} backbone atoms within {CONTEXT_A} A of the Met, RMSD {_rms:.2f} A); "
+      f"{occ} atoms in front of the Met; view vector {np.round(vz, 3).tolist()}", flush=True)
 
 for s in (d1, ref, met):
     for a in s.get_atoms():
@@ -154,17 +165,15 @@ anchors["met_centroid"] = [float(v) for v in np.mean([a.coord for a in met.get_a
 import pymol
 pymol.finish_launching(["pymol", "-qc"])
 from pymol import cmd
-hexrgb = lambda h: [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+import matte
+hexrgb = matte.desat                                   # matte style (2026-12-21): palette colours slightly desaturated at render time
 COL = dict(context=PAL["ref_3d"], metrs_c="#9b9da1", metrs_hi="#5d5f63", metrsl_c=PAL["metrsl_mid"], metrsl_hi=PAL["metrsl"],
            met_c="#62b37a", N="#3d6fd1", O="#d9473f", S="#e6c02e")
 
 
 def setup():
     cmd.reinitialize()
-    cmd.bg_color("white"); cmd.set("ray_opaque_background", 0); cmd.set("antialias", 2); cmd.set("ray_shadows", 0)
-    cmd.set("ambient", 0.5); cmd.set("specular", 0.15); cmd.set("direct", 0.55); cmd.set("reflect", 0.25)
-    cmd.set("ray_trace_mode", 1); cmd.set("ray_trace_color", "grey40"); cmd.set("ray_trace_gain", 0.06)
-    cmd.set("depth_cue", 0); cmd.set("ray_trace_fog", 0); cmd.set("cartoon_fancy_helices", 1)
+    matte.apply(cmd, outline_gain=0.08)
     cmd.set("stick_radius", 0.24); cmd.set("cartoon_transparency", 0.62); cmd.set("valence", 0)
     cmd.set("cartoon_oval_width", 0.18); cmd.set("cartoon_loop_radius", 0.16); cmd.set("cartoon_rect_width", 0.25)
     for k_, v in COL.items():

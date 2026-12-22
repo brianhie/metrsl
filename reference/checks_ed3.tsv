@@ -1,6 +1,7 @@
 figure	panel	claim	claim_source	recomputed	agrees	note
-ed3	a	per-lineage codon counts equal codon_test_by_lineage.tsv	data/recomputed/s3a_codon/codon_test_by_lineage.tsv	13 lineages	True	
+ed3	a	per-lineage codon counts equal codon_test_by_lineage.tsv	data/recomputed/s4a_codon/codon_test_by_lineage.tsv	13 lineages	True	
 ed3	a	CAA/CAG at Q-invariant columns 0.942-0.975 route-less vs 0.951-0.997 route-bearing (codon panel recomputed from GTDB Prodigal proteins)	recomputed codon panel	route-less 0.942-0.975; route-bearing 0.951-0.997	True	
 ed3	b	draft text: D1 vs B. fibrisolvens_C 96.3% identity, 17 substitutions, 0 at tRNA-contact columns	draft text	18 substitutions over 484 aligned positions (96.3%) in the glurs_dnd.aln; contacts 0	False	identity agrees; the count differs by one: 3.G4 comes from a separate comparison (glurs_discrimination); the panel uses the alignment
 ed3	b	B. fibrisolvens vs B. fibrisolvens_C: 18 substitutions, 0 at tRNA contacts (draft text)	draft text	0/18	True	
 ed3	d	GOGAT co-lost in 6/7 route-less Atopobiaceae lineages	draft text	6/7	True	
+ed3	f	variant rows (verdict tables) equal panel_prot's registered variant bounds and exclusion flags, and the primary row equals the Fig 1E readout	['data/omics_results/prot_qsite_final_lt2kDa_2ppm_verdict.tsv', 'data/omics_results/prot_qsite_final_lt2kDa_2ppm_sensNoEhal_verdict.tsv', 'data/omics_results/prot_qsite_final_lt2kDa_2ppm_sensEhalEH1_verdict.tsv']	mismatches []	True	

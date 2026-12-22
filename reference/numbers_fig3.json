@@ -422,14 +422,14 @@
  },
  "c": {
   "overlay": {
-   "mean_plddt": 93.77,
-   "ptm": 0.96,
+   "mean_plddt": 94.55,
+   "ptm": 0.94,
    "n_res": 665,
    "reference": "PDB 1F4L chain A (E. coli MetRS)",
-   "tm_query": 0.69803,
-   "tm_ref": 0.8399,
-   "rmsd": 3.43,
-   "aligned": 515,
+   "tm_query": 0.72369,
+   "tm_ref": 0.87113,
+   "rmsd": 3.35,
+   "aligned": 532,
    "domains": [
     {
      "segment": "D1_Rossmann_N",
@@ -453,9 +453,13 @@
     }
    ],
    "view": {
-    "spin_deg": -30,
-    "tilt_deg": 75,
-    "min_centroid_dist_A": 17.51
+    "camera": "the ESMFold2 render's display frame (Kabsch fit of the backbone)",
+    "fit_atoms": 1995,
+    "fit_rmsd_A": 2.45,
+    "search_result_not_used": {
+     "spin_deg": -150,
+     "tilt_deg": -15
+    }
    }
   }
  },
@@ -467,181 +471,93 @@
      "ecoli": "A12",
      "d1": "G22",
      "min_dist_met_A": 3.99,
-     "d1_plddt": 96.35
+     "d1_plddt": 96.55
     },
     {
      "ecoli": "L13",
      "d1": "M23",
      "min_dist_met_A": 2.67,
-     "d1_plddt": 96.4
+     "d1_plddt": 97.73
     },
     {
      "ecoli": "P14",
      "d1": "P24",
      "min_dist_met_A": 4.23,
-     "d1_plddt": 97.45
+     "d1_plddt": 97.19
     },
     {
      "ecoli": "Y15",
      "d1": "Y25",
      "min_dist_met_A": 3.39,
-     "d1_plddt": 94.0
+     "d1_plddt": 95.8
     },
     {
      "ecoli": "D52",
      "d1": "D65",
      "min_dist_met_A": 2.75,
-     "d1_plddt": 96.59
+     "d1_plddt": 97.77
     },
     {
      "ecoli": "W253",
      "d1": "W344",
      "min_dist_met_A": 3.46,
-     "d1_plddt": 90.32
+     "d1_plddt": 90.41
     },
     {
      "ecoli": "A256",
      "d1": "S347",
      "min_dist_met_A": 3.61,
-     "d1_plddt": 96.3
+     "d1_plddt": 97.15
     },
     {
      "ecoli": "P257",
      "d1": "L348",
      "min_dist_met_A": 3.59,
-     "d1_plddt": 98.15
+     "d1_plddt": 97.97
     },
     {
      "ecoli": "Y260",
      "d1": "P351",
      "min_dist_met_A": 3.43,
-     "d1_plddt": 98.63
+     "d1_plddt": 98.76
     },
     {
      "ecoli": "I297",
      "d1": "N388",
      "min_dist_met_A": 3.48,
-     "d1_plddt": 93.47
+     "d1_plddt": 91.41
     },
     {
      "ecoli": "H301",
      "d1": "Y392",
      "min_dist_met_A": 3.71,
-     "d1_plddt": 97.21
+     "d1_plddt": 96.31
     }
    ],
-   "d1_plddt_min": 90.32,
-   "d1_plddt_max": 98.63,
+   "d1_plddt_min": 90.41,
+   "d1_plddt_max": 98.76,
    "n_contacts": 11,
    "n_identical": 4,
    "carried_met_min_dist_A": {
     "ecoli_297": 3.48,
     "ecoli_301": 3.71,
-    "d1_388": 3.47,
-    "d1_392": 1.55
+    "d1_388": 3.11,
+    "d1_392": 1.27
    },
    "clip_front_A": 9.0
   },
   "render": {
-   "width_mm": 48.0,
-   "height_mm": 46.2,
+   "width_mm": 46.0,
+   "height_mm": 44.7,
    "extent_A": [
-    -10.07,
-    12.57,
-    -10.83,
-    10.97
+    -10.19,
+    12.44,
+    -10.77,
+    11.23
    ]
   }
  },
  "e": {
-  "K335_column": {
-   "KASSS_type": {
-    "S": 258,
-    "T": 1
-   },
-   "KASSS_type_n": 259,
-   "KASSmotif": {
-    "S": 243
-   },
-   "KASSmotif_n": 243,
-   "KMSKS_type": {
-    "K": 48
-   },
-   "KMSKS_type_n": 48,
-   "D1_struct": {
-    "K332": "K433",
-    "K335": "S436"
-   }
-  },
-  "subtypes": {
-   "KASSS": 259,
-   "KMSKS": 48
-  },
-  "ecoli_reference": "HLGH / KMSKS",
-  "subtype_census": {
-   "carriers": 3058,
-   "by_status": {
-    "RL": 343,
-    "RB": 1623,
-    "NA": 1092
-   },
-   "subtypes": {
-    "KASSS-type": {
-     "RL": 265,
-     "RB": 1526,
-     "NA": 950
-    },
-    "KMSKS-type": {
-     "RL": 70,
-     "RB": 74,
-     "NA": 118
-    },
-    "neither_motif": {
-     "RL": 8,
-     "RB": 23,
-     "NA": 24
-    }
-   },
-   "NA_high_quality_unresolved": 7,
-   "NA_not_high_quality": 1085,
-   "rb_kasss_n": 1526,
-   "rb_kasss_top5": [
-    [
-     "Coriobacteriaceae",
-     693
-    ],
-    [
-     "Eggerthellaceae",
-     188
-    ],
-    [
-     "Ruminococcaceae",
-     152
-    ],
-    [
-     "Atopobiaceae",
-     111
-    ],
-    [
-     "Lachnospiraceae",
-     109
-    ]
-   ],
-   "bacteriovoracaceae": {
-    "KASSS-type": {
-     "RL": 1,
-     "RB": 0,
-     "NA": 1
-    },
-    "KMSKS-type": {
-     "RL": 65,
-     "RB": 2,
-     "NA": 40
-    }
-   }
-  }
- },
- "f": {
   "n_representatives_in_alignment": 307,
   "boxed": "I297N/H301Y",
   "logo_top": {

@@ -3,3 +3,4 @@ ed8	a	data/experiments/spot_assays/glnS1_2026-12-16/22h/spots.tsv	42 C, every co
 ed8	b	data/experiments/spot_assays/glnS1_2026-12-16/22h/spots.tsv	30 C, every spot of V00-V03 and V13; rel_density	experiments/src/spot_assay_quant_15cm.py -> fig4.py:edq_panel_b
 ed8	c	data/experiments/spot_assays/glnS1_2026-12-16/22h/spots.tsv	V14 density, replicate 1 vs replicate 2, every plate and dilution	experiments/src/spot_assay_quant_15cm.py -> fig4.py:edq_panel_c
 ed8	d	data/experiments/spot_assays/glnS1_2026-12-16/22h/spots.tsv	42 C, V00-V03 and V13; AB4143 vs AB4135 rel_density matched on condition, construct, replicate and dilution	experiments/src/spot_assay_quant_15cm.py -> fig4.py:edq_panel_d
+ed8	e	data/experiments/spot_assays/glnS1_2026-12-16/22h/spots.tsv	42 C, dil_index 0 and 1, all six constructs incl. E. coli GlnRS (V14), all four replicates; density (absolute spot density, not relative to GlnRS)	experiments/src/spot_assay_quant_15cm.py -> fig4.py:edq_panel_e

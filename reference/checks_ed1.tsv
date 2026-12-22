@@ -2,3 +2,11 @@ figure	panel	claim	claim_source	recomputed	agrees	note
 ed1	a	13 loss clades; 8 with >=3 route-less genomes; 6 with isolates (analysis notes; draft text: 8 clades, 6 isolate-supported)	analysis notes; draft text	13 clades; >=3: 8; with isolate: 6	True	
 ed1	a	every route-less isolate in the Atopobiaceae tree is an audited cultured isolate (isolate audit)	results/isolate_audit.tsv	29/29	True	
 ed1	a	C2: Lancefieldella 485/486 route-less incl. 13 of 14 isolates; the 14th is the misnamed GatCAB+ Marseille-QA0953	draft text	485/486 route-less; 13 of 14 isolates; clade isolates 13	True	
+ed1	c	per-family HQ / route-less / raw-flag isolate counts (all domains)	by_family_final.tsv	115 of 115 families identical	True	
+ed1	c	per-phylum HQ / route-less counts (all domains)	by_phylum_final.tsv	187 phyla identical	True	
+ed1	c	546 of 91,415 HQ reps (0.60%), 38 isolates (draft text; all domains)	draft text	546 of 91415 (0.60%); raw-flag isolates 38	True	
+ed1	c	bacteria only: 546/88,303 HQ species (0.62%) (figure audit 2026-12-08, S11)	figure audit notes	546/88303 (0.62%)	True	
+ed1	c	route-less census 'isolates': 37 cultured + 1 uncultured (Ca. Enterovibrio escacola GCF_002464935.1) (isolate audit)	analysis notes	37 cultured; uncultured ['GCF_002464935.1']	True	
+ed1	d	per-family counts recomputed from the per-genome table equal the prep's families.tsv	src/prep_cor_tree.py	33 families, mismatches []	True	
+ed1	d	the MetRS-L families' MRCA is the order Coriobacteriales node (so the five are not one exclusive clade)	prep_cor_tree summary.json	MRCA 100:o__Coriobacteriales, exclusive False	True	
+ed1	d	MetRS-L in ~96-100% of route-bearing Atopobiaceae (draft text 'to verify'; 96% study set, 100% GTDB)	draft text	route-bearing HQ Atopobiaceae 111/115 = 0.965	True	

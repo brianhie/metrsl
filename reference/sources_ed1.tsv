@@ -10,3 +10,11 @@ ed1	b	data/genomics/meta/gtdb_r226_subset.tsv	species tree (no Oligoflexia tips,
 ed1	b	data/genomics_tables/bac_loss_order.tsv	GlnRS, GatCAB, routeless, tRNAGln_N73 per tip; isolate_or_HQ==0 -> blank	src/fig1.py:panel_f
 ed1	b	data/genomics/profile/tree/C_butyrivibrio.nwk	Butyrivibrio species tree, midpoint-rooted, pruned to g__Butyrivibrio	src/fig1.py:panel_f
 ed1	b	data/genomics/profile/route_calls.tsv	Butyrivibrio species tree, midpoint-rooted, pruned to g__Butyrivibrio	src/fig1.py:panel_f
+ed1	c	data/genomics/census_gtdb/census_final.tsv.gz	hq==True and domain=='d__Bacteria'; route-less = final=='routeless'; grouped by GTDB phylum/family	src/fig1.py:panel_c
+ed1	c	data/genomics_results/isolate_audit.tsv	dark-grey bars: route-less isolates (census flag) that the audit tiers cultured_documented/cultured_inferred	src/fig1.py:panel_c
+ed1	c	data/genomics/census_gtdb/by_family_final.tsv	cross-check only	src/fig1.py:panel_c
+ed1	c	data/genomics/census_gtdb/by_phylum_final.tsv	cross-check only	src/fig1.py:panel_c
+ed1	d	data/genomics/census_gtdb/metrsl_per_genome.tsv.gz	hq; final in routeless/bearing/bearing_rescued; phylum; class; order; family; metrsl (relaxed call)	src/fig2.py:panel_e_tree
+ed1	d	cache/cor_tree/family_tree.nwk	derived by src/prep_cor_tree.py (GTDB r226 bac120 tree, census taxonomy; family MRCAs, monophyly, support)	src/fig2.py:panel_e_tree
+ed1	d	cache/cor_tree/families.tsv	derived by src/prep_cor_tree.py (GTDB r226 bac120 tree, census taxonomy; family MRCAs, monophyly, support)	src/fig2.py:panel_e_tree
+ed1	d	cache/cor_tree/summary.json	derived by src/prep_cor_tree.py (GTDB r226 bac120 tree, census taxonomy; family MRCAs, monophyly, support)	src/fig2.py:panel_e_tree

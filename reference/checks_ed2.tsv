@@ -3,5 +3,8 @@ ed2	b	complete separation for GatA/B/C/E and YqeY folds (fold library)	analysis 
 ed2	c	every route-less isolate of the study set is an audited cultured isolate (isolate audit)	results/isolate_audit.tsv	47/47	True	
 ed2	c	max unexplained six-frame bits per isolate: GatA 14.5, GatB 9.6, GatC 15.0, beta-barrel 13.0 (draft text)	draft text	{'GatA': 14.5, 'GatB': 9.6, 'GatC': 15.0, 'beta_barrel': 13.0}	True	
 ed2	d	model: 115 families with a route-less HQ species; expected, obs_over_exp, poisson_p, bh_q per family (routeless_vs_incompleteness.tsv) and every summary value (_summary.json)	data/analysis/routeless_vs_incompleteness.tsv	115 families recomputed; 0 differences (float columns compared at the TSV's 6 significant digits)	True	
-ed2	e	59/69 vs 6/129 species (Fisher p = 1.2e-32); genome level 128/165 vs 8/304 (p = 9.5e-70) (analysis notes; draft text)	analysis notes; draft text	59/69 vs 6/129 p=1.2e-32; genomes p=9.5e-70	True	
-ed2	e	GCF_002464935.1 (Ca. Enterovibrio escacola) is the only 'isolate'-flagged route-less genome without MetRS-L, and it is uncultured (isolate audit)	analysis notes	flagged ['GCF_002464935.1']; uncultured ['GCF_002464935.1']	True	
+ed2	e	324 losses; 52 with >=2 route-less genomes; 20 with an isolate (draft text; raw flag)	draft text	{'isolate': 20, 'multi': 40, 'single': 264, 'ge2': 52, 'total': 324}	True	
+ed2	e	strict subset: 285 losses, 20 with an isolate (analysis notes; raw flag)	analysis notes	{'isolate': 20, 'multi': 37, 'single': 228, 'ge2': 49, 'total': 285}	True	
+ed2	e	audited: 19 loss clades with a cultured isolate (was 20); reliable 59 (was 60) (isolate audit)	analysis notes	19 with a cultured isolate; reliable 59; strict 19	True	
+ed2	e	audited corrected count 162.9, Clopper-Pearson 145.2-184.7 (independent figure audit 2026-12-08)	figure audit notes	162.9 (145.2-184.7)	True	
+ed2	e	artifact-corrected 163.8, Clopper-Pearson range 146-185 (raw isolate flag)	analysis notes	163.8 (146-185)	True	

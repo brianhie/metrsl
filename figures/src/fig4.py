@@ -173,22 +173,48 @@ def _spot_strip(ax, x0, y, grows, n=NDIL, pitch=4.6, r=1.75):
             ax.add_patch(Circle((cx, y), 0.2, fc=TIP, ec="none", zorder=3))
 
 
+def _agar_strip(ax, x0, y, grows, n=NDIL, pitch=4.6, r=1.75):
+    """A 1:5 series on a strip of agar: pale agar with a thin
+    rim; growth = spots that thin out along the series to single colonies; no growth = a faint film of the inoculum in the first two
+    spots and only the pipette-tip mark after that."""
+    import glyphs as GL
+    sh = min(2 * r + 1.2, 6.2)
+    ax.add_patch(FancyBboxPatch((x0, y - sh / 2), n * pitch + 0.6, sh, boxstyle=f"round,pad=0,rounding_size={sh / 2:.3f}", fc=AGAR_FC,
+                                ec=GL.LINE, lw=0.5, zorder=1))
+    for i in range(n):
+        cx = x0 + 0.3 + pitch * (i + 0.5)
+        if grows and i < n - 2:
+            f = i / (n - 3)                                     # dense first spot to the last confluent one
+            ax.add_patch(Circle((cx, y), r * (1 - 0.06 * f), fc=GL.mix(COLONY_FC, 0.55 * f, to=AGAR_FC), ec=GL.mix(COLONY_EC, 0.6 * f, to=AGAR_FC),
+                                lw=0.35, zorder=2))
+        elif grows:
+            for qx, qy in COLONIES[i - (n - 8)]:
+                ax.add_patch(Circle((cx + qx * r, y + qy * r), 0.19 * r, fc=COLONY_FC, ec=COLONY_EC, lw=0.25, zorder=2))
+        else:
+            if i < 2:
+                ax.add_patch(Circle((cx, y), r, fc=GL.mix(COLONY_FC, 0.55 if i == 0 else 0.78, to=AGAR_FC), ec="none", zorder=2))
+            ax.add_patch(Circle((cx, y), 0.2, fc=GL.mix(GL.LINE, 0.45, to=AGAR_FC), ec="none", zorder=3))
+
+
+AGAR_FC, COLONY_FC, COLONY_EC = "#f1ebe0", "#d9c7a6", "#b09b78"      # pale agar; tan colonies (tints of the palette's dom_cupin)
+
+
 def panel_a(ax, R):
     R.src("a", "(cartoon)", "assay design: experiments/ASSAY_PLAN.md section 1; strains.tsv; constructs.tsv; plate template",
           S + ":panel_a")
+    import glyphs as GL
     W, Hh = _mm_canvas(ax)
     ys = [9.0, 16.5, 24.0]
-    # the cell: chromosomal glnS1(ts) and pAM014 (araC, P_BAD -> test gene); spans the three rows
-    cx0, cx1, cy, ctop, cbot = 1.0, 43.0, 16.5, 6.3, 26.7
-    ax.add_patch(FancyBboxPatch((cx0, ctop), cx1 - cx0, cbot - ctop, boxstyle="round,pad=0,rounding_size=7.0", fc=FAINT, ec=AXIS,
-                                lw=0.7, zorder=1))
-    xs = np.linspace(4.0, 19.0, 80)
-    yc = lambda x: cy - 1.0 + 0.8 * np.sin((x - 4.0) / 15.0 * 2.5 * np.pi)
-    ax.plot(xs, yc(xs), color=AXIS, lw=0.9, zorder=2, solid_capstyle="round")
-    _block_arrow(ax, 6.8, 16.2, yc(11.5), 3.0, ROUTE["GlnRS"], ROUTE_GENE)
-    ax.text(11.5, cy + 2.3, "$\\mathit{glnS1}$(ts)", fontsize=FS_TINY, ha="center", va="top", color=INK)
-    px, py, pr = 31.0, cy + 0.7, 7.0
-    ax.add_patch(Circle((px, py), pr, fc="none", ec=AXIS, lw=0.9, zorder=2))
+    # the cell: chromosomal glnS1(ts) and pAM014 (araC, P_BAD -> test gene)
+    cx0, cx1, cy, ctop, cbot = 1.0, 46.0, 16.5, 6.6, 26.6
+    GL.capsule(ax, cx0, ctop, cx1, cbot)
+    xs = np.linspace(5.0, 19.0, 80)
+    yc = lambda x: cy - 1.0 + 0.8 * np.sin((x - 5.0) / 14.0 * 2.5 * np.pi)
+    ax.plot(xs, yc(xs), color=GL.LINE, lw=0.8, zorder=2, solid_capstyle="round")
+    _block_arrow(ax, 7.4, 16.4, yc(11.9), 3.0, ROUTE["GlnRS"], GL.LINE)
+    ax.text(11.9, cy + 2.4, "$\\mathit{glnS1}$(ts)", fontsize=FS_TINY, ha="center", va="top", color=INK)
+    px, py, pr = 31.5, cy + 0.7, 6.6
+    ax.add_patch(Circle((px, py), pr, fc="white", ec=GL.LINE, lw=0.8, zorder=2))
     _arc_arrow(ax, px, py, pr, 66, -62, 1.5, PAL["metrsl"])            # test gene, clockwise from P_BAD
     _arc_arrow(ax, px, py, pr, 114, 198, 1.5, MID)                     # araC, divergent
     bx, by = _pt(px, py, pr, 86)                                       # P_BAD: bent arrow into the test gene
@@ -197,40 +223,44 @@ def panel_a(ax, R):
                                  shrinkA=0, shrinkB=0, zorder=4))
     ax.text(px, py, "pAM014", fontsize=FS_TINY, ha="center", va="center", color=INK)
     ax.text(bx + 2.9, by - 1.7, "$P_{\\mathrm{BAD}}$", fontsize=FS_TINY, ha="left", va="center", color=INK)
-    ax.text(24.5, 3.4, "Arabinose", fontsize=FS_TINY, ha="right", va="center", color=INK)
-    ax.add_patch(FancyArrowPatch((25.1, 3.4), (bx - 0.4, by - 2.0), arrowstyle="-|>", mutation_scale=4, color=INK, lw=0.6,
-                                 connectionstyle="arc3,rad=-0.35", shrinkA=0.3, shrinkB=0.3, zorder=4))
-    # who makes Gln-tRNA^Gln in each condition, and the spot read-out; the spot pitch takes up the rest of the width
-    tq, gq = r"tRNA$^{\mathrm{Gln}}$", r"Gln-tRNA$^{\mathrm{Gln}}$"
+    hx, hy = 17.0, 3.0                                                 # arabinose label outside the cell, arrow in to P_BAD
+    ax.text(hx + 1.0, hy, "Arabinose", fontsize=FS_TINY, ha="right", va="center", color=INK)
+    ax.add_patch(FancyArrowPatch((hx + 1.6, hy), (bx - 0.5, by - 2.0), arrowstyle="-|>", mutation_scale=4, color=GL.LINE, lw=0.6,
+                                 connectionstyle="arc3,rad=-0.35", shrinkA=0.2, shrinkB=0.3, zorder=4))
+    # who makes Gln-tRNA^Gln in each condition (the Fig 1A glyphs), and the spot read-out; the spot pitch takes up the rest of the width
+    SC = 0.8
     labels = ["30 °C", "42 °C", "42 °C,\narabinose"]
     outcomes = ["Growth", "No growth", "Rescue?"]                       # the outcome under test
-    xl = cx1 + 2.5
-    xt0 = xl + max(text_mm(t, FS_SMALL) for l_ in labels for t in l_.split("\n")) + 2.0
-    wt, wg = text_mm(tq, FS_SMALL) + 2.2, text_mm(gq, FS_SMALL) + 2.2
-    wp = max(text_mm(t, FS_SMALL) for t in ("GlnRS(ts)", "MetRS-L")) + 2.0
-    a1, a2 = 4.2, 4.5                                                  # arrow lengths: node to pill, Gln-tRNA to strip
-    xt1 = xt0 + wt
-    xg0 = xt1 + wp + 2 * a1
-    xs0 = xg0 + wg + a2
+    xr = cx1 + 2.5 + max(text_mm(t, FS_SMALL) for l_ in labels for t in l_.split("\n"))
+    GW = GL.TRNA_W * SC
+    wp = max(GL.pill_w(t) for t in ("GlnRS(ts)", "MetRS-L"))
+    a1, a2 = 3.6, 3.8                                                  # arrow run on each side of the pill; Gln-tRNA to strip
+    xt = xr + 2.0 + GW / 2                                             # tRNA glyph
+    xg = xt + GW / 2 + 0.6 + a1 + wp + a1 + 0.6 + GW / 2               # Gln-tRNA glyph
+    xs0 = xg + GW / 2 + 0.6 + a2
     wo = max(text_mm(t, FS_SMALL) for t in outcomes)
     pitch = min(7.0, (W - 0.5 - wo - 1.8 - 0.6 - xs0) / NDIL)
     if pitch < 4.5:
         raise ValueError(f"panel a: spot pitch {pitch:.2f} mm < 4.5 mm in a {W:.1f} mm axes")
     r = 0.36 * pitch
     xo = xs0 + NDIL * pitch + 0.6 + 1.8
+    C_30 = GL.mix(ROUTE["GlnRS"], 0.35, to=PAL["route_both"])          # as Fig 1A's direct route
     for i, (y, lab) in enumerate(zip(ys, labels)):
         off = i == 1
-        ax.text(xl, y, lab, fontsize=FS_SMALL, ha="left", va="center", color=INK, linespacing=1.1)
-        _node(ax, xt0, wt, y, tq)
-        _node(ax, xg0, wg, y, gq, dashed=off)
-        _arrow(ax, xt1, xg0, y, dashed=off)
+        col = PAL["metrsl"] if i == 2 else (MID if off else C_30)
+        ax.text(xr, y, lab, fontsize=FS_SMALL, ha="right", va="center", multialignment="right", color=INK, linespacing=1.1)
+        GL.trna(ax, xt, y, s=SC)
+        GL.trna(ax, xg, y, s=SC, aa="Gln", faded=off)
+        GL.grad_arrow(ax, xt + GW / 2 + 0.6, xg - GW / 2 - 0.6, y, col, dashed=off)
         if i == 2:
-            _pill(ax, (xt1 + xg0) / 2, y, "MetRS-L", METRSL_MID)
+            GL.pill(ax, (xt + xg) / 2, y, "MetRS-L", METRSL_MID)
         else:
-            _pill(ax, (xt1 + xg0) / 2, y, "GlnRS(ts)", "white" if off else ROUTE["GlnRS"], ec=ROUTE_GENE if off else "none", dashed=off)
-        _arrow(ax, xg0 + wg, xs0 - 0.6, y, dashed=off)
-        _spot_strip(ax, xs0, y, grows=not off, pitch=pitch, r=r)
+            GL.pill(ax, (xt + xg) / 2, y, "GlnRS(ts)", "white" if off else ROUTE["GlnRS"], ec=ROUTE_GENE if off else "none", dashed=off)
+        GL.grad_arrow(ax, xg + GW / 2 + 0.6, xs0 - 0.6, y, col, dashed=off)
+        _agar_strip(ax, xs0, y, grows=not off, pitch=pitch, r=r)
         ax.text(xo, y, outcomes[i], fontsize=FS_SMALL, ha="left", va="center", color=INK)
+    for x_, t_ in ((xt, r"tRNA$^{\mathrm{Gln}}$"), (xg, r"Gln-tRNA$^{\mathrm{Gln}}$")):      # glyph names once, as column heads
+        ax.text(x_, 1.2, t_, fontsize=FS_TINY, ha="center", va="center", color=INK)
     x_a, x_b = xs0 + 0.3 + 0.5 * pitch, xs0 + 0.3 + (NDIL - 0.5) * pitch
     ax.add_patch(Polygon([(x_a - 1.2, 2.9), (x_b + 1.2, 3.55), (x_a - 1.2, 4.2)], closed=True, fc=MID, ec="none"))
     ax.text((x_a + x_b) / 2, 1.2, "1:5 dilutions", fontsize=FS_TINY, ha="center", va="center", color=INK)
@@ -312,9 +342,9 @@ def _key_handles(ref_label):
     return hs, [ref_label] + [LABEL[k] for k in NEG]
 
 
-def _rel_axes(ax, top=1.25):
+def _rel_axes(ax, top=1.25, bottom=-0.05):
     clean_ax(ax, grid_axis="y")
-    ax.set_ylim(-0.05, top); ax.set_yticks([0, 0.5, 1.0]); ax.set_yticklabels(["0", "0.5", "1"])
+    ax.set_ylim(bottom, top); ax.set_yticks([0, 0.5, 1.0]); ax.set_yticklabels(["0", "0.5", "1"])
     ax.axhline(1.0, color=PAL["mid"], lw=0.8, ls=(0, (1, 1.2)), zorder=2)
     ax.tick_params(labelsize=FS_TINY)
 
@@ -340,7 +370,8 @@ def panel_c(ax, R):
     d = spots()
     R.src("c", f"{EXP}/{READ_H}h/spots.tsv", f"42 C, {C_COND}, all four replicates; rel_density per dilution", QUANT2 + " -> " + S + ":panel_c")
     x = d[(d.temp == "42C") & (d.condition == C_COND) & d.construct.isin(NEG)]
-    _rel_axes(ax, top=max(1.25, float(x.rel_density.max()) + 0.08))
+    # every point drawn (image audit 2026-12-21): the axis extends below the lowest background-level value
+    _rel_axes(ax, top=max(1.25, float(x.rel_density.max()) + 0.08), bottom=min(-0.05, float(x.rel_density.min()) - 0.04))
     tab = _profile(ax, d, C_COND)
     for k, v in tab.items():
         R.num("c", k, {f"5^-{i}": [round(a, 3) for a in vi] for i, vi in enumerate(v)})
@@ -431,9 +462,9 @@ def panel_d(ax, R):
 def LAYOUT():
     """Fig 4 (2026-12-17): A cartoon (full width), B spot strips (full width), C dilution profile | D dense spots by condition + key.
     2026-12-21: the 171.9 mm letter text width (the spot blocks and the cartoon's spot pitch follow the width)."""
-    H = 114
-    L = {"a": (0, 3.5, 171.9, 27.5), "b": (0, 33, 171.6, 38.5), "c": (20, 79, 56, 27), "d": (92, 79, 79.9, 27)}
-    letters = {"a": (0, 1.5), "b": (0, 30.5), "c": (0, 72), "d": (82, 72)}
+    H = 116.5                                    # 2.5 mm more space between A and B
+    L = {"a": (0, 3.5, 171.9, 27.5), "b": (0, 35.5, 171.6, 38.5), "c": (20, 81.5, 56, 27), "d": (92, 81.5, 79.9, 27)}
+    letters = {"a": (0, 1.5), "b": (0, 33), "c": (0, 74.5), "d": (82, 74.5)}
     funcs = {"a": panel_a, "b": lambda ax, R: panel_b(ax, R, lw_=35.0), "c": panel_c, "d": panel_d}
     return H, L, letters, funcs
 
@@ -494,8 +525,9 @@ def edq_panel_a(axs, R):
     d = spots()
     R.src("a", f"{EXP}/{READ_H}h/spots.tsv", "42 C, every condition, all four replicates; rel_density per dilution", QUANT2 + " -> " + S + ":edq_panel_a")
     top = max(1.25, float(d[(d.temp == "42C") & d.construct.isin(NEG)].rel_density.max()) + 0.08)
+    bot = min(-0.05, float(d[(d.temp == "42C") & d.construct.isin(NEG)].rel_density.min()) - 0.04)   # every point drawn
     for i, (ax, c) in enumerate(zip(axs, CONDS)):
-        _rel_axes(ax, top=top)
+        _rel_axes(ax, top=top, bottom=bot)
         _profile(ax, d, c, ms=2.2)
         ax.set_xticks(range(NDIL)); ax.set_xticklabels(["5$^{0}$"] + [""] * (NDIL - 2) + ["5$^{-7}$"], fontsize=FS_TINY)
         ax.set_xlim(-0.4, NDIL - 0.6)
@@ -575,11 +607,12 @@ def edq_panel_d(ax, R):
     p = x.pivot_table(index=["condition", "construct", "replicate", "dil_index"], columns="strain", values="rel_density").reset_index()
     clean_ax(ax)
     top = max(1.25, float(np.nanmax(p[STRAINS].values)) + 0.08)
-    ax.plot([-0.1, top], [-0.1, top], color=PAL["mid"], lw=0.6, ls=(0, (1, 1.2)), zorder=1)
+    lo = min(-0.08, float(np.nanmin(p[STRAINS].values)) - 0.04)            # every point drawn (image audit 2026-12-21)
+    ax.plot([lo, top], [lo, top], color=PAL["mid"], lw=0.6, ls=(0, (1, 1.2)), zorder=1)
     m = p.construct.isin(METRSL) & p.condition.isin(["0.02pct_Ara", "0.2pct_Ara"])
     ax.scatter(p.loc[~m, "AB4135"], p.loc[~m, "AB4143"], s=7, fc=PAL["mid2"], ec=PAL["dark"], lw=0.3, zorder=2)
     ax.scatter(p.loc[m, "AB4135"], p.loc[m, "AB4143"], s=8, fc=PAL["metrsl"], ec="none", zorder=3)
-    ax.set_xlim(-0.08, top); ax.set_ylim(-0.08, top)
+    ax.set_xlim(lo, top); ax.set_ylim(lo, top)
     ax.set_xticks([0, 0.5, 1]); ax.set_yticks([0, 0.5, 1])
     ax.set_xticklabels(["0", "0.5", "1"]); ax.set_yticklabels(["0", "0.5", "1"])
     ax.tick_params(labelsize=FS_TINY)
@@ -596,12 +629,59 @@ def edq_panel_d(ax, R):
     R.num("d", "median_abs_diff", round(float((p.AB4143 - p.AB4135).abs().median()), 3))
 
 
+GLNRS_STY = dict(c=PAL["ink"], m="x", fill=True, ls=(0, (1, 1.2)))      # E. coli GlnRS as a series (normalization-free panel)
+
+
+def edq_panel_e(axs, R):
+    """2026-12-21 (external review): normalization-free check. Absolute spot density (not relative to E. coli GlnRS) at 42 C for E. coli
+    GlnRS and the five other constructs at the two densest dilutions (5^0, 5^-1), one axes per medium; points, the four replicates;
+    lines, their mean. Registers, per medium and replicate, whether both MetRS-L constructs (FLAG and untagged) are denser than all three
+    negative controls (vector, catalytic mutant, canonical MetRS) at both dilutions (k of 4 replicates)."""
+    d = spots()
+    R.src("e", f"{EXP}/{READ_H}h/spots.tsv", "42 C, dil_index 0 and 1, all six constructs incl. E. coli GlnRS (V14), all four replicates; "
+          "density (absolute spot density, not relative to GlnRS)", QUANT2 + " -> " + S + ":edq_panel_e")
+    x = d[(d.temp == "42C") & d.dil_index.isin([0, 1])]
+    if len(x) != len(CONDS) * 6 * len(REPS) * 2:
+        raise ValueError(f"S8E: {len(x)} spots at 42 C, dilutions 5^0 and 5^-1; expected {len(CONDS) * 6 * len(REPS) * 2}")
+    den = x.set_index(["condition", "construct", "strain", "replicate", "dil_index"]).density
+    top = float(x.density.max()) * 1.08
+    res = {}
+    for i, (ax, c) in enumerate(zip(axs, CONDS)):
+        clean_ax(ax, grid_axis="y")
+        for k in ["V14"] + NEG:
+            st = GLNRS_STY if k == "V14" else STY[k]
+            v = [[float(den[(c, k, s_, r_, j)]) for s_, r_ in REPS] for j in (0, 1)]
+            mean = [np.mean(vv) for vv in v]
+            ax.plot([0, 1], mean, color=st["c"], lw=0.9, ls=st["ls"], zorder=3)
+            for j, vv in enumerate(v):
+                ax.plot([j] * len(vv), vv, ls="", marker=st["m"], ms=2.2, mfc=st["c"] if st["fill"] else "white", mec=st["c"], mew=0.7, zorder=4)
+        byrep = {}
+        for s_, r_ in REPS:
+            ok = all(min(den[(c, m_, s_, r_, j)] for m_ in METRSL) > max(den[(c, n_, s_, r_, j)] for n_ in CTRL) for j in (0, 1))
+            byrep[f"{s_} rep{r_}"] = bool(ok)
+        res[c] = dict(k=int(sum(byrep.values())), n=len(byrep), by_replicate=byrep)
+        ax.set_xticks([0, 1]); ax.set_xticklabels(["5$^{0}$", "5$^{-1}$"], fontsize=FS_TINY); ax.set_xlim(-0.4, 1.4)
+        ax.set_ylim(0, top); ax.tick_params(labelsize=FS_TINY)
+        ax.set_title(clabel(c), fontsize=FS_SMALL, color=INK, pad=3)
+        if i:
+            ax.set_yticklabels([])
+        else:
+            ax.set_ylabel("Spot density\n(not normalized)", fontsize=FS_SMALL, labelpad=2)
+    axs[-1].legend([Line2D([0], [0], color=GLNRS_STY["c"], lw=0.9, ls=GLNRS_STY["ls"], marker="x", ms=2.6, mew=0.7)],
+                   [LABEL["V14"]], loc="upper left", bbox_to_anchor=(1.08, 1.02), frameon=False, fontsize=FS_TINY, handlelength=2.2,
+                   handletextpad=0.6, borderaxespad=0)
+    R.num("e", "metrsl_above_all_controls_5_0_and_5_1", res)
+    R.num("e", "rule", "both MetRS-L constructs (V01, V02) denser than each of vector, catalytic mutant and canonical MetRS (V00, V03, V13) at "
+          "5^0 and at 5^-1, 42 C, absolute density, per replicate")
+
+
 def EDQ_LAYOUT():
-    H = 104          # 2026-12-21: 171.9 mm letter width
+    H = 149          # 2026-12-21: 171.9 mm letter width; restructure 2026-12-21: + E, the normalization-free absolute densities
     w, g = 20.0, 2.2
-    L = {"a": [(19 + i * (w + g), 9, w, 30) for i in range(5)], "b": (21, 57, 32, 24), "c": (69, 57, 28, 28), "d": (113, 57, 28, 28)}
-    letters = {"a": (0, 0), "b": (0, 49), "c": (57, 49), "d": (102, 49)}
-    funcs = {"a": edq_panel_a, "b": edq_panel_b, "c": edq_panel_c, "d": edq_panel_d}
+    L = {"a": [(19 + i * (w + g), 9, w, 30) for i in range(5)], "b": (21, 57, 32, 24), "c": (69, 57, 28, 28), "d": (113, 57, 28, 28),
+         "e": [(19 + i * (w + g), 113, w, 28) for i in range(5)]}
+    letters = {"a": (0, 0), "b": (0, 49), "c": (57, 49), "d": (102, 49), "e": (0, 104)}
+    funcs = {"a": edq_panel_a, "b": edq_panel_b, "c": edq_panel_c, "d": edq_panel_d, "e": edq_panel_e}
     return H, L, letters, funcs
 
 

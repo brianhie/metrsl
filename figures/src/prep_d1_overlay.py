@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Fig 3 structure panel prep (Proto Fig. 5F/H/J style): the B. fibrisolvens DSM 3071 (D1) MetRS-L
-ESMFold2 model coloured by domain, superposed on E. coli MetRS (PDB 1F4L chain A) drawn in light grey. No tRNA, no Met, no residue
+model (AlphaFold3, full MSA, since 2026-12-21) coloured by domain, superposed on E. coli MetRS (PDB 1F4L chain A) drawn in light grey. No tRNA, no Met, no residue
 labels. No new computation: the superposition is prep_d1.py's TM-align of the D1 model onto 1F4L chain A (its rotation matrix,
 tm_global_1F4L.txt); TM-align is re-run only to check that the matrix and the scores equal the cached ones (d1_summary.json met_1F4L),
 and the CA RMSD over the aligned pairs is recomputed from the two structures as a check of the transform.
@@ -61,8 +61,10 @@ for a in ref.get_atoms():                       # 1F4L into the D1 model frame: 
     a.set_coord((a.coord - t0) @ U0)
 ca1 = np.array([p[0]["CA"].coord for p in pairs]); ca2 = np.array([p[1]["CA"].coord for p in pairs])
 rmsd_chk = float(np.sqrt(((ca1 - ca2) ** 2).sum(axis=1).mean()))
-print(f"aligned pairs {len(pairs)} (TM-align {ref_nums['aligned']}), CA RMSD after the transform {rmsd_chk:.2f} A (TM-align {ref_nums['rmsd']})", flush=True)
-if len(pairs) != ref_nums["aligned"] or abs(rmsd_chk - ref_nums["rmsd"]) > 0.02:
+print(f"aligned pairs {len(pairs)} (TM-align {ref_nums['aligned']}), CA RMSD after the transform {rmsd_chk:.3f} A (TM-align {ref_nums['rmsd']})", flush=True)
+# TM-align reports the RMSD of a least-squares fit of the aligned pairs, while -m writes the TM-score-optimal rotation used here, so the
+# two differ slightly (ESMFold2 model: < 0.02 A; AlphaFold3 model, 2026-12-21: 0.024 A); 0.05 A still catches a wrong transform
+if len(pairs) != ref_nums["aligned"] or abs(rmsd_chk - ref_nums["rmsd"]) > 0.05:
     raise ValueError("the transform does not reproduce TM-align's aligned pairs / RMSD")
 
 # display frame
@@ -95,10 +97,14 @@ for ay in range(-180, 180, 15):
             best = (score, ay, ax_, dmin, wide)
 print(f"view: spin {best[1]} deg, tilt {best[2]} deg; min projected domain-centroid distance {best[3]:.1f} A; aspect {best[4]:.2f}", flush=True)
 Q = rot("y", best[1]) @ rot("x", best[2]) @ Q
+# 2026-12-21 (AlphaFold3 model): keep the camera of the ESMFold2 render - fit the model onto that render's display frame
+from frame_ref import fit_to_reference, REF_DIR
+_R, _t, _rms, _n = fit_to_reference(c1, f"{REF_DIR}/struct_d1_overlay/disp_d1.pdb")
+print(f"camera: fitted onto the ESMFold2 render frame, {_n} atoms, RMSD {_rms:.2f} A (view search above not used)", flush=True)
 for a in c1.get_atoms():
-    a.set_coord((a.coord - cen) @ Q.T)
+    a.set_coord(a.coord @ _R.T + _t)
 for a in c2.get_atoms():
-    a.set_coord((a.coord - cen) @ Q.T)
+    a.set_coord(a.coord @ _R.T + _t)
 io = PDBIO(); io.set_structure(d1); io.save(f"{OUT}/disp_d1.pdb")
 io = PDBIO(); io.set_structure(ref); io.save(f"{OUT}/disp_1F4L.pdb")
 allxyz = np.vstack([np.array([a.coord for a in c1.get_atoms()]), np.array([a.coord for a in c2.get_atoms()])])
@@ -114,12 +120,9 @@ zr = float(np.abs(allxyz[:, 2]).max()) + 10
 import pymol
 pymol.finish_launching(["pymol", "-qc"])
 from pymol import cmd
-hexrgb = lambda h: [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
-cmd.bg_color("white"); cmd.set("ray_opaque_background", 0); cmd.set("antialias", 2); cmd.set("ray_shadows", 0)
-cmd.set("ambient", 0.55); cmd.set("specular", 0.1); cmd.set("direct", 0.5); cmd.set("reflect", 0.2)
-cmd.set("ray_trace_mode", 1); cmd.set("ray_trace_color", "grey50"); cmd.set("ray_trace_gain", 0.08)
-cmd.set("depth_cue", 0); cmd.set("ray_trace_fog", 0)
-cmd.set("cartoon_fancy_helices", 1)
+import matte
+hexrgb = matte.desat                                   # matte style (2026-12-21)
+matte.apply(cmd, outline_gain=0.08)
 cmd.load(f"{OUT}/disp_d1.pdb", "m"); cmd.load(f"{OUT}/disp_1F4L.pdb", "r")
 cmd.hide("everything"); cmd.show("cartoon", "m or r")
 cmd.set_color("pal_ref", hexrgb(PAL["ref_3d"])); cmd.color("pal_ref", "r")
@@ -134,7 +137,8 @@ cmd.png(f"{OUT}/render.png", width=Wpx, height=Hpx, dpi=300, ray=1)
 summ = dict(model=MODEL, reference="PDB 1F4L chain A (E. coli MetRS; RCSB entry)", matrix=MAT, tm_query=tm1, tm_ref=tm2,
             rmsd=float(m.group(2)), aligned=int(m.group(1)), rmsd_check_ca=round(rmsd_chk, 3), mean_plddt=sm["mean_plddt_bfactor"],
             ptm=sm["ptm"], n_res=sm["n_res"], domains=dom, colours={d["segment"]: DOMAIN_3D[d["segment"]] for d in dom}, ref_colour=PAL["ref_3d"],
-            view=dict(spin_deg=best[1], tilt_deg=best[2], min_centroid_dist_A=round(float(best[3]), 2)),
+            view=dict(camera="the ESMFold2 render's display frame (Kabsch fit of the backbone)", fit_atoms=_n, fit_rmsd_A=round(_rms, 2),
+                      search_result_not_used=dict(spin_deg=best[1], tilt_deg=best[2])),
             render=dict(png=f"{OUT}/render.png", extent_A=[float(x0), float(x1), float(y0), float(y1)], width=Wpx, height=Hpx))
 json.dump(summ, open(f"{OUT}/summary.json", "w"), indent=1)
 print(json.dumps(summ, indent=1), flush=True)

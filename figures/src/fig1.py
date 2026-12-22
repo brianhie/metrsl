@@ -67,49 +67,70 @@ def panel_a(ax, R):
                                        source="Chaliotis et al. 2017 NAR 45:1059"))
     W, Hh = ax_mm(ax)
     blank_ax(ax); ax.set_xlim(0, W); ax.set_ylim(Hh, 0)
-    NH, PAD, PH, GAP = 5.2, 1.1, 3.8, 0.7                # node height, text padding, pill height, pill/substrate gap to the boxes (mm)
-    tq, gq, eq = r"tRNA$^{\mathrm{Gln}}$", r"Gln-tRNA$^{\mathrm{Gln}}$", r"Glu-tRNA$^{\mathrm{Gln}}$"
+    # tRNA glyphs instead of text boxes, gradient arrows in each route's colour,
+    # soft enzyme pills above the arrows and substrates below them (gap GA from the arrow line), glyph names under the glyphs, three
+    # equal row bands, right-justified row labels.
+    import glyphs as GL
+    G = 0.8                                               # glyph-to-name gap (mm)
+    GA = 1.4                                              # arrow-to-label gap, pills above and substrates below (mm; more space)
+    ARR = GL.ARROW_LW * GL.PT / 2
+    CAP = FS_TINY * GL.PT * 0.19                          # font ascent above the cap height (the visible top of a va='top' line)
+    TH = FS_TINY * GL.PT * 1.17                           # one FS_TINY line as matplotlib lays it out
+    SC = 1.0                                              # glyph scale
+    up = max(ARR + GA + GL.PILL_H, GL.BALL_TOP * SC)      # band extent above the arrow line
+    dn = max(GL.TRNA_BOT * SC + G, ARR + GA) - CAP + TH   # and below it (to the bottom of the glyph names or substrates)
+    band_h = up + dn
+    Hl = Hh - 1.2                                         # keep the last band's names >= 1.5 mm above B's Bdellovibrionota call-out
+    pitch = (Hl - band_h) / 2
+    if pitch - band_h < 2 * G:
+        raise ValueError(f"Fig 1A: bands too close (gap {pitch - band_h:.2f} mm < {2 * G} mm); give panel A more height")
+    ys = [up + i * pitch for i in range(3)]               # the arrow line of each band
     labels = ["Direct", "Indirect", "Route-less\n(this study)"]
-    xl = max(text_mm(l_, FS_SMALL) for l_ in labels) + 2.0          # the row-label column
-    wt, wg, we = (text_mm(x_, FS_SMALL) + 2 * PAD for x_ in (tq, gq, eq))
-    xt0, xt1, xg0 = xl, xl + wt, W - wg                              # the two shared columns
-    xe0 = (xt1 + xg0) / 2 - we / 2; xe1 = xe0 + we                    # Glu-tRNA^Gln centred between them
-    row_h = (Hh - 0.5) / 3
-    ys = [0.5 + row_h * (i + 0.5) + 0.6 for i in range(3)]           # box centres (the pill above a box is taller than the text below)
+    xr = max(text_mm(t, FS_SMALL) for l_ in labels for t in l_.split("\n"))
+    nm = {"t": r"tRNA$^{\mathrm{Gln}}$", "e": r"Glu-tRNA$^{\mathrm{Gln}}$", "g": r"Gln-tRNA$^{\mathrm{Gln}}$"}
+    wl = {k: text_mm(v, FS_TINY) for k, v in nm.items()}
+    GW, ag = GL.TRNA_W * SC, 0.8                          # glyph width; glyph edge to arrow
+    x1 = xr + 2.0 + max(GW, wl["t"]) / 2
+    x3 = W - max(GW, wl["g"]) / 2 - 0.3
+    sub = {"d": "+ Gln + ATP", "e1": "+ Glu + ATP", "e2": "+ Gln/NH$_3$ + ATP", "r": f"No GlnRS, GatCAB, or GatDE ({n_rl:,} species)"}
+    need1 = max(GL.pill_w("ND-GluRS"), text_mm(sub["e1"], FS_TINY)) + 1.0
+    need2 = max(GL.pill_w("GatCAB") + 0.6 + GL.pill_w("GatDE"), text_mm(sub["e2"], FS_TINY)) + 1.0
+    slack = (x3 - x1) - 2 * GW - 4 * ag - need1 - need2
+    if slack < 0:
+        raise ValueError(f"Fig 1A: the indirect row needs {-slack:.1f} mm more width")
+    a1 = need1 + slack / 2
+    x2 = x1 + GW / 2 + ag + a1 + ag + GW / 2
+    C_D = GL.mix(ROUTE["GlnRS"], 0.35, to=PAL["route_both"])     # direct: GlnRS blue, deepened for the arrow tip
 
-    def node(x0, w, y, s):
-        ax.add_patch(FancyBboxPatch((x0, y - NH / 2), w, NH, boxstyle="round,pad=0,rounding_size=1.0", fc="white", ec=AXIS, lw=0.5, zorder=3))
-        ax.text(x0 + w / 2, y, s, ha="center", va="center", fontsize=FS_SMALL, color=INK, zorder=4)
+    def name(x, y, k):
+        ax.text(x, y + GL.TRNA_BOT * SC + G - CAP, nm[k], ha="center", va="top", fontsize=FS_TINY, color=INK)
 
-    def pills(xc, y, items):
-        ws = [text_mm(s_, FS_SMALL) + 2.0 for s_, _, _ in items]
+    def below(xc, y, s_):
+        ax.text(xc, y + ARR + GA - CAP, s_, ha="center", va="top", fontsize=FS_TINY, color=INK)
+
+    def above(xc, y, items):                              # pills side by side, centred on xc, just above the arrow line
+        ws = [GL.pill_w(s_) for s_, _ in items]
         x = xc - (sum(ws) + 0.6 * (len(ws) - 1)) / 2
-        for (s_, fc, ec), w in zip(items, ws):
-            ax.add_patch(FancyBboxPatch((x, y - NH / 2 - GAP - PH), w, PH, boxstyle="round,pad=0,rounding_size=0.8", fc=fc, ec=ec, lw=0.6,
-                                        zorder=3))
-            ax.text(x + w / 2, y - NH / 2 - GAP - PH / 2, s_, ha="center", va="center", fontsize=FS_SMALL, color=INK, zorder=4)
+        for (s_, fc), w in zip(items, ws):
+            GL.pill(ax, x + w / 2, y - ARR - GA - GL.PILL_H / 2, s_, fc)
             x += w + 0.6
 
-    def arr(x0, x1, y, col, ls="-"):
-        ax.add_patch(FancyArrowPatch((x0, y), (x1, y), arrowstyle="-|>", mutation_scale=5, color=col, lw=0.9, ls=ls, shrinkA=0, shrinkB=0,
-                                     zorder=2))
-
-    def below(xc, y, s):
-        ax.text(xc, y + NH / 2 + GAP, s, ha="center", va="top", fontsize=FS_TINY, color=INK)
-
     for y, lab in zip(ys, labels):
-        ax.text(0, y, lab, fontsize=FS_SMALL, color=INK, ha="left", va="center", linespacing=1.05)
-        node(xt0, wt, y, tq); node(xg0, wg, y, gq)
-    y = ys[0]                                                        # direct
-    arr(xt1, xg0, y, DARK); pills((xt1 + xg0) / 2, y, [("GlnRS", ROUTE["GlnRS"], "none")]); below((xt1 + xg0) / 2, y, "+ Gln + ATP")
-    y = ys[1]                                                        # indirect (transamidation)
-    node(xe0, we, y, eq)
-    arr(xt1, xe0, y, DARK); pills((xt1 + xe0) / 2, y, [("ND-GluRS", LIGHT, "none")]); below((xt1 + xe0) / 2, y, "+ Glu + ATP")
-    arr(xe1, xg0, y, DARK); pills((xe1 + xg0) / 2, y, [("GatCAB", ROUTE["GatCAB"], "none"), ("GatDE", ROUTE["GatDE"], "none")])
-    below((xe1 + xg0) / 2, y, "+ Gln/NH$_3$ + ATP")
-    y = ys[2]                                                        # route-less: same geometry, dashed arrow and '?'
-    arr(xt1, xg0, y, RL, ls=(0, (2.0, 1.5))); pills((xt1 + xg0) / 2, y, [("?", "white", RL)])
-    below((xt1 + xg0) / 2, y, f"No GlnRS, GatCAB or GatDE ({n_rl:,} species)")
+        ax.text(xr, y, lab, fontsize=FS_SMALL, color=INK, ha="right", va="center", multialignment="right", linespacing=1.05)
+        GL.trna(ax, x1, y, s=SC); name(x1, y, "t")
+        GL.trna(ax, x3, y, s=SC, aa="Gln"); name(x3, y, "g")
+    l0, gen_tab = x1 + GW / 2 + ag, x3 - GW / 2 - ag           # the long arrows (direct, route-less)
+    y = ys[0]                                             # direct
+    GL.grad_arrow(ax, l0, gen_tab, y, C_D); above((l0 + gen_tab) / 2, y, [("GlnRS", ROUTE["GlnRS"])]); below((l0 + gen_tab) / 2, y, sub["d"])
+    y = ys[1]                                             # indirect (transamidation)
+    GL.trna(ax, x2, y, s=SC, aa="Glu"); name(x2, y, "e")
+    e0, e1 = x2 - GW / 2 - ag, x2 + GW / 2 + ag
+    GL.grad_arrow(ax, l0, e0, y, DARK); above((l0 + e0) / 2, y, [("ND-GluRS", LIGHT)]); below((l0 + e0) / 2, y, sub["e1"])
+    GL.grad_arrow(ax, e1, gen_tab, y, ROUTE["GatCAB"])
+    above((e1 + gen_tab) / 2, y, [("GatCAB", GL.mix(ROUTE["GatCAB"], 0.45)), ("GatDE", GL.mix(ROUTE["GatDE"], 0.45))])
+    below((e1 + gen_tab) / 2, y, sub["e2"])
+    y = ys[2]                                             # route-less: dashed magenta, the '?' where the enzyme goes
+    GL.grad_arrow(ax, l0, gen_tab, y, RL, dashed=True); above((l0 + gen_tab) / 2, y, [("?", PAL["routeless_light"])]); below((l0 + gen_tab) / 2, y, sub["r"])
 
 
 # ============================================================================ b. GTDB tree
@@ -267,7 +288,7 @@ def panel_c(ax, R, n_fam=12, lab_mm=24.0):
     arc = hqa[hqa.domain != "d__Bacteria"]
     if int(arc.rl.sum()):
         raise ValueError("archaeal HQ genomes called route-less: the bacteria-only denominator would drop them")
-    # bacteria only from here : the route systems in question are bacterial; archaea use GatDE
+    # bacteria only from here: the route systems in question are bacterial; archaea use GatDE
     hq = hqa[hqa.domain == "d__Bacteria"].copy()
     hq["rli"] = D.routeless_cultured(hq)               # audited cultured isolates (plotted)
     g = hq.groupby(["phylum", "family"]).agg(HQ=("acc", "size"), RL=("rl", "sum"), RLI=("rli", "sum"), RLIr=("rli_raw", "sum")).reset_index()
@@ -565,6 +586,41 @@ def panel_d_waffle(ax, R, ncol=18, nrow=None, sq=1.45, gap=0.28, key_dx=4.0, key
         ax.text(x0 + 2.8, yk + 1.0, f"{lab} ({txt})", ha="left", va="center", fontsize=FS_TINY, color=INK)
         yk += key_dy
     panel_title(ax, f"{tot} loss clades", dx_mm=-title_dx, dy_mm=0.4)     # not 'one square each'
+
+
+def panel_c_tiers(ax, R, bar_h=7.0):
+    """Fig 1C: the loss clades as ONE horizontal stacked bar by evidence tier (cultured isolate,
+    >= 2 route-less genomes, single MAG), counts in the segments, key underneath. The artefact-corrected estimate (real/artefact split
+    of the single-MAG clades, ~163 independent losses) is the supplementary panel next to the conspecific test (panel_d_waffle)."""
+    lc = D.loss_clades_audited()
+    R.src("c", D.PATHS["tree_loss_clades"], "loss clades of the tree in B; tier (audited): isolate = >= 1 cultured isolate, multi = >= 2 "
+          "route-less genomes, single = one route-less MAG (D.loss_clades_audited)", S + ":panel_c_tiers")
+    tc = {k: int(v) for k, v in lc.tier.value_counts().items()}
+    order = [("isolate", "Cultured isolate"), ("multi", "≥2 route-less genomes"), ("single", "Single MAG")]
+    if set(tc) != {k for k, _ in order}:
+        raise ValueError(f"Fig 1C: unexpected loss-clade tiers {tc}")
+    tot = sum(tc.values())
+    R.num("c", "tiers", dict(**{k: tc[k] for k, _ in order}, total=tot))
+    W, Hh = ax_mm(ax)
+    blank_ax(ax); ax.set_xlim(0, W); ax.set_ylim(Hh, 0)
+    x = 0.0
+    for k, lab in order:
+        w = W * tc[k] / tot
+        ax.add_patch(Rectangle((x, 0), w, bar_h, fc=TIER[k], ec="white", lw=0.6, zorder=2))
+        t_ = f"{tc[k]}"
+        if w >= text_mm(t_, FS_SMALL) + 1.0:
+            ax.text(x + w / 2, bar_h / 2, t_, ha="center", va="center", fontsize=FS_SMALL, color=INK, zorder=3)
+        else:
+            raise ValueError(f"Fig 1C: the count {t_} does not fit its {w:.1f} mm segment")
+        x += w
+    xk, yk = 0.0, bar_h + 2.6
+    for k, lab in order:
+        ax.add_patch(Rectangle((xk, yk - 0.9), 1.8, 1.8, fc=TIER[k], ec="none"))
+        ax.text(xk + 2.4, yk, lab, ha="left", va="center", fontsize=FS_TINY, color=INK)
+        xk += 2.4 + text_mm(lab, FS_TINY) + 3.0
+    if xk - 3.0 > W + 0.5:
+        raise ValueError(f"Fig 1C: the key ({xk - 3.0:.1f} mm) is wider than the panel ({W:.1f} mm)")
+    panel_title(ax, f"{tot} loss clades by evidence", dx_mm=-4.0, dy_mm=0.8)
 
 
 def panel_d_bar(ax, R):
@@ -1692,7 +1748,7 @@ def panel_prot(axes, R, lab_mm=31.0):
                  linespacing=1.1)
     axm.text(0.0, 1.0, "\n".join(wrap_mm(m_, wm) for m_ in more), transform=axm.transAxes, va="top", ha="left", fontsize=FS_TINY,
              color=INK, linespacing=1.1)
-    # headline = the bound itself : largest upper 95% bound over the pre-registered variants and both readouts (all Gln, CAG)
+    # headline = the bound itself: largest upper 95% bound over the pre-registered variants and both readouts (all Gln, CAG)
     if variants:
         rb_ = max(max(v["any"]["hi"], v["CAG"]["hi"]) for v in variants.values()); rb_what = f"across all {len(variants)} variants"
     else:
@@ -1751,57 +1807,129 @@ def panel_prot2(axes, R, lab_mm=29.0, title_inline=False):
     axf.set_yticklabels([italic_species(PROT_NAME[t]) for t in tags], fontsize=FS_TINY)
     for tl in axf.get_yticklabels():
         tl.set_math_fontfamily("custom")
-    axf.set_xlabel("Gln sites observed as Glu (+0.984 Da, %)", fontsize=FS_SMALL)
+    axf.set_xlabel("Gln observations with +0.984 Da shift (%)", fontsize=FS_SMALL)     # deamidation or Glu, not Glu alone
     clean_ax(axf, "x"); axf.tick_params(axis="y", length=0)
     fw_, fh_ = ax_mm(axf)
     hs = [Line2D([0], [0], marker="o", ls="", ms=3.0, mfc=RL, mec=RL), Line2D([0], [0], marker="o", ls="", ms=3.0, mfc=BEARING, mec=BEARING),
           Line2D([0], [0], marker="o", ls="", ms=3.0, mfc="white", mec=INK2, mew=0.7), Line2D([0], [0], marker="o", ls="", ms=3.0, mfc=INK2, mec=INK2)]
     lg_ = axf.legend(hs, ["Route-less", "Route-bearing", "CAA", "CAG"], loc="lower left", bbox_to_anchor=(-lab_mm / fw_, 1.0), ncol=4,
                      fontsize=FS_TINY, handletextpad=0.2, columnspacing=0.9, borderaxespad=0.3)
-    # excess strip: the six pre-registered variants, all Gln and CAG (verdict tables, unrounded)
-    V = {"primary": PROT_LABEL["final"], **PROT_SENS}
-    rows, src = [], []
-    for vname, vl in V.items():
+    # right: the primary analysis only -- B. fibrisolvens minus pooled controls, Search 2, all PSMs -- for all Gln, CAA and CAG,
+    # site-bootstrap 95% CIs, zero as the only reference line. The six pre-registered variants are in Fig. S4F (panel_prot_variants).
+    rdo = nums["readout"]
+    if rdo["control"] != "controls_pooled":
+        raise ValueError(f"Fig 1E needs the pooled-controls readout, found {rdo['control']!r}")
+    vf = f"{OMR}/prot_qsite_{PROT_LABEL['final']}_verdict.tsv"
+    vv = pd.read_csv(vf, sep="\t"); _need(vv, VERD_REQ, vf)
+    x = vv[(vv.search == "search2") & (vv.view == "all") & (vv.residue == "Q") & (vv.control == "controls_pooled")].set_index("codon")
+    ROWS = (("any", "All Gln"), ("CAA", "CAA"), ("CAG", "CAG"))
+    prim, bad = {}, []
+    for j, (cod, lab) in enumerate(ROWS):
+        r_ = rdo[f"Q_{cod}"]
+        # the registry readout must be the verdict table's primary row (the row behind the earlier black points)
+        if cod not in x.index or any(abs(a - b) > 1e-12 for a, b in ((float(x.loc[cod, "E_diff"]), r_["diff"]),
+                                                                       (float(x.loc[cod, "E_ci95_lo"]), r_["ci"][0]),
+                                                                       (float(x.loc[cod, "E_ci95_hi"]), r_["ci"][1]))):
+            bad.append(cod)
+        axe.plot([100 * r_["ci"][0], 100 * r_["ci"][1]], [j, j], color=RL, lw=0.9, zorder=3, solid_capstyle="butt")
+        axe.scatter([100 * r_["diff"]], [j], s=12, c=[RL], lw=0, zorder=4)
+        prim[lab] = dict(diff=r_["diff"], ci=list(r_["ci"]), mde=r_["mde"], verdict=r_["verdict"])
+    R.check("g", "Fig 1E right: the registry readout (Q_any, Q_CAA, Q_CAG) equals the primary verdict row search2/all/Q/controls_pooled", vf,
+            f"mismatches {bad}", not bad)
+    if bad:
+        raise ValueError(f"{vf}: registry readout differs from the primary verdict rows {bad}")
+    R.src("g", vf, "right plot: E_diff, E_ci95_lo/hi (search2, view all, Q, controls_pooled; codon any, CAA, CAG)", S + ":panel_prot2")
+    R.num("g", "excess_primary", prim)
+    axe.axvline(0, color=INK, lw=0.5, zorder=2)
+    axe.set_yticks(range(len(ROWS))); axe.set_yticklabels([l_ for _, l_ in ROWS], fontsize=FS_TINY)
+    axe.set_ylim(len(ROWS) - 0.5, -0.5)
+    lo_ = min(100 * v["ci"][0] for v in prim.values()); hi_ = max(100 * v["ci"][1] for v in prim.values())
+    pad_ = 0.06 * (hi_ - lo_)
+    axe.set_xlim(lo_ - pad_, hi_ + pad_)
+    ew_, eh_ = ax_mm(axe)
+    axe.set_xlabel(wrap_mm("Excess over controls (percentage points)", ew_ + 10, FS_SMALL), fontsize=FS_SMALL)
+    clean_ax(axe, "x"); axe.tick_params(axis="y", length=0)
+    reg.numbers[gk].pop("title", None)          # the old in-figure heading (≤ 0.37 pp) is no longer drawn
+    if title_inline:                             # key on the header line, flush with the organism labels
+        lg_.set_bbox_to_anchor((-lab_mm / fw_, 1.0), transform=axf.transAxes)
+
+
+def panel_prot_variants(axes, R, lab_mm=40.0):
+    """Fig. S4F : the six pre-registered variants of the Fig 1E excess -- three control sets (pooled controls; the two
+    controls without E. hallii; E. hallii searched with the study's EH1-only database) x two views (all PSMs; single-site peptides) --
+    for all Gln, CAA and CAG, each with its site-bootstrap 95% CI (unrounded verdict tables; nothing recomputed). One axes per
+    codon group, own x range; zero is the only reference line; the primary analysis (pooled controls, all PSMs) in magenta.
+    panel_prot runs on a scratch page with a scratch registry so that the registered variant upper bounds can be cross-checked."""
+    import matplotlib.pyplot as plt
+    tmp = Registry("_prot_scratch_variants")
+    scratch = new_figure(244, FIG_W_OLD)
+    panel_prot([mm_axes(scratch, *b) for b in ((93, 189, 34, 21), (130, 189, 13, 21), (147, 177, 36, 42), (62, 223, 121, 17))], tmp)
+    plt.close(scratch)
+    tn = tmp.numbers["g"]
+    if tn["stage"] != "final":
+        raise ValueError("Fig. S4F needs the final proteomics tables")
+    V = [("primary", PROT_LABEL["final"], "Pooled controls"), ("controls without E. hallii", PROT_SENS["controls without E. hallii"],
+          "Without E. hallii"), ("E. hallii with the study's EH1-only DB", PROT_SENS["E. hallii with the study's EH1-only DB"],
+          "E. hallii, EH1-only DB")]
+    VIEWS = (("all", "all PSMs"), ("single_site", "single-site"))
+    CODS = (("any", "All Gln"), ("CAA", "CAA"), ("CAG", "CAG"))
+    rows, src, bad = [], [], []
+    for vname, vl, vlab in V:
         vf = f"{OMR}/prot_qsite_{vl}_verdict.tsv"
         vv = pd.read_csv(vf, sep="\t"); _need(vv, VERD_REQ, vf); src.append(vf)
-        for view in ("all", "single_site"):
-            x = vv[(vv.search == "search2") & (vv.view == view) & (vv.residue == "Q") & (vv.control == "controls_pooled")].set_index("codon")
-            for cod in ("any", "CAG"):
+        for view, wlab in VIEWS:
+            x = vv[(vv.search == "search2") & (vv.view == view) & (vv.residue == "Q") & (vv.control == "controls_pooled")]
+            if x.codon.duplicated().any():
+                raise ValueError(f"{vf}: duplicated search2/{view}/Q/controls_pooled rows")
+            x = x.set_index("codon")
+            row = dict(variant=vname, view=view, label=f"{vlab}, {wlab}" + (" (primary)" if (vname == "primary" and view == "all") else ""))
+            for cod, _ in CODS:
+                if cod not in x.index:
+                    raise ValueError(f"{vf}: no search2/{view}/Q/{cod}/controls_pooled row")
                 r_ = x.loc[cod]
-                reg_hi = nums["variants"][f"{vname} | {view}"][cod]["hi"]
-                if abs(float(r_.E_ci95_hi) - reg_hi) > 1e-12:
-                    raise ValueError(f"{vf}: {view}/{cod} upper bound differs from the registered variant")
-                rows.append(dict(variant=vname, view=view, codon=cod, diff=float(r_.E_diff), lo=float(r_.E_ci95_lo), hi=float(r_.E_ci95_hi)))
-    R.src("g", src, "excess strip: E_diff, E_ci95_lo/hi (search2, Q, controls_pooled; views all and single_site; codon any and CAG)",
-          S + ":panel_prot2")
-    R.num("g", "excess_strip", rows)
-    bound = max(r_["hi"] for r_ in rows)
-    if abs(bound - nums["robust_bound"]["value"]) > 1e-12:
-        raise ValueError("excess strip: the largest upper bound differs from the registered robust bound")
-    for j, cod in enumerate(("any", "CAG")):
-        rr = [r_ for r_ in rows if r_["codon"] == cod]
-        for k, r_ in enumerate(rr):
-            y = j + (k - (len(rr) - 1) / 2) * 0.11
-            prim = r_["variant"] == "primary" and r_["view"] == "all"
-            axe.plot([100 * r_["lo"], 100 * r_["hi"]], [y, y], color=INK if prim else MID, lw=0.9 if prim else 0.6, zorder=3 if prim else 2,
-                     solid_capstyle="butt")
-            axe.scatter([100 * r_["diff"]], [y], s=8 if prim else 3, c=INK if prim else MID, lw=0, zorder=4 if prim else 2)
-    axe.axvline(0, color=AXIS, lw=0.5, zorder=1)
-    axe.axvline(100 * bound, color=INK2, lw=0.6, ls=(0, (2.0, 1.5)), zorder=1)
-    ew_, eh_ = ax_mm(axe)
-    axe.text(100 * bound, -0.62, f"≤ {ceil_pp(bound)} pp", ha="center", va="bottom", fontsize=FS_TINY, color=INK)
-    axe.set_yticks([0, 1]); axe.set_yticklabels(["All Gln", "CAG"], fontsize=FS_TINY)
-    axe.set_ylim(1.5, -0.5)
-    lo_ = min(100 * r_["lo"] for r_ in rows)
-    axe.set_xlim(np.floor(lo_ * 10) / 10 - 0.02, max(0.45, 100 * bound + 0.08))
-    axe.set_xlabel(wrap_mm(italic_taxa("Excess in B. fibrisolvens (pp)"), ew_ + 8, FS_SMALL), fontsize=FS_SMALL)
-    clean_ax(axe, "x"); axe.tick_params(axis="y", length=0)
-    title = f"Excess Glu at Gln codons ≤ {ceil_pp(bound)} pp"
-    if title_inline:                     # 2026-12-21: the key on the title's line, right of it (one header line instead of two)
-        axf.text(-lab_mm / fw_, 1.0 + 2.9 / fh_, title, transform=axf.transAxes, ha="left", va="center", fontsize=FS_TITLE, color=INK)
-        lg_.set_bbox_to_anchor(((text_mm(title, FS_TITLE) + 3.0 - lab_mm) / fw_, 1.0), transform=axf.transAxes)
-    else:
-        axf.text(-lab_mm / fw_, 1.0 + 6.2 / fh_, title, transform=axf.transAxes, ha="left", va="bottom", fontsize=FS_TITLE, color=INK)
+                row[cod] = dict(diff=float(r_.E_diff), ci=[float(r_.E_ci95_lo), float(r_.E_ci95_hi)], mde=float(r_.E_MDE),
+                                exclusion_met=bool(r_.E_exclusion_met), excess=bool(r_.E_excess_flag))
+                if cod in ("any", "CAG"):
+                    reg_ = tn["variants"][f"{vname} | {view}"][cod]
+                    if abs(reg_["hi"] - row[cod]["ci"][1]) > 1e-12 or reg_["met"] != row[cod]["exclusion_met"]:
+                        bad.append(f"{vname} | {view} | {cod}")
+            rows.append(row)
+    pq = tn["readout"]
+    for cod, _ in CODS:          # the primary row equals Fig 1E's readout
+        if any(abs(a - b) > 1e-12 for a, b in ((rows[0][cod]["diff"], pq[f"Q_{cod}"]["diff"]), (rows[0][cod]["ci"][0], pq[f"Q_{cod}"]["ci"][0]),
+                                               (rows[0][cod]["ci"][1], pq[f"Q_{cod}"]["ci"][1]))):
+            bad.append(f"primary readout {cod}")
+    R.check("g", "variant rows (verdict tables) equal panel_prot's registered variant bounds and exclusion flags, and the primary row equals "
+            "the Fig 1E readout", src, f"mismatches {bad}", not bad)
+    if bad:
+        raise ValueError(f"Fig. S4F: verdict-table rows differ from the registered values {bad}")
+    R.src("g", src, "E_diff, E_ci95_lo/hi, E_MDE, E_exclusion_met, E_excess_flag (search2, Q, controls_pooled; views all and single_site; "
+          "codons any, CAA, CAG)", S + ":panel_prot_variants")
+    R.num("g", "variants_drawn", rows)
+    R.num("g", "max_upper_bound", {lab: max(r_[cod]["ci"][1] for r_ in rows) for cod, lab in CODS})
+    n = len(rows)
+    for k, (ax, (cod, clab)) in enumerate(zip(axes, CODS)):
+        for i, r_ in enumerate(rows):
+            prim = i == 0
+            col = RL if prim else MID
+            v = r_[cod]
+            ax.plot([100 * v["ci"][0], 100 * v["ci"][1]], [i, i], color=col, lw=0.9 if prim else 0.7, zorder=3, solid_capstyle="butt")
+            ax.scatter([100 * v["diff"]], [i], s=12 if prim else 8, c=[col], lw=0, zorder=4)
+        ax.axvline(0, color=INK, lw=0.5, zorder=2)
+        lo_ = min(100 * r_[cod]["ci"][0] for r_ in rows); hi_ = max(100 * r_[cod]["ci"][1] for r_ in rows)
+        pad_ = 0.06 * (hi_ - lo_)
+        ax.set_xlim(lo_ - pad_, hi_ + pad_)
+        ax.set_yticks(range(n)); ax.set_ylim(n - 0.5, -0.5)
+        clean_ax(ax, "x"); ax.tick_params(axis="y", length=0)
+        ax.set_title(clab, fontsize=FS_SMALL, color=INK, pad=2.0, loc="center")
+        if k == 0:
+            ax.set_yticklabels([italic_taxa(r_["label"]) for r_ in rows], fontsize=FS_TINY)
+            for tl in ax.get_yticklabels():
+                tl.set_math_fontfamily("custom")
+        else:
+            ax.set_yticklabels([])
+        if k == 1:
+            ax.set_xlabel("Excess over controls (percentage points)", fontsize=FS_SMALL)
 
 
 def panel_prot_ed(axes, R, lab_mm=29.0):

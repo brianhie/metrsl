@@ -11,7 +11,7 @@ GTAB = f"{DATA}/genomics_tables"
 GRES = f"{DATA}/genomics_results"
 MRL = f"{P}/metrsl"
 # inputs recomputed from public sources: S2A panel roles, S2B L. parvula RefSeq proteome structure search and fold-library
-# calibration, S3A codon panel from GTDB Prodigal proteins, S4E/F six-frame ORF screen, tables with public protein ids
+# calibration, S4A codon panel from GTDB Prodigal proteins, S3E,F six-frame ORF screen, tables with public protein ids
 DF = f"{DATA}/recomputed"
 
 PATHS = dict(
@@ -37,13 +37,13 @@ PATHS = dict(
     bac_loss_order=f"{GTAB}/bac_loss_order.tsv",
     gtdb_subset=f"{GEN}/meta/gtdb_r226_subset.tsv",
     amido=f"{P}/amido_domains_per_genome.tsv",
-    codon=f"{DF}/s3a_codon/codon_test_by_lineage.tsv",
-    codon_raw=f"{DF}/s3a_codon/codon_test_lineages.tsv", codon_panel=f"{DF}/s3a_codon/panel",
+    codon=f"{DF}/s4a_codon/codon_test_by_lineage.tsv",
+    codon_raw=f"{DF}/s4a_codon/codon_test_lineages.tsv", codon_panel=f"{DF}/s4a_codon/panel",
     bs_fs=f"{DF}/s2a_blastx/fsblast_summary.tsv", bs_fs_regions=f"{DF}/s2a_blastx/fsblast_regions.tsv",
     bs_roles=f"{DF}/s2a_blastx/panel_roles.tsv",
-    orf_summary=f"{DF}/s4ef_orfs_v2/s4e_summary.json", orf_controls=f"{DF}/s4ef_orfs_v2/s4e_controls.tsv",
-    orf_hmm=f"{DF}/s4ef_orfs_v2/hmm_route.tsv", orf_foldlib=f"{DF}/s4ef_orfs_v2/foldlib_best.tsv",
-    orf_fold_numbers=f"{DF}/s4ef_orfs_v2/s4f_numbers.json",
+    orf_summary=f"{DF}/s3ef_orfs_v2/s3e_summary.json", orf_controls=f"{DF}/s3ef_orfs_v2/s3e_controls.tsv",
+    orf_hmm=f"{DF}/s3ef_orfs_v2/hmm_route.tsv", orf_foldlib=f"{DF}/s3ef_orfs_v2/foldlib_best.tsv",
+    orf_fold_numbers=f"{DF}/s3ef_orfs_v2/s3f_numbers.json",
     foldlib_calib=f"{DF}/s2b_lpar/calibration.tsv", foldlib_members=f"{GEN}/foldlib/lib_members.tsv",
     esm2_foldlib_hits=f"{DF}/s2b_lpar/foldseek/hits_foldlib_3di.tsv",
     esm2_metrics_dir=f"{DF}/s2b_lpar/metrics",

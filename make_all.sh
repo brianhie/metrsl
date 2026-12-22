@@ -15,7 +15,7 @@
 #        FORCE_PREP=1       rebuild every prep cache even if present
 #        PANELS=1           also write every panel as a standalone PDF/PNG into figures/panels/
 #        STYLE_AUDIT=report report text-style violations instead of stopping (default: stop)
-# Heavy steps (any scheduler works; run the same commands inside a job): prep scan_audit needs ~100 GB of memory;
+# Heavy steps (any scheduler works; run the same commands inside a job): prep scan_audit needs about 5 GB of memory;
 # see README.md for measured run times and memory.
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

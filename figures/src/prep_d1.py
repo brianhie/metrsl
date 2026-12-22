@@ -2,7 +2,8 @@
 """Fig 3c data prep: B. fibrisolvens DSM 3071 (D1) MetRS-L with tRNA^Met and L-Met placed by superposition.
 
 Homology placement only (no co-folding):
-1. Model: the ESMFold2 single-sequence model struct/metrsl_members/pdb/Bfib_MetRSL.pdb (+ metrics json); native numbering
+1. Model: the AlphaFold3 model with the full MSA and no templates (top-ranked sample; SEQRES added,
+   'dropin' PDB) + its metrics json; until then the ESMFold2 single-sequence model (Bfib_MetRSL.pdb). Native numbering
    (M1 = residue 1) checked against SEQRES; identities of the marked residues checked; mean pLDDT from B-factors, pTM from json.
 2. tRNA^Met from A. aeolicus MetRS-tRNA^Met (PDB 2CSX, RCSB mmCIF; the local copy): the MetRS chain and the tRNA chain with
    the most contacts to it; anticodon bases 34-36 located (C-A-U).
@@ -23,11 +24,12 @@ from scipy.spatial import cKDTree
 from Bio.PDB import MMCIFParser, PDBParser, PDBIO, Select
 from Bio.PDB.Polypeptide import three_to_index, index_to_one
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from figstyle import GEN, CACHE
+from figstyle import GEN, CACHE, DATA
 
 OUT = f"{CACHE}/struct_d1"; os.makedirs(OUT, exist_ok=True)
-MODEL = f"{GEN}/struct/metrsl_members/pdb/Bfib_MetRSL.pdb"
-METRICS = f"{GEN}/struct/metrsl_members/metrics/Bfib_MetRSL.json"
+AF3 = f"{DATA}/structures/af3_metrsl_d1"
+MODEL = f"{AF3}/D1MetRSL_AF3_fullMSA_top_dropin.pdb"          # AlphaFold3, full MSA, no templates
+METRICS = f"{AF3}/D1MetRSL_AF3_fullMSA_top_metrics.json"
 CIF_2CSX = f"{GEN}/interact/pdb_ref/dl_1f4l/2CSX.cif"          # RCSB entry file (crystal structure, not a model)
 F1F4L_A, F1F4L_MET = f"{CACHE}/struct/ecoli_1F4L_A.pdb", f"{CACHE}/struct/ecoli_1F4L_Met.pdb"   # from prep_struct.py
 SEG = f"{GEN}/profile/metrsl/segments/segment_annotation.tsv"
@@ -226,6 +228,14 @@ met_d = {f"{aa}{n}": round(float(np.min(np.linalg.norm(mxyz[:, None] - side(n)[N
 met_clash = int(sum(len(p) for p in ptree.query_ball_point(mxyz, 2.5)))
 met_d_all = {f"{aa}{n}": round(float(np.min(np.linalg.norm(mxyz[:, None] - np.array([a.coord for a in heavy(d1c[n])])[None], axis=2))), 2)
              for g_ in ("pocket", "pocket_minor", "catalytic") for aa, n in MARK[g_]}
+# every D1 residue with a heavy atom < 2.5 A from the placed Met (steric overlap; 2026-12-21: not only the marked residues)
+met_overlap = {}
+for r_ in d1c:
+    if r_.id[0] != " ":
+        continue
+    dmin = float(np.min(np.linalg.norm(mxyz[:, None] - np.array([a.coord for a in heavy(r_)])[None], axis=2)))
+    if dmin < 2.5:
+        met_overlap[f"{index_to_one(three_to_index(r_.get_resname()))}{r_.id[1]}"] = round(dmin, 2)
 # D1 -> E. coli mapping through the structural alignment
 ec = PDBParser(QUIET=True).get_structure("ec", F1F4L_A)
 ec_seq = seq_of([c for c in ec[0]][0])
@@ -308,6 +318,13 @@ Q = rot("y", best_v[1]) @ rot("x", best_v[2]) @ Q
 Q = rot("z", ROT_DEG[2]) @ rot("y", ROT_DEG[1]) @ rot("x", ROT_DEG[0]) @ Q
 VIS = dict(spin_deg=best_v[1], tilt_deg=best_v[2], visibility={k: round(float(x), 3) for k, x in best_v[3].items()})
 disp = lambda xyz: (np.asarray(xyz) - cen) @ Q.T
+# 2026-12-21 (AlphaFold3 model): keep the camera of the ESMFold2 render - the model is fitted onto that render's display frame
+from frame_ref import fit_to_reference, REF_DIR
+_R, _t, _rms, _n = fit_to_reference(d1c, f"{REF_DIR}/struct_d1/disp_d1.pdb")
+disp = lambda xyz: np.asarray(xyz) @ _R.T + _t
+VIS = dict(camera=f"the ESMFold2 render's display frame (Kabsch fit of {_n} backbone atoms onto {REF_DIR}/struct_d1/disp_d1.pdb)",
+           fit_rmsd_A=round(_rms, 2), search_result_not_used=VIS)
+print(f"camera: fitted onto the ESMFold2 render frame, {_n} atoms, RMSD {_rms:.2f} A", flush=True)
 for a in d1c.get_atoms():
     a.set_coord(disp(a.coord))
 io3 = PDBIO(); io3.set_structure(d1); io3.save(f"{OUT}/disp_d1.pdb")
@@ -369,16 +386,14 @@ cmd.delete("probe*")
 
 # real render
 cmd.reinitialize()
-cmd.bg_color("white"); cmd.set("ray_opaque_background", 0); cmd.set("antialias", 2); cmd.set("ray_shadows", 0)
-cmd.set("ambient", 0.5); cmd.set("specular", 0.15); cmd.set("direct", 0.55); cmd.set("reflect", 0.25)
-cmd.set("ray_trace_mode", 1); cmd.set("ray_trace_color", "grey40"); cmd.set("ray_trace_gain", 0.12)
-cmd.set("depth_cue", 0); cmd.set("ray_trace_fog", 0)          # no fog: colours stay true at every depth
-cmd.set("cartoon_fancy_helices", 1); cmd.set("cartoon_transparency", 0.0)
+import matte                                           # matte style (2026-12-21): soft light, no specular, thin dark outlines
+matte.apply(cmd, outline_gain=0.10)
+cmd.set("cartoon_transparency", 0.0)
 cmd.load(f"{OUT}/disp_d1.pdb", "p"); cmd.load(f"{OUT}/disp_tRNA.pdb", "t"); cmd.load(f"{OUT}/disp_met.pdb", "m")
 cmd.hide("everything"); cmd.show("cartoon", "p or t")
 cmd.set("cartoon_ring_mode", 0, "t"); cmd.set("cartoon_nucleic_acid_mode", 4); cmd.set("cartoon_tube_radius", 0.9, "t")
 for k_, h in PAL.items():
-    cmd.set_color(f"pal_{k_}", hexrgb(h))
+    cmd.set_color(f"pal_{k_}", matte.desat(h))
 cmd.color("pal_unassigned", "p")
 for d in dom:
     cmd.color(f"pal_{d['segment']}", f"p and resi {d['start']}-{d['end']}")
@@ -417,14 +432,16 @@ for d in dom:
 xyz = np.array([a.coord for a in heavy(ttc.get_atoms())])
 anch["tRNA"] = dict(group="tRNA", x=float(xyz[:, 0].mean()), y=float(xyz[:, 1].mean()), z=float(xyz[:, 2].mean()))
 
-summ = dict(model=MODEL, metrics=METRICS, model_kind=f"ESMFold2 single-sequence ({met_json.get('checkpoint')})", n_res=NRES,
+if met_json.get("checkpoint") != "alphafold3" or met_json.get("status") != "ok":
+    raise ValueError(f"{METRICS}: expected an AlphaFold3 model with status ok, got {met_json.get('checkpoint')} / {met_json.get('status')}")
+summ = dict(model=MODEL, metrics=METRICS, model_kind=f"AlphaFold3 full MSA, no templates ({met_json.get('sample')})", n_res=NRES,
             mean_plddt_bfactor=round(float(plddt.mean()), 2), plddt_json=met_json.get("plddt"), ptm=met_json.get("ptm"),
             domains=dom, ref_2CSX=dict(protein_chain=pc.id, tRNA_chain=rc.id, contacts=ncont, anticodon=anti,
                                        anticodon_seq="".join(rnum[n].get_resname() for n in anti), end_nt=int(last_nt)),
             placements=plc, chosen=chosen, choice_basis=choice_basis,
             met_1F4L=dict(tm_query=xm["tm_query"], tm_ref=xm["tm_ref"], rmsd=xm["rmsd"], aligned=xm["aligned"], min_dist_A=met_d,
                           min_dist_all_atoms_A=met_d_all,
-                          clash_pairs_2p5A=met_clash),
+                          clash_pairs_2p5A=met_clash, overlap_residues_2p5A=met_overlap),
             d1_to_ecoli=mapping, view=VIS, render=dict(png=f"{OUT}/render_d1.png", extent=[float(v) for v in ext], width=Wpx, height=Hpx,
                                             px_per_A=float(sx)),
             anchors=anch)

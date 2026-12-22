@@ -9,3 +9,11 @@ ed5	d	in 20 runs with >= 20k reads MetRS-L is 0.54x the aaRS median (IQR 0.44-0.
 ed5	e	rs18740_partner.tsv presence rows (all domains) reproduced from rs18740_per_genome.tsv.gz	rs18740_partner.tsv	4 rows identical	True	
 ed5	e	RS18740 loss-clade sign test re-run on the per-clade table reproduces the source table (raw isolate flag)	data/genomics/profile/rs18740/loss_clade_test.tsv	{'reliable': '1:1 n=60', 'single': '0:4 n=264'}	True	
 ed5	g	canonical Lys T-boxes have CAA at K in 0/102; MetRS-L T-boxes have AAA/AAG at K in 0	analysis notes	Lys CAA (0, 102); MetRS-L AAA/AAG (0, 228)	True	
+ed5	h	draft text: rho 0.80 without gltX (98.8th percentile of expressed genes); partial rho given gltX 0.56 (94th); leave-one-out 0.63-0.85	draft text	0.799 (98.8th); partial 0.562 (94.4th); LOO 0.63-0.85	True	
+ed5	i	tRNA-synt_1c carrier fractions equal neighbourhood_by_domain.tsv	neighbourhood_by_domain.tsv	104/343 vs 20/400	True	
+ed5	i	Queuosine_synth carrier fractions equal neighbourhood_by_domain.tsv	neighbourhood_by_domain.tsv	47/343 vs 137/400	True	
+ed5	i	QueH carrier fractions equal neighbourhood_by_domain.tsv	neighbourhood_by_domain.tsv	42/343 vs 183/400	True	
+ed5	i	Acetyltransf_1 carrier fractions equal neighbourhood_by_domain.tsv	neighbourhood_by_domain.tsv	16/343 vs 43/400	True	
+ed5	i	Cupin_2 carrier fractions equal neighbourhood_by_domain.tsv	neighbourhood_by_domain.tsv	6/343 vs 1/400	True	
+ed5	i	no cupin fusion in 743 carriers (analysis notes; draft text)	draft text	fusion 0/743	True	
+ed5	i	canonical MetRS co-present in 98.7% (1,948/1,973) of HQ carriers (analysis notes; draft text)	draft text	TIGR00398>=TC: 1935/1973 = 0.981; per-genome n_metrs (score_M>=400): 1830/1973 = 0.928	False	the definition is not recorded; the value depends on the canonical-MetRS threshold

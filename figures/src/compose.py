@@ -13,24 +13,24 @@ from figstyle import *
 def layout_fig1():
     import fig1 as F
     # 2026-12-21 (letter page, 171.9 mm wide at true size, packed, horizontal): left column A over C; right column the tree B
-    # (one-column ring key in its lower-right corner; the left call-out sits in the gutter over C's first bar) over D (12 x 27
-    # waffle + key); E (the two neighbourhoods side by side, one bp scale) and F (proteomics, one header line) across the width
-    H = 165
+    # (one-column ring key in its lower-right corner; the left call-out sits in the gutter between A and C).
+    # 2026-12-21 restructure (external review): C = the loss clades as one stacked bar of evidence tiers (the waffle with the
+    # real/artefact split and the ~163 estimate -> Fig S2E); old C (route-less species per family) -> Fig S1C; old E, F -> D, E
+    H = 128          # C's bar about half as thick (8.5 -> 3.8 mm); the tree 4 mm shorter, D and E 4 mm higher; D tighter
+    #                  between C and E, E's letter clear of its header line
     L = {
-        "a": (1, 4.5, 79, 38.5),
-        "b": (70, 0, 101.9, 72),
-        "c": (25, 49.5, 52, 44),
-        "d": (83, 78.5, 88.9, 24),
-        "e": [(22, 109.5, 60, 13), (111, 109.5, 60.9, 13)],
-        "f": [(31, 133, 78, 22), (124, 130, 46, 25)],
+        "a": (1, 0.15, 79, 40.85),        # three equal row bands (enzyme above, substrates below each arrow)
+        "b": (70, 0, 101.9, 68),
+        "c": (1, 56, 78, 9),
+        "d": [(22, 73, 60, 13), (111, 73, 60.9, 13)],
+        "e": [(31, 98, 78, 22), (121, 99, 50.9, 21)],          # right: primary analysis only, three rows ; widened left to close the gap
     }
-    letters = {"a": (0, 0), "b": (82, 0), "c": (0, 45), "d": (82, 75), "e": (0, 105.5), "f": (0, 125.5)}
+    letters = {"a": (0, 0), "b": (82, 0), "c": (0, 49), "d": (0, 68.5), "e": (0, 88.5)}
     funcs = {"a": F.panel_a,
-             "b": lambda ax, R: F.panel_b(ax, R, u=21.5, cx=43.0, cy=34.0, leg_x=76.0, leg_y=52.0, leg_ncol=1, sb_at=(14.0, 70.0)),
-             "c": F.panel_c,
-             "d": lambda ax, R: F.panel_d_waffle(ax, R, ncol=27, nrow=12, sq=1.28, gap=0.3, key_dy=4.0, title_dx=5.0),
-             "e": lambda axs, R: F.panel_j(axs, Remap(R, {"j": "e"})),
-             "f": lambda axs, R: F.panel_prot2(axs, Remap(R, {"g": "f"}), title_inline=True)}
+             "b": lambda ax, R: F.panel_b(ax, R, u=20.5, cx=43.0, cy=33.0, leg_x=76.0, leg_y=48.5, leg_ncol=1, sb_at=(14.0, 66.0)),
+             "c": lambda ax, R: F.panel_c_tiers(ax, R, bar_h=3.8),
+             "d": lambda axs, R: F.panel_j(axs, Remap(R, {"j": "d"})),
+             "e": lambda axs, R: F.panel_prot2(axs, Remap(R, {"g": "e"}), title_inline=True)}
     return H, L, letters, funcs
 
 

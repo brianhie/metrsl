@@ -108,5 +108,60 @@
   "pearson_r": 0.875,
   "n_points": 400,
   "median_abs_diff": 0.048
+ },
+ "e": {
+  "metrsl_above_all_controls_5_0_and_5_1": {
+   "0.2pct_Glc": {
+    "k": 0,
+    "n": 4,
+    "by_replicate": {
+     "AB4143 rep1": false,
+     "AB4143 rep2": false,
+     "AB4135 rep1": false,
+     "AB4135 rep2": false
+    }
+   },
+   "0pct_Ara": {
+    "k": 0,
+    "n": 4,
+    "by_replicate": {
+     "AB4143 rep1": false,
+     "AB4143 rep2": false,
+     "AB4135 rep1": false,
+     "AB4135 rep2": false
+    }
+   },
+   "0.002pct_Ara": {
+    "k": 0,
+    "n": 4,
+    "by_replicate": {
+     "AB4143 rep1": false,
+     "AB4143 rep2": false,
+     "AB4135 rep1": false,
+     "AB4135 rep2": false
+    }
+   },
+   "0.02pct_Ara": {
+    "k": 4,
+    "n": 4,
+    "by_replicate": {
+     "AB4143 rep1": true,
+     "AB4143 rep2": true,
+     "AB4135 rep1": true,
+     "AB4135 rep2": true
+    }
+   },
+   "0.2pct_Ara": {
+    "k": 4,
+    "n": 4,
+    "by_replicate": {
+     "AB4143 rep1": true,
+     "AB4143 rep2": true,
+     "AB4135 rep1": true,
+     "AB4135 rep2": true
+    }
+   }
+  },
+  "rule": "both MetRS-L constructs (V01, V02) denser than each of vector, catalytic mutant and canonical MetRS (V00, V03, V13) at 5^0 and at 5^-1, 42 C, absolute density, per replicate"
  }
 }

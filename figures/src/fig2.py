@@ -29,25 +29,25 @@ def LAYOUT():
     2026-12-21 (letter page, 171.9 mm at true size, packed): the same rows re-sized to the 171.9 mm width; the two 2x2s of C
     stacked at the right of row 1."""
     import fig3 as F3
-    H = 205.5
+    # E = the conspecific-genome validation (from Fig S2E) next to D; G = the pRUMAL02 co-transcription only (the TPM scatter -> Fig
+    # S5H); H = the T-box specifiers (old I), enlarged. Old E (Coriobacteriia cladogram) -> Fig S1D; old H (neighbourhood) -> Fig S5I
+    H = 187          # packing: row 1 A | B | C (the two 2x2s stacked); row 2 D (wide) | E (two upright bars)
     L = {
-        "a": (1, 4, 46, 51),
-        "b": (61, 5, 61, 37),
-        "c": [(147, 6.5, 13, 13), (147, 33.5, 13, 13)],
-        "d": (22, 66, 22, 33),
-        "e": (86, 61.5, 85.9, 44.5),
-        "f": [(16, 111.5, 118, 21.5), (147.5, 119.5, 23.5, 9)],
-        "g": [(14, 145, 112, 13), (148, 140, 21, 18)],
-        "h": (27, 172.5, 53, 24),
-        "i": (110.5, 176, 49.5, 19),
+        "a": (1, 4, 46, 52),
+        "b": (61, 5, 67, 42),
+        "c": [(146, 7, 13, 13), (146, 37, 13, 13)],
+        "d": (26, 72, 70, 30),
+        "e": (150, 74, 17, 28),
+        "f": [(16, 116, 118, 21.5), (147.5, 124, 23.5, 9)],
+        "g": [(14, 150.5, 82, 20)],
+        "h": (121, 152, 39, 23),
     }
-    letters = {"a": (0, 0), "b": (49, 0), "c": (126, 0), "d": (0, 57.5), "e": (82, 57.5), "f": (0, 107.5), "g": (0, 135.5),
-               "h": (0, 166), "i": (82, 166)}
-    funcs = {"a": lambda ax, R: panel_a(ax, R, ylo=17.0), "b": panel_b, "c": panel_c, "d": panel_d,
-             "e": lambda ax, R: panel_e_tree(ax, R, tw=13.5), "f": lambda axs, R: panel_conv(axs, R, key_dx_mm=-2.5),
-             "g": lambda axs, R: F3.panel_h_expr(axs, Remap(R, {"h": "g"})),
-             "h": lambda ax, R: F3.panel_f(ax, Remap(R, {"f": "h"})),
-             "i": lambda ax, R: F3.panel_i([ax], Remap(R, {"i": "i"}), parts=("spec",))}
+    letters = {"a": (0, 0), "b": (49, 0), "c": (130, 0), "d": (0, 64), "e": (137, 64), "f": (0, 112), "g": (0, 140.5),
+               "h": (100, 140.5)}
+    funcs = {"a": lambda ax, R: panel_a(ax, R, ylo=17.0), "b": lambda ax, R: panel_b(ax, R, leg_ncol=2), "c": panel_c,
+             "d": panel_d, "e": panel_e, "f": lambda axs, R: panel_conv(axs, R, key_dx_mm=-2.5),
+             "g": lambda axs, R: F3.panel_h_expr(axs, Remap(R, {"h": "g"}), parts=("operon",)),
+             "h": lambda ax, R: F3.panel_i([ax], Remap(R, {"i": "h"}), parts=("spec",))}
     return H, L, letters, funcs
 
 
@@ -55,11 +55,11 @@ def strip_nulls(ax, R):
     """One-line pointer to the null screens in Extended Data (no numbers here; they are in the ED figure ED_NUM['nulls'])."""
     blank_ax(ax)
     wmm = ax.get_position().width * fig_mm(ax)[0]
-    ax.text(0.0, 0.5, wrap_mm(f"No other candidate (Fig. S{ED_NUM['nulls']}): no other clade-specific gain shared across the losses, no shared "
+    ax.text(0.0, 0.5, wrap_mm(f"No other candidate (Fig. S3): no other clade-specific gain shared across the losses, no shared "
             "enabler, no core gene faster on every loss stem, no amidation-enzyme moonlighting signal, no hidden Gat/GlnRS/YqeY-like coding sequence or "
             "fold, and no predicted candidate–GluRS or candidate–tRNA interface (ESMFold2 + ipSAE scores at decoy level).", wmm, FS_SMALL),
             transform=ax.transAxes, fontsize=FS_SMALL, color=INK, va="center", ha="left", linespacing=1.1)
-    R.src("strip", "(text)", f"pointer to Fig. S{ED_NUM['nulls']} (six null screens + interaction screen)", S + ":strip_nulls")
+    R.src("strip", "(text)", f"pointer to Fig. S3 (six null screens + interaction screen)", S + ":strip_nulls")
 
 
 def _clade_calls():
@@ -116,7 +116,7 @@ def _placeholder_b(ax, why):
                 "genomics_tables/genomewide_sign_test.tsv + data/genomics/scan/genomewide_sign_test.tsv")
 
 
-def panel_b(ax, R, leg_ncol=4):
+def panel_b(ax, R, leg_ncol=4, show_clustered=False):
     """the genome-wide scan, re-run over the audited reliable clades (src/prep_scan_audit.py: the families and
     procedure; the raw-flag run is first reproduced exactly)."""
     SA = D.PATHS["scan_audit"]
@@ -172,7 +172,8 @@ def panel_b(ax, R, leg_ncol=4):
             else:
                 ax.text(r.net + 0.8, r.ml, lab, fontsize=FS_TINY, va="center", color=INK)
     cu = ct[ct.scope == "all clades"].set_index("set")
-    for lab, col, txt, sz in (("MetRS-L (label)", MV, "MetRS-L", 18), ("GatC", ROUTE_GENE, "GatC", 10), ("AsnA", INK, "AsnA", 10)):
+    for lab, col, txt, sz in (("MetRS-L (label)", MV, "MetRS-L, merged" if show_clustered else "MetRS-L", 18), ("GatC", ROUTE_GENE, "GatC", 10),
+                              ("AsnA", INK, "AsnA", 10)):
         r = cu.loc[lab]
         ax.scatter([r.n10 - r.n01], [-np.log10(r.p)], s=sz, c=col, lw=0.3, edgecolors="white", zorder=5)
         right = (r.n10 >= r.n01) and (r.n10 - r.n01) < 20
@@ -180,7 +181,7 @@ def panel_b(ax, R, leg_ncol=4):
             ax.annotate(txt, xy=(r.n10 - r.n01, -np.log10(r.p)), xytext=(r.n10 - r.n01 - 6.0, -np.log10(r.p) - 1.6),
                         fontsize=FS_TINY, va="center", ha="center", color=INK, arrowprops=dict(arrowstyle="-", color=INK2, lw=0.4, shrinkA=0, shrinkB=2))
             continue
-        ax.text(r.n10 - r.n01 + (1.0 if right else -1.0), -np.log10(r.p) + (0.55 if txt == "MetRS-L" else 0.0),
+        ax.text(r.n10 - r.n01 + (1.0 if right else -1.0), -np.log10(r.p) + (0.55 if txt.startswith("MetRS-L") else 0.0),
                 txt, fontsize=FS_TINY, va="center", ha="left" if right else "right", color=INK)
     gained = t[t.net > 0].sort_values("p_t50")
     best_other = gained[~gained.fam.isin(mfam)].iloc[0]
@@ -266,6 +267,15 @@ def panel_b(ax, R, leg_ncol=4):
             "(analysis notes)", "analysis notes", f"{int(mu.n10)}:{int(mu.n01)} p={mu.p:.2g}; non-MetRS-L with p<=: {n_better}",
             int(mu.n10) == 29 and int(mu.n01) == 0 and n_better == 0)
     ax.axvline(0, color=AXIS, lw=0.5, zorder=0)
+    if show_clustered:       # 2026-12-21 (external review): the clustered MetRS-L families as drawn points, joined to the merged union
+        mx_, my_ = float(mu.n10 - mu.n01), float(-np.log10(mu.p))
+        for f_, rk_ in sorted(sub_rank.items(), key=lambda x: x[1]):
+            r_ = t[t.fam == f_].iloc[0]
+            ax.plot([r_.net, mx_], [r_.ml, my_], color=INK2, lw=0.5, ls=(0, (1.5, 1.2)), zorder=4)
+            ax.scatter([r_.net], [r_.ml], s=14, c=METRSL_MID, lw=0.4, edgecolors="white", zorder=6)
+            lab_ = "KASSS-type" if f_ == big30 else "KMSKS-type"
+            ax.text(r_.net + 1.0, r_.ml + 0.05, lab_, fontsize=FS_TINY, va="center", ha="left", color=INK, zorder=7,
+                    bbox=dict(boxstyle="square,pad=0.08", fc="white", ec="none"))
     wmm, hmm_ = ax_mm(ax)
     ax.set_xlabel("Loss clades gained − lost", fontsize=FS_SMALL)
     ax.set_ylabel("−log$_{10}$ p (sign test)")
@@ -275,7 +285,11 @@ def panel_b(ax, R, leg_ncol=4):
     ax.text(-39, 0.4, "← Lost with the route", fontsize=FS_TINY, color=INK, ha="left", va="bottom")
     hs = [Line2D([0], [0], marker="o", ls="", ms=3.2, mfc=MV, mec="none"), Line2D([0], [0], marker="o", ls="", ms=2.6, mfc=ROUTE_GENE, mec="none"),
           Line2D([0], [0], marker="o", ls="", ms=2.6, mfc=INK, mec="none"), Line2D([0], [0], marker="o", ls="", ms=1.6, mfc=MID2, mec="none")]
-    ax.legend(hs, ["MetRS-L", "Route genes", "AsnA (gain control)", "Other families"], loc="upper left", fontsize=FS_TINY,
+    labs_ = ["MetRS-L", "Route genes", "AsnA (gain control)", "Other families"]
+    if show_clustered:
+        hs.insert(1, Line2D([0], [0], marker="o", ls="", ms=2.8, mfc=METRSL_MID, mec="none"))
+        labs_ = ["MetRS-L, merged", "MetRS-L families, as clustered"] + labs_[1:]
+    ax.legend(hs, labs_, loc="upper left", fontsize=FS_TINY,
               bbox_to_anchor=(-9.0 / wmm, -9.6 / hmm_), ncol=leg_ncol, labelspacing=0.2, columnspacing=0.9, borderaxespad=0.0,
               handletextpad=0.3)
 
@@ -400,7 +414,7 @@ def panel_d(ax, R):
     R.check("d", "MetRS-L in 37/37 cultured census route-less isolates; with the study set 61/61 cultured genomes = 54/54 strains (audit)",
             "analysis notes", f"{ca}/{cb}; {uni['genomes'][0]}/{uni['genomes'][1]} genomes; {uni['strains'][0]}/{uni['strains'][1]} strains",
             (ca, cb) == (37, 37) and uni["genomes"] == [61, 61] and uni["strains"] == [54, 54])
-    # families shown : >= MIN_RL route-less HQ species AND more route-less species than expected if route loss were an
+    # families shown: >= MIN_RL route-less HQ species AND more route-less species than expected if route loss were an
     # artefact of MAG incompleteness (incompleteness.py; per-family comparison in Extended Data Fig. 2G); most route-less first
     MIN_RL = INC.FIG2D_MIN_RL
     nrl = hq[hq.rl].groupby("family").size()
@@ -1092,12 +1106,12 @@ def _g5(ax, R):
     Gat/GlnRS-specific model hit (route-less, sister) and the positive controls recovered by their own family model (>= 25 bits): the
     hidden GatA/GatB/GatC/GlnRS genes, the hidden GluRS genes and the in-frame lesion fragments (premature stop or 1-nt deletion)."""
     sm = json.load(open(D.PATHS["orf_summary"])); ct = pd.read_csv(D.PATHS["orf_controls"], sep="\t").set_index("set")
-    co = pd.read_csv(os.path.join(os.path.dirname(D.PATHS["orf_controls"]), "s4e_controls_orfs.tsv"), sep="\t")
+    co = pd.read_csv(os.path.join(os.path.dirname(D.PATHS["orf_controls"]), "s3e_controls_orfs.tsv"), sep="\t")
     orfs = pd.read_csv(os.path.join(os.path.dirname(D.PATHS["orf_hmm"]), "orfs.tsv"), sep="\t", usecols=["role", "set", "seq_md5"])
     hm = pd.read_csv(D.PATHS["orf_hmm"], sep="\t")
     for f_, w_ in ((D.PATHS["orf_summary"], "n_orfs_discovery, n_routeless, n_sister, gatgln_ge20 (cross-check)"),
                    (D.PATHS["orf_controls"], "hidden-gene controls: n, recovered (own-family model >= 25 bits)"),
-                   (os.path.join(os.path.dirname(D.PATHS["orf_controls"]), "s4e_controls_orfs.tsv"), "lesion fragments: in_frame, recovered"),
+                   (os.path.join(os.path.dirname(D.PATHS["orf_controls"]), "s3e_controls_orfs.tsv"), "lesion fragments: in_frame, recovered"),
                    (os.path.join(os.path.dirname(D.PATHS["orf_hmm"]), "orfs.tsv"), "discovery ORFs (set D_*) by role, seq_md5"),
                    (D.PATHS["orf_hmm"], "route-model hits (E <= 10) per unique ORF protein (target = seq_md5); Gat/GlnRS-specific = mkey in ORF_GATGLN")):
         R.src("g", f_, w_, S + ":_g5")
@@ -1105,9 +1119,9 @@ def _g5(ax, R):
     gg = set(hm[hm.mkey.isin(ORF_GATGLN)].target)
     by = {r_: [int((disc[disc.role == r_].seq_md5.isin(gg)).sum()), int((disc.role == r_).sum())] for r_ in ("routeless", "sister")}
     if [by["routeless"][1], by["sister"][1]] != [sm["n_routeless"], sm["n_sister"]] or sum(v[1] for v in by.values()) != sm["n_orfs_discovery"]:
-        raise ValueError(f"S4E: discovery ORF counts {by} disagree with s4e_summary.json")
+        raise ValueError(f"S3E: discovery ORF counts {by} disagree with s3e_summary.json")
     if sum(v[0] for v in by.values()) != 0 or sm["gatgln_ge20"] != 0:
-        raise ValueError(f"S4E: discovery ORFs with a Gat/GlnRS model hit {by}; the panel and legend state none")
+        raise ValueError(f"S3E: discovery ORFs with a Gat/GlnRS model hit {by}; the panel and legend state none")
     hid = [int(ct.loc[f"H_{g_}", "recovered"]) for g_ in ("GatA", "GatB", "GatC", "GlnRS")], [int(ct.loc[f"H_{g_}", "n"]) for g_ in ("GatA", "GatB", "GatC", "GlnRS")]
     les = co[co.set.str.startswith("L_")]
     inf = les[les.in_frame == 1]; outf = les[les.in_frame != 1]
@@ -1155,7 +1169,7 @@ def _g6(ax, R):
         raise ValueError("a hidden route gene has no Gat/GlnRS fold hit or no member decoy maximum")
     pos = pos_all[pos_all.ratio.notna()]; pos_nohit = int(pos_all.ratio.isna().sum())     # lesion fragments without a fold hit: counted
     if pos_nohit != fn_["positive_no_gatgln_hit"] or len(pos_all) != fn_["n_positive"]:
-        raise ValueError(f"S4F: positives {len(pos_all)} ({pos_nohit} without a fold hit) disagree with s4f_numbers.json")
+        raise ValueError(f"S3F: positives {len(pos_all)} ({pos_nohit} without a fold hit) disagree with s3f_numbers.json")
     nohit = disc[disc.ratio.isna()]; hit = disc[disc.ratio.notna()]
     ab = hit[hit.gatgln_above_decoy_max.astype(str) == "True"]
     if not ((ab.ratio > 1).all() and int((hit.ratio > 1).sum()) == len(ab)):
@@ -1186,7 +1200,7 @@ def _g6(ax, R):
     mx = float(disc.gatgln_bits.max()); mn = float(pos.gatgln_bits.min())
     hpos = pos[pos.set.str.startswith("H_")]; lpos = pos_all[pos_all.set.str.startswith("L_")]
     if round(float(hit.ratio.max()), 3) != fn_["discovery_max_ratio"] or int(len(ab)) != fn_["discovery_above_decoy_max"]:
-        raise ValueError("S4F: discovery maximum ratio or the count above the decoy maximum disagrees with s4f_numbers.json")
+        raise ValueError("S3F: discovery maximum ratio or the count above the decoy maximum disagrees with s3f_numbers.json")
     R.num("g", "g6", dict(n_discovery=int(len(disc)), n_discovery_by_set={k.replace("D_", "").replace("routeless", "route-less"): int(v) for k, v in disc.set.value_counts().items()},
                           n_discovery_not_folded=int(fn_["n_discovery_not_folded_ambiguous"]),
                           n_no_hit=int(len(nohit)), n_positive=int(len(pos_all)), positive_no_gatgln_hit=pos_nohit,
@@ -1236,7 +1250,7 @@ def panel_h(ax, R):
     npos = sum("positive" in o_ for o_ in order)
     if any("positive" in o_ for o_ in order[npos:]):
         raise ValueError("ED4G: the positive controls must be the first rows (the gap follows them)")
-    ys = [i + (0.5 if i >= npos else 0.0) for i in range(len(order))]    # no separator rule : half a row of space
+    ys = [i + (0.5 if i >= npos else 0.0) for i in range(len(order))]    # no separator rule: half a row of space
     out = {}
     for i, c in enumerate(order):
         v = df[df.cat == c].ipsae.astype(float).values

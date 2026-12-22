@@ -608,6 +608,12 @@ def ceil_pp(frac, nd=2):
     return f"{math.ceil(round(100 * frac * 10 ** nd, 9)) / 10 ** nd:.{nd}f}"
 
 
+def r1(x, nd=1):
+    """Round half up for display (Decimal on the value's shortest repr): r1(94.55) = '94.6' (f'{94.55:.1f}' gives 94.5)."""
+    from decimal import Decimal, ROUND_HALF_UP
+    return str(Decimal(repr(float(x))).quantize(Decimal(1).scaleb(-nd), rounding=ROUND_HALF_UP))
+
+
 def fmt_int(n):
     return f"{int(n):,}"
 

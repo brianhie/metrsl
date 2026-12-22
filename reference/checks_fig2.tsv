@@ -15,20 +15,11 @@ fig2	d	MetRS-L in 37/37 cultured census route-less isolates; with the study set 
 fig2	d	families with >= 8 route-less HQ species and observed > expected: kept Ruminococcaceae, Bacteriovoracaceae, UBA1242, Atopobiaceae, Erysipelotrichaceae; dropped Lachnospiraceae, Oscillospiraceae, UBA660, Acutalibacteraceae, Muribaculaceae, CAG-272 (routeless_vs_incompleteness_summary.json)	data/analysis/routeless_vs_incompleteness_summary.json	kept Ruminococcaceae, Bacteriovoracaceae, UBA1242, Atopobiaceae, Erysipelotrichaceae; dropped Lachnospiraceae, Oscillospiraceae, UBA660, Acutalibacteraceae, Muribaculaceae, CAG-272; 0 differences from the reference TSV/JSON	True	
 fig2	d	per-family MetRS-L counts equal metrsl_gtdb_by_family.tsv	genomics_tables/metrsl_gtdb_by_family.tsv	5 families	True	
 fig2	d	Ruminococcaceae 88/97 vs 152/645; Erysipelotrichaceae 21/22 vs 0/233; Bacteriovoracaceae 66/71 vs 2/31 (draft text)	draft text	{'Ruminococcaceae': [88, 97, 152, 645], 'Erysipelotrichaceae': [21, 22, 0, 233], 'Bacteriovoracaceae': [66, 71, 2, 31]}	True	route-bearing denominators are HQ route-bearing members of the family
-fig2	e	per-family counts recomputed from the per-genome table equal the prep's families.tsv	src/prep_cor_tree.py	33 families, mismatches []	True	
-fig2	e	the MetRS-L families' MRCA is the order Coriobacteriales node (so the five are not one exclusive clade)	prep_cor_tree summary.json	MRCA 100:o__Coriobacteriales, exclusive False	True	
-fig2	e	MetRS-L in ~96-100% of route-bearing Atopobiaceae (draft text 'to verify'; 96% study set, 100% GTDB)	draft text	route-bearing HQ Atopobiaceae 111/115 = 0.965	True	
+fig2	e	59/69 vs 6/129 species (Fisher p = 1.2e-32); genome level 128/165 vs 8/304 (p = 9.5e-70) (analysis notes; draft text)	analysis notes; draft text	59/69 vs 6/129 p=1.2e-32; genomes p=9.5e-70	True	
+fig2	e	GCF_002464935.1 (Ca. Enterovibrio escacola) is the only 'isolate'-flagged route-less genome without MetRS-L, and it is uncultured (isolate audit)	analysis notes	flagged ['GCF_002464935.1']; uncultured ['GCF_002464935.1']	True	
 fig2	f	f__UBA1242: tree tips = the family's HQ species representatives in the census	census	[291, 291]	True	
 fig2	f	f__UBA1242: MetRS-L track = per-genome MetRS-L calls (Fig 2D table)	metrsl_per_genome	114	True	
 fig2	f	reliable clades by MetRS-L pattern = panel c (pp, pm, mm; mp = 0)	fig2._clade_calls (panel c)	[27, 29, 3]	True	
-fig2	g	draft text: rho 0.80 without gltX (98.8th percentile of expressed genes); partial rho given gltX 0.56 (94th); leave-one-out 0.63-0.85	draft text	0.799 (98.8th); partial 0.562 (94.4th); LOO 0.63-0.85	True	
-fig2	h	tRNA-synt_1c carrier fractions equal neighbourhood_by_domain.tsv	neighbourhood_by_domain.tsv	104/343 vs 20/400	True	
-fig2	h	Queuosine_synth carrier fractions equal neighbourhood_by_domain.tsv	neighbourhood_by_domain.tsv	47/343 vs 137/400	True	
-fig2	h	QueH carrier fractions equal neighbourhood_by_domain.tsv	neighbourhood_by_domain.tsv	42/343 vs 183/400	True	
-fig2	h	Acetyltransf_1 carrier fractions equal neighbourhood_by_domain.tsv	neighbourhood_by_domain.tsv	16/343 vs 43/400	True	
-fig2	h	Cupin_2 carrier fractions equal neighbourhood_by_domain.tsv	neighbourhood_by_domain.tsv	6/343 vs 1/400	True	
-fig2	h	no cupin fusion in 743 carriers (analysis notes; draft text)	draft text	fusion 0/743	True	
-fig2	h	canonical MetRS co-present in 98.7% (1,948/1,973) of HQ carriers (analysis notes; draft text)	draft text	TIGR00398>=TC: 1935/1973 = 0.981; per-genome n_metrs (score_M>=400): 1830/1973 = 0.928	False	the definition is not recorded; the value depends on the canonical-MetRS threshold
-fig2	i	221 of 3,063 MetRS-L genes have a T-box; 9 in route-less genomes	analysis notes	221/3063; route-less 9	True	
-fig2	i	no AUG anywhere in MetRS-L T-boxes	analysis notes	Met_frame_any sum = 0	True	
-fig2	i	specifier calibration 0.909; Gln class n = 1	analysis notes	0.9093; Q n=1	True	
+fig2	h	221 of 3,063 MetRS-L genes have a T-box; 9 in route-less genomes	analysis notes	221/3063; route-less 9	True	
+fig2	h	no AUG anywhere in MetRS-L T-boxes	analysis notes	Met_frame_any sum = 0	True	
+fig2	h	specifier calibration 0.909; Gln class n = 1	analysis notes	0.9093; Q n=1	True	

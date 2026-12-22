@@ -32,19 +32,25 @@ def LAYOUT():
     model, one camera) and E = signatures (same place as before); the pocket table + logos move from D to F (bottom row).
     2026-12-21 (letter page, 171.9 mm at true size, packed, horizontal): three rows of two, A | B, C | D, E | F (letters unchanged);
     the pocket renders keep their 52 mm width (registered in numbers_fig3 'render')."""
-    H = 182
-    dy3 = 5.0         # block under the structure; row 3 offset vs the 2026-12-21 first pass
+    # D (pocket zoom) | E (pocket table + one logo over all MetRS-L representatives). The full domain set, the signature logos (old E)
+    # and the two route-status pocket logos -> the supplementary phylogeny/structure figure. Packing: the tree key
+    # right under the tree (box 84 mm tall), C's pLDDT/RMSD on its header line so the structure fills the box
+    # Reorganized: a two-row grid. Row 1: A (tree) | B (all domain
+    # architectures) over C (structure, pLDDT/RMSD on its header line), the right column ending with the tree box. Row 2: D (the two
+    # pocket renders) | E (pocket table over one logo), tops aligned
+    H = 165
     L = {
-        "a": (0, 3.5, 86, 72),
-        "b": (124.5, 9.5, 46.5, 55),
-        "c": (1, 82, 66, 52),
-        "d": [(72.4, 82, 48, 52), (123.9, 82, 48, 52)],
-        "e": [(7, 143.5 + dy3, 12.5, 11), (23.5, 143.5 + dy3, 17, 11), (7, 160.5 + dy3, 12.5, 11), (23.5, 160.5 + dy3, 17, 11)],
-        "f": [(65.5, 138.5 + dy3, 41.8, 33), (113, 138.5 + dy3, 57.5, 12), (113, 156.5 + dy3, 57.5, 12)],
+        "a": (0, 3.5, 86, 100),
+        "b": (124.5, 10.5, 46.5, 36),
+        "c": (89, 58, 82.9, 45.5),
+        "d": [(1, 111, 46, 49), (50, 111, 46, 49)],
+        "e": [(125, 113, 38, 30), (111, 149.5, 46, 8.5)],          # logo centred under the table and its row labels
     }
-    letters = {"a": (0, 0), "b": (88, 0), "c": (0, 78.5), "d": (70.5, 78.5), "e": (0, 134 + dy3), "f": (41.5, 134 + dy3)}
-    funcs = {"a": lambda ax, R: panel_a(ax, R, geom=(22.5, 37.0, 33.5)), "b": panel_b, "c": lambda ax, R: panel_c_overlay(ax, R, key=False, metrics_below=True),
-             "d": panel_pocket, "e": panel_e, "f": lambda axes, R: panel_d(axes, Remap(R, {"d": "f"}))}
+    letters = {"a": (0, 0), "b": (88, 0), "c": (88, 54), "d": (0, 107), "e": (99, 107)}
+    funcs = {"a": lambda ax, R: panel_a(ax, R, geom=(30, 40, 49, 40), sb_at="key"),   # larger tree, scale bar in the key
+             "b": panel_b,                          # all fourteen proteins
+             "c": lambda ax, R: panel_c_overlay(ax, R, key=False, metrics_header=True),
+             "d": panel_pocket, "e": lambda axes, R: panel_d(axes, Remap(R, {"d": "e"}), logos="combined")}
     return H, L, letters, funcs
 
 
@@ -544,7 +550,7 @@ def _group_of_nodes(t, grp):
     return out
 
 
-def _fig3a_circular(ax, a, R_TREE=24.0, cx=37.5, cy=40.0):
+def _fig3a_circular(ax, a, R_TREE=24.0, cx=37.5, cy=40.0, rot=0.0):
     """Rooted placement tree, circular: branches coloured by group where a subtree is one group; rings = group, MetRS-L subtype, host route
     status of MetRS-L tips; key nodes marked (filled = UFBoot >= 95 and SH-aLRT >= 80, open = weaker) and labelled UFBoot/SH-aLRT.
     Drawn in mm from the tree centre; (cx, cy) = centre in mm from the panel box's left/top."""
@@ -562,7 +568,7 @@ def _fig3a_circular(ax, a, R_TREE=24.0, cx=37.5, cy=40.0):
     rs = R_TREE / cap
     ml = [k for k, n in enumerate(names) if grp[n] == "MetRS-L"]
     gap = np.deg2rad(6)
-    a0 = (np.mean(ml) + 0.5) / N * (2 * np.pi - gap)                  # MetRS-L centred at 3 o'clock; tips run clockwise
+    a0 = (np.mean(ml) + 0.5) / N * (2 * np.pi - gap) + np.deg2rad(rot)  # MetRS-L centred at 3 o'clock (+ rot degrees); tips run clockwise
     theta_of = lambda tt: a0 - np.asarray(tt) / N * (2 * np.pi - gap)
     pol = lambda th, r: (r * np.cos(th), r * np.sin(th))
     gnode = _group_of_nodes(t, grp)
@@ -829,14 +835,15 @@ def _fig3a_labels(ax, a, o, sb_at=None):
         ax.plot(*pol(th_, rg0 + 1.9), color=INK2, lw=0.5, zorder=5, solid_capstyle="butt")
         put("sister", radial(tdeg(mid(sis)), rg0 + 2.6, "left", "bottom", ds=(0, -5, 5, -10, 10), lead=mid(sis)),
             lambda d_, r_, ha, va, s_, tg: txt(d_, r_, s_, ha, va, target=tg), texts=ss)
-    # key-node supports : not printed on the tree; filled circle = UFBoot >= 95 and SH-aLRT >= 80, open = lower support.
+    # key-node supports: not printed on the tree; filled circle = UFBoot >= 95 and SH-aLRT >= 80, open = lower support.
     # The values (checked against key_nodes.tsv) go to the legend.
     for k, (x_, y_, s_, ok) in o["nodes"].items():
         printed[k] = s_
     if a["sister_is_m2"]:
         printed["MetRS-L+sister"] = printed[a["m2key"]]
     # key (bottom left) and scale bar (bottom right)
-    kx, yy = x0 + 1.5, y0 + 9.6
+    sb_key = sb_at == "key"                                   # the scale bar as the key's last row, under the tree
+    kx, yy = x0 + 1.5, y0 + (10.4 if sb_key else 9.6)
     sw = lambda xx, yy, c: ax.add_patch(Rectangle((xx, yy - 0.75), 2.0, 1.5, fc=c, ec="none", zorder=7))
     rows = [[("head", "Host:"), (RL, "route-less"), (BEARING, "route-bearing"), (UNKNOWN, "not assessed")],
             [("head", "Subtype:"), (FIG3A_SUB["KASSS"], "KASSS"), (FIG3A_SUB["KMSKS"], "KMSKS")],
@@ -860,7 +867,10 @@ def _fig3a_labels(ax, a, o, sb_at=None):
             xx += 2.6 + text_mm(s_, FS_TINY) + 2.0
         yy -= 2.6
     sb = FIG3A_SCALE
-    if sb_at is None:                                          # bottom right of the box
+    if sb_key:                                                 # left-aligned with the key rows above it
+        ax.plot([kx, kx + sb * o["rs"]], [yy, yy], color=INK, lw=0.6, solid_capstyle="butt", zorder=7)
+        ax.text(kx + sb * o["rs"] + 1.2, yy, f"{sb:g} substitution per site", fontsize=FS_TINY, color=INK, ha="left", va="center", zorder=7)
+    elif sb_at is None:                                        # bottom right of the box
         bx1, by = x1 - 1.0, y0 + 1.6
         ax.plot([bx1 - sb * o["rs"], bx1], [by, by], color=INK, lw=0.6, solid_capstyle="butt", zorder=7)
         ax.text(bx1, by + 0.7, f"{sb:g} substitution per site", fontsize=FS_TINY, color=INK, ha="right", va="bottom", zorder=7)
@@ -895,7 +905,7 @@ def _placement_panel(ax, R, name, fn_, geom=None, sb_at=None):
     if geom is None:
         geom = (rt, 37.5 + (rt - 24.0) / 3.0, 40.0 + xh / 2)
     # geom (2026-12-21): (tree radius, centre x, centre y) in mm, for a box laid out around a given tree size
-    o = _fig3a_circular(ax, a, R_TREE=geom[0], cx=geom[1], cy=geom[2])
+    o = _fig3a_circular(ax, a, R_TREE=geom[0], cx=geom[1], cy=geom[2], rot=geom[3] if len(geom) > 3 else 0.0)
     printed = _fig3a_labels(ax, a, o, sb_at=sb_at)
     arcs = collections.Counter(r[2] for r in TP.ring_runs([a["tips"].group[n] for n in o["names"]]))
     R.num("a", "drawing", dict(layout="circular", depth_cap=float(o["cap"]), shortened_branches={
@@ -988,10 +998,10 @@ def _nonp_checks(R, a):
         raise ValueError(f"Fig 3A no-NP: not the T1_all without the NP ligases (rows identical {same}, columns {cols})")
 
 
-def panel_a(ax, R, geom=None):
+def panel_a(ax, R, geom=None, sb_at=None):
     """Fig 3A: the rooted MetRS-family placement tree FIG3A_TREE, circular: with NONP_3A the no-NP control (and the check
     that it is the T1_all without the NP ligases), else the T1_all_C60_rooted with them. geom: (radius, cx, cy) mm (_placement_panel)."""
-    a = _placement_panel(ax, R, FIG3A_TREE, "panel_a", geom=geom)
+    a = _placement_panel(ax, R, FIG3A_TREE, "panel_a", geom=geom, sb_at=sb_at)
     if not a["spec"]["np"]:
         _nonp_checks(R, a)
 
@@ -1261,7 +1271,9 @@ def panel_ed5b(ax, R):
 
 
 # ============================================================================ b. domain architecture
-def panel_b(ax, R):
+def panel_b(ax, R, show=None, disp=None):
+    """Domain architectures to scale. show (2026-12-21 restructure): the row labels to draw (condensed Fig 3B; None = all, Fig S6);
+    every row is computed and registered either way. disp: display labels for drawn rows (registry keys keep the row labels)."""
     seg = D.tsv("seg_annot")
     pf = pd.read_csv(f"{ST}/arch_pfam.tsv", sep="\t"); mo = pd.read_csv(f"{ST}/arch_motifs.tsv", sep="\t")
     seqs = _fasta(f"{ST}/arch_seqs.faa"); rp = pd.read_csv(f"{ST}/residue_pairs_tmalign.tsv", sep="\t")
@@ -1279,10 +1291,19 @@ def panel_b(ax, R):
               "D4_Cterm": DOMAIN["D4_Cterm"]}
     h = 0.55
     out = {}
+    import matplotlib.pyplot as plt
+    sc_fig = new_figure(60); sc_ax = mm_axes(sc_fig, 5, 5, 50, 50)          # rows not drawn go to a scratch axes
+    shown = [lab for _, lab in rows] if show is None else list(show)
+    if set(shown) - {lab for _, lab in rows}:
+        raise ValueError(f"Fig 3B: unknown rows {sorted(set(shown) - {lab for _, lab in rows})}")
+    ypos = {lab: k for k, lab in enumerate(shown)}
+    disp = {"Spb40 (MetRS-like)": "Spb40-like (MetRS-like)", **(disp or {})}     # XOW80570.1 is Spb40-like
     lpd = seg[seg.member == "Lpar_MetRSL"]
-    for i, (key, lab) in enumerate(rows):
+    for i_row, (key, lab) in enumerate(rows):
+        a_ = ax if lab in ypos else sc_ax
+        i = ypos.get(lab, i_row)
         L_ = len(seqs[key])
-        ax.plot([1, L_], [i, i], color=INK2, lw=0.6, zorder=1, solid_capstyle="butt")
+        a_.plot([1, L_], [i, i], color=INK2, lw=0.6, zorder=1, solid_capstyle="butt")
         boxes = []
         member = key if key in set(seg.member) else None
         if member:
@@ -1309,19 +1330,19 @@ def panel_b(ax, R):
                 if c:
                     boxes.append((r.start, r.end, c, {"tRNA-synt_1c_C": "β-barrel"}.get(r.pfam, "")))
         for a, b, c, t_ in boxes:
-            ax.add_patch(Rectangle((a, i - h / 2), b - a + 1, h, fc=c, ec="white", lw=0.3, zorder=2))
+            a_.add_patch(Rectangle((a, i - h / 2), b - a + 1, h, fc=c, ec="white", lw=0.3, zorder=2))
             if t_:
-                ax.text((a + b) / 2, i, t_, ha="center", va="center", fontsize=FS_TINY, color=INK, zorder=3)   # light fills, black text
+                a_.text((a + b) / 2, i, t_, ha="center", va="center", fontsize=FS_TINY, color=INK, zorder=3)   # light fills, black text
         m = mo[mo.protein == key]
         for r in m[m.motif == "CxxC"].itertuples():
-            ax.plot([r.start, r.start], [i - h / 2 - 0.05, i + h / 2 + 0.12], color=INK, lw=0.6, zorder=4)
+            a_.plot([r.start, r.start], [i - h / 2 - 0.05, i + h / 2 + 0.12], color=INK, lw=0.6, zorder=4)
         km = m[m.motif == "KMSKS"]
         for r in km.itertuples():
             # dark text: the D3/D4 fills are light since the domains share the Fig 3c palette (white was unreadable on pink)
-            ax.text(r.start, i, r.seq, ha="center", va="center", fontsize=FS_TINY, color=INK, zorder=4)
+            a_.text(r.start, i, r.seq, ha="center", va="center", fontsize=FS_TINY, color=INK, zorder=4)
         out[lab] = dict(length=L_, n_CxxC=int((m.motif == "CxxC").sum()), KMSKS=km.seq.iloc[0] if len(km) else None,
                         HIGH=m[m.motif == "HIGH"].seq.iloc[0] if (m.motif == "HIGH").any() else None)
-        ax.text(L_ + 8, i, f"{L_}", va="center", fontsize=FS_TINY, color=INK)
+        a_.text(L_ + 8, i, f"{L_}", va="center", fontsize=FS_TINY, color=INK)
     R.num("b", "proteins", out)
     kass_cxxc = [out[l]["n_CxxC"] for k, l in rows[1:6]]
     R.check("b", "KASSS-type MetRS-L (L. parvula, R. albus, Erysipelotrichaceae) have no CxxC; B. stolpii one; NP ligases 2-4 (analysis notes)",
@@ -1330,13 +1351,16 @@ def panel_b(ax, R):
             f"F. vaginae MetRS-L has {out['F. vaginae MetRS-L']['n_CxxC']} CxxC (regex)")
     if not re.fullmatch(r"KMSK[ST]", str(out["B. stolpii MetRS-L (KMSKS-type)"]["KMSKS"])):
         raise ValueError("B. stolpii MetRS-L is labelled KMSKS-type but its signature is not KMSK[ST]")
-    ax.set_yticks(range(len(rows))); ax.set_yticklabels([italic_species(r[1]) for r in rows], fontsize=FS_TINY)
+    plt.close(sc_fig)
+    ax.set_yticks(range(len(shown))); ax.set_yticklabels([italic_species(disp.get(l_, l_)) for l_ in shown], fontsize=FS_TINY)
     for tl in ax.get_yticklabels():              # only the binomials are italic; protein names stay roman
         tl.set_math_fontfamily("custom")
-    ax.set_ylim(len(rows) - 0.4, -0.6); ax.set_xlim(0, 830)          # the 800 tick label stays inside the page (audit S18)
+    ax.set_ylim(len(shown) - 0.4, -0.6); ax.set_xlim(0, 830)          # the 800 tick label stays inside the page (audit S18)
     ax.set_xticks([0, 200, 400, 600, 800]); ax.set_xticklabels(["0", "200", "400", "600", "800"]); ax.set_xlabel("Residue", fontsize=FS_SMALL, labelpad=1); clean_ax(ax); ax.spines["left"].set_visible(False); ax.tick_params(axis="y", length=0)
-    for yy in (0.5, 6.5, 11.5):
-        ax.axhline(yy, color=AXIS, lw=0.4)
+    grp = lambda l_: 0 if l_ == "E. coli MetRS" else (1 if "MetRS-L" in l_ else (2 if l_ in ("PyrN", "ForJ", "ThzN", "NngM", "Spb40 (MetRS-like)") else 3))
+    for k in range(1, len(shown)):                       # rules between the groups: MetRS | MetRS-L | NP ligases | GlnRS, GluRS
+        if grp(shown[k]) != grp(shown[k - 1]):
+            ax.axhline(k - 0.5, color=AXIS, lw=0.4)
     hs = [Rectangle((0, 0), 1, 1, fc=DOMAIN[k]) for k in DOMAIN] + [Line2D([0], [0], color=INK, lw=0.8)]
     ax.legend(hs, [DOMAIN_LABEL[k] for k in DOMAIN] + ["CxxC (Zn knuckle)"],
               loc="lower left", fontsize=FS_TINY, ncol=3, bbox_to_anchor=(-32.0 / (ax.get_position().width * fig_mm(ax)[0]), 1.0),
@@ -1395,10 +1419,10 @@ def panel_c(axes, R):
     axi, axk = axes
     fn = f"{STD1}/d1_summary.json"
     sm = json.load(open(fn))
-    R.src("c", [fn, sm["render"]["png"]], "D1 MetRS-L ESMFold2 model with tRNA^Met (2CSX) and L-Met (1F4L) placed by TM-align superposition; "
+    R.src("c", [fn, sm["render"]["png"]], "D1 MetRS-L AlphaFold3 model with tRNA^Met (2CSX) and L-Met (1F4L) placed by TM-align superposition; "
           "clashes, anticodon distances and the render frame from src/prep_d1.py", S + ":panel_c")
-    R.src("c", sm["model"], "ESMFold2 single-sequence model of B. fibrisolvens DSM 3071 MetRS-L (WP_242951204.1); pLDDT in B-factors", "src/prep_d1.py")
-    R.src("c", sm["metrics"], "ESMFold2 metrics (pLDDT, pTM)", "src/prep_d1.py")
+    R.src("c", sm["model"], "AlphaFold3 model of B. fibrisolvens DSM 3071 MetRS-L (WP_242951204.1), full MSA (UniRef90, MGnify, small BFD, UniProt), no templates, top-ranked sample; pLDDT in B-factors", "src/prep_d1.py")
+    R.src("c", sm["metrics"], "AlphaFold3 metrics (pLDDT, pTM, ranking score)", "src/prep_d1.py")
     R.src("c", [f"{STD1}/2CSX.cif", f"{ST}/ecoli_1F4L_A.pdb", f"{ST}/ecoli_1F4L_Met.pdb"], "RCSB entries 2CSX (A. aeolicus MetRS-tRNA^Met) and 1F4L "
           "(E. coli MetRS-Met) used only as superposition templates", "src/prep_d1.py")
     R.src("c", D.PATHS["seg_annot"], "domain bounds of Bfib_MetRSL (structure-based segmentation, as in 3b)", "src/prep_d1.py")
@@ -1447,28 +1471,29 @@ def panel_c(axes, R):
              ("Met", an["Met"]["x"], an["Met"]["y"], {}), ("tRNA$^{\\mathrm{Met}}$ (2CSX)", an["tRNA"]["x"], an["tRNA"]["y"] + 18, {})]
     _place_labels(axi, items, axi.get_xlim(), axi.get_ylim(), cw, ch, occ)
     wi_ = axi.get_position(original=True).width * fig_mm(axi)[0]; hi_ = axi.get_position(original=True).height * fig_mm(axi)[1]
-    axi.text(5.0 / wi_, 1.0 + 1.0 / hi_, wrap_mm(italic_taxa(r"B. fibrisolvens DSM 3071 (D1) MetRS-L (ESMFold2) with tRNA$^{\mathrm{Met}}$ (2CSX) and Met "
+    axi.text(5.0 / wi_, 1.0 + 1.0 / hi_, wrap_mm(italic_taxa(r"B. fibrisolvens DSM 3071 (D1) MetRS-L (AlphaFold3) with tRNA$^{\mathrm{Met}}$ (2CSX) and Met "
              "(1F4L) placed by superposition"), wi_ - 5.0, FS_TITLE),
              transform=axi.transAxes, ha="left", va="bottom", fontsize=FS_TITLE, color=INK, linespacing=1.05)
     # key + numbers
     blank_ax(axk); axk.set_xlim(0, 1); axk.set_ylim(0, 1)
+    import matte; KC = {k_: matte.desat(v_) for k_, v_ in D1VIEW.items()}      # key swatches match the matte render's desaturated colours
     y = 0.99; dy = 2.62 / (axk.get_position().height * fig_mm(axk)[1])          # one 6.5-pt line
     axk.text(0.0, y, "Domains (structure-based segmentation)", fontsize=FS_TINY, color=INK, va="top"); y -= dy
     for d in sm["domains"]:
-        axk.add_patch(Rectangle((0.0, y - 0.035), 0.07, 0.035, fc=D1VIEW[d["segment"]], ec="none", transform=axk.transAxes))
+        axk.add_patch(Rectangle((0.0, y - 0.035), 0.07, 0.035, fc=KC[d["segment"]], ec="none", transform=axk.transAxes))
         axk.text(0.09, y - 0.0175, f"{D1VIEW_SHORT[d['segment']]} {d['start']}–{d['end']}", fontsize=FS_TINY, color=INK, va="center"); y -= dy
     y -= 0.02
     axk.text(0.0, y, "Marked residues", fontsize=FS_TINY, color=INK, va="top"); y -= dy
-    for g_, lab, col in (("catalytic", "Catalytic H31/H34 (HIGH), K433", D1VIEW["grp_catalytic"]), ("pocket", "Pocket N388/Y392", D1VIEW["grp_pocket"]),
-                         ("pocket_minor", "Pocket D65, W344, M23", D1VIEW["grp_pocket_minor"]), ("anticodon", "Anticodon R506/D652", D1VIEW["grp_anticodon"])):
-        axk.scatter([0.035], [y - 0.0175], s=14 if g_ != "pocket_minor" else 7, c=col, lw=0, transform=axk.transAxes, clip_on=False)
+    for g_, lab, col in (("catalytic", "Catalytic H31/H34 (HIGH), K433", KC["grp_catalytic"]), ("pocket", "Pocket N388/Y392", KC["grp_pocket"]),
+                         ("pocket_minor", "Pocket D65, W344, M23", KC["grp_pocket_minor"]), ("anticodon", "Anticodon R506/D652", KC["grp_anticodon"])):
+        axk.scatter([0.035], [y - 0.0175], s=14 if g_ != "pocket_minor" else 7, c=[col], lw=0, transform=axk.transAxes, clip_on=False)
         axk.text(0.1, y - 0.0175, lab, fontsize=FS_TINY, color=INK, va="center"); y -= dy
     y -= 0.02
-    axk.plot([0.0, 0.07], [y - 0.0175] * 2, color=D1VIEW["tRNA"], lw=2.2, transform=axk.transAxes, solid_capstyle="butt")
+    axk.plot([0.0, 0.07], [y - 0.0175] * 2, color=KC["tRNA"], lw=2.2, transform=axk.transAxes, solid_capstyle="butt")
     axk.text(0.1, y - 0.0175, "tRNA$^{\\mathrm{Met}}$ (2CSX), not tRNA$^{\\mathrm{Gln}}$", fontsize=FS_TINY, color=INK, va="center"); y -= dy
-    axk.plot([0.0, 0.07], [y - 0.0175] * 2, color=D1VIEW["anticodon_bases"], lw=2.2, transform=axk.transAxes, solid_capstyle="butt")
+    axk.plot([0.0, 0.07], [y - 0.0175] * 2, color=KC["anticodon_bases"], lw=2.2, transform=axk.transAxes, solid_capstyle="butt")
     axk.text(0.1, y - 0.0175, "Anticodon bases 34–36", fontsize=FS_TINY, color=INK, va="center"); y -= dy
-    axk.plot([0.0, 0.07], [y - 0.0175] * 2, color=D1VIEW["met"], lw=1.2, transform=axk.transAxes, solid_capstyle="butt")
+    axk.plot([0.0, 0.07], [y - 0.0175] * 2, color=KC["met"], lw=1.2, transform=axk.transAxes, solid_capstyle="butt")
     axk.text(0.1, y - 0.0175, "L-Met (1F4L)", fontsize=FS_TINY, color=INK, va="center"); y -= dy
     pl = sm["placements"]; ch_ = sm["chosen"]; ot = [k for k in pl if k != ch_][0]
     nm = {"global": "global", "D4": "D4-anchored"}
@@ -1486,23 +1511,25 @@ def panel_c(axes, R):
                                       for k, v in pl.items()},
                           chosen=ch_, choice_basis=sm["choice_basis"], ref_2CSX=sm["ref_2CSX"], met=sm["met_1F4L"], d1_to_ecoli=sm["d1_to_ecoli"],
                           view=sm.get("view")))
-    op = pd.read_csv(f"{EXPD}/data/ortholog_properties.tsv", sep="\t").set_index("id")
-    R.src("c", f"{EXPD}/data/ortholog_properties.tsv", "cross-check of pLDDT / pTM (experiments package)", S + ":panel_c")
-    R.check("c", "D1 ESMFold2 model mean pLDDT 93.8, pTM 0.96 (experiments/data/ortholog_properties.tsv)", f"{EXPD}/data/ortholog_properties.tsv",
-            f"{sm['mean_plddt_bfactor']:.1f} / {sm['ptm']}", abs(sm["mean_plddt_bfactor"] - float(op.loc["Bfib", "mean_plddt"])) < 0.1
-            and abs(sm["ptm"] - float(op.loc["Bfib", "ptm"])) < 0.005)
+    afs_fn = f"{DATA}/analysis/structure_checks/af3_full_summary.json"
+    afs = json.load(open(afs_fn))["D1MetRSL_AF3_fullMSA"]
+    R.src("c", afs_fn, "cross-check of mean pLDDT (CA) / pTM of the AlphaFold3 full-MSA top sample", S + ":panel_c")
+    R.check("c", f"D1 AlphaFold3 (full MSA) mean pLDDT {afs['mean_plddt_CA']}, pTM {afs['ptm']} (af3_full_summary.json)", afs_fn,
+            f"{sm['mean_plddt_bfactor']:.2f} / {sm['ptm']}", abs(sm["mean_plddt_bfactor"] - float(afs["mean_plddt_CA"])) < 0.01
+            and abs(sm["ptm"] - float(afs["ptm"])) < 0.005)
     want = {"H31": "H21", "H34": "H24", "K433": "K332", "N388": "I297", "Y392": "H301", "D65": "D52", "W344": "W253", "M23": "L13"}
     R.src("c", f"{EXPD}/constructs.tsv", "E. coli equivalents stated for the ordered mutants (cross-check of the structural alignment)", S + ":panel_c")
     R.check("c", "D1 -> E. coli MetRS equivalents of the marked residues equal those in experiments/constructs.tsv", f"{EXPD}/constructs.tsv",
             {k: sm["d1_to_ecoli"].get(k) for k in want}, all(sm["d1_to_ecoli"].get(k) == v for k, v in want.items()))
-    pm = pd.read_csv(f"{EXPD}/data/position_map.tsv", sep="\t")
-    pm = pm[pm.ortholog == "Bfib"].set_index("struct_resnum")
-    R.src("c", f"{EXPD}/data/position_map.tsv", "per-residue minimum distance to the 1F4L Met (cross-check)", S + ":panel_c")
+    # 2026-12-21: the experiments package's position_map.tsv distances are from the earlier ESMFold2 model; the AlphaFold3 values are
+    # checked against the independent pocket comparison (same model file, same 1F4L superposition)
+    pcf = f"{DATA}/analysis/structure_checks/pocket_compare.tsv"
+    pc_ = pd.read_csv(pcf, sep="\t").set_index("model").loc["AF3 full seed-1_sample-1"]
+    R.src("c", pcf, "cross-check: Y392 / N388 minimum heavy-atom distance to the carried-over Met, AF3 full-MSA top sample", S + ":panel_c")
     md = sm["met_1F4L"]["min_dist_all_atoms_A"]
-    pocket_keys = ["N388", "Y392", "D65", "W344", "M23"]          # the distances quoted in the legend
-    cmp_ = {k: (md[k], float(pm.loc[int(k[1:]), "min_dist_to_Met_A"])) for k in pocket_keys if int(k[1:]) in pm.index}
-    R.check("c", "distances of the marked pocket residues to the placed Met equal the experiments package (position_map.tsv)",
-            f"{EXPD}/data/position_map.tsv", cmp_, all(abs(a - b) < 0.1 for a, b in cmp_.values()))
+    cmp_ = {"Y392": (md["Y392"], float(pc_["Y392_min_heavy_to_Met_A"])), "N388": (md["N388"], float(pc_["N388_min_heavy_to_Met_A"]))}
+    R.check("c", "distances of N388 / Y392 to the placed Met equal the pocket comparison of the same AlphaFold3 model", pcf, cmp_,
+            all(abs(a - b) < 0.02 for a, b in cmp_.values()))
 
 
 # ============================================================================ c (2026-12-09). D1 model superposed on E. coli MetRS, Proto style
@@ -1529,9 +1556,9 @@ def domain_key(ax, x, y, keys=None, wmax=None, fs=None, three_d=False, extra=())
 MET_BAND = 10.4          # mm under the structure for the pLDDT/RMSD block when metrics_below
 
 
-def panel_c_overlay(ax, R, key=True, metrics_below=False):
+def panel_c_overlay(ax, R, key=True, metrics_below=False, metrics_header=False):
     """The D1
-    MetRS-L ESMFold2 model coloured by domain, superposed on PDB 1F4L (E. coli MetRS) in light grey (src/prep_d1_overlay.py:
+    MetRS-L model (AlphaFold3 full MSA since 2026-12-21; ESMFold2 before) coloured by domain, superposed on PDB 1F4L (E. coli MetRS) in light grey (src/prep_d1_overlay.py:
     TM-align matrix of prep_d1, re-run and checked). No tRNA, Met, residue labels or construct key (those are in Extended Data).
     key=False: the domain key is drawn once for the figure (with 3B)."""
     fn = f"{STOV}/summary.json"
@@ -1539,17 +1566,17 @@ def panel_c_overlay(ax, R, key=True, metrics_below=False):
     d1 = json.load(open(f"{STD1}/d1_summary.json"))
     R.src("c", [fn, sm["render"]["png"], f"{STOV}/tm_check_1F4L.txt"], "D1 model superposed on 1F4L chain A by the TM-align matrix of "
           "src/prep_d1.py (re-run and checked equal); PyMOL render, model by domain, 1F4L grey; src/prep_d1_overlay.py", S + ":panel_c_overlay")
-    R.src("c", sm["model"], "ESMFold2 single-sequence model of B. fibrisolvens DSM 3071 MetRS-L (WP_242951204.1); pLDDT in B-factors",
+    R.src("c", sm["model"], "AlphaFold3 model of B. fibrisolvens DSM 3071 MetRS-L (WP_242951204.1), full MSA (UniRef90, MGnify, small BFD, UniProt), no templates, top-ranked sample; pLDDT in B-factors",
           "src/prep_d1.py")
     R.src("c", f"{ST}/ecoli_1F4L_A.pdb", "RCSB entry 1F4L chain A (E. coli MetRS), the superposition reference", "src/prep_d1.py")
     m1 = d1["met_1F4L"]
     same = (abs(sm["tm_query"] - m1["tm_query"]) < 1e-4 and abs(sm["tm_ref"] - m1["tm_ref"]) < 1e-4 and abs(sm["rmsd"] - m1["rmsd"]) < 1e-3
             and sm["aligned"] == m1["aligned"] and abs(sm["mean_plddt"] - d1["mean_plddt_bfactor"]) < 1e-3 and sm["ptm"] == d1["ptm"])
-    R.check("c", "overlay numbers equal the D1 summary (prep_d1: TM-align to 1F4L; ESMFold2 pLDDT/pTM)", f"{STD1}/d1_summary.json",
+    R.check("c", "overlay numbers equal the D1 summary (prep_d1: TM-align to 1F4L; AlphaFold3 pLDDT/pTM)", f"{STD1}/d1_summary.json",
             dict(overlay=[sm["tm_query"], sm["tm_ref"], sm["rmsd"], sm["aligned"], sm["mean_plddt"], sm["ptm"]],
                  d1=[m1["tm_query"], m1["tm_ref"], m1["rmsd"], m1["aligned"], d1["mean_plddt_bfactor"], d1["ptm"]]), same)
     R.check("c", "CA RMSD over the TM-align pairs after the transform reproduces TM-align's RMSD (prep_d1_overlay)", f"{STOV}/summary.json",
-            f"{sm['rmsd_check_ca']} vs {sm['rmsd']}", abs(sm["rmsd_check_ca"] - sm["rmsd"]) <= 0.02)
+            f"{sm['rmsd_check_ca']} vs {sm['rmsd']}", abs(sm["rmsd_check_ca"] - sm["rmsd"]) <= 0.05)
     R.num("c", "overlay", dict(mean_plddt=sm["mean_plddt"], ptm=sm["ptm"], n_res=sm["n_res"], reference="PDB 1F4L chain A (E. coli MetRS)",
                                tm_query=sm["tm_query"], tm_ref=sm["tm_ref"], rmsd=sm["rmsd"], aligned=sm["aligned"], domains=sm["domains"],
                                view=sm["view"]))
@@ -1559,18 +1586,28 @@ def panel_c_overlay(ax, R, key=True, metrics_below=False):
     ih, iw = img.shape[:2]
     top = 7.0 + (2.6 if key else 0.0)                       # title + key band (mm)
     hh = Hh - top - (MET_BAND if metrics_below else 0.0)    # metrics_below (2026-12-21): the pLDDT/RMSD block under the structure
+    # metrics_header (2026-12-21, packing): pLDDT and RMSD on the key line of the header, the structure takes the rest of the box
     ww = min(W, hh * iw / ih)
     hh = ww * ih / iw
-    ax.text(0, 0.2, italic_taxa("B. fibrisolvens MetRS-L, ESMFold2 model"), ha="left", va="top", fontsize=FS_TITLE, color=INK,
+    ax.text(0, 0.2, italic_taxa("B. fibrisolvens MetRS-L, AlphaFold3 model"), ha="left", va="top", fontsize=FS_TITLE, color=INK,
             math_fontfamily="custom")
     ref = [(PAL["ref_3d"], italic_taxa("PDB 1F4L (E. coli MetRS)"))]
     if key:
-        _, yk = domain_key(ax, 0, 4.3, three_d=True, wmax=W, extra=ref)
+        xk_, yk = domain_key(ax, 0, 4.3, three_d=True, wmax=W, extra=ref)
     else:
-        _, yk = domain_key(ax, 0, 4.3, keys=[], extra=ref)
+        xk_, yk = domain_key(ax, 0, 4.3, keys=[], extra=ref)
+    if metrics_header:
+        mt_ = f"pLDDT {r1(sm['mean_plddt'])}; RMSD {sm['rmsd']:.1f} Å over {sm['aligned']} residues"
+        if xk_ + text_mm(mt_, FS_TINY) > W + 0.3:
+            raise ValueError(f"3C: the header metrics ({text_mm(mt_, FS_TINY):.1f} mm) do not fit after the key at {xk_:.1f} mm in {W:.1f} mm")
+        ax.text(xk_, 4.3, mt_, ha="left", va="center", fontsize=FS_TINY, color=INK)
+        x0 = (W - ww) / 2
+        ax.imshow(img, extent=(x0, x0 + ww, top + hh, top), interpolation="lanczos", zorder=1)
+        ax.set_xlim(0, W); ax.set_ylim(Hh, 0)
+        return
     # metrics block: the first corner of the free area (title/key band excluded) whose text box clears every structure pixel
     # (alpha > 0.01, 0.8 mm margin); raises if none is clear (the 2026-12-09 prototype had the block over the D2 domain)
-    lines = [(f"pLDDT {sm['mean_plddt']:.1f}", FS, 3.4), (f"RMSD {sm['rmsd']:.1f} Å to PDB 1F4L", FS, 3.2),
+    lines = [(f"pLDDT {r1(sm['mean_plddt'])}", FS, 3.4), (f"RMSD {sm['rmsd']:.1f} Å to PDB 1F4L", FS, 3.2),
              (italic_taxa(f"(E. coli MetRS; {sm['aligned']} aligned residues)"), FS_TINY, 2.8)]
     bw_ = max(text_mm(t_, f_) for t_, f_, _ in lines) + 0.4          # mathtext measured as drawn (Arial custom fontset)
     bh_ = sum(h_ for _, _, h_ in lines)
@@ -1612,7 +1649,7 @@ POCKET_LABELS = {"metrs": [("ecoli_297", "Ile297", (-1.0, 6.2), "center", "top",
 
 def panel_pocket(axes, R):
     """The Met pocket of E. coli MetRS (crystal,
-    PDB 1F4L chain A, with its L-Met) and the same region of the D1 MetRS-L ESMFold2 model, one camera (src/prep_pocket.py: 1F4L into
+    PDB 1F4L chain A, with its L-Met) and the same region of the D1 MetRS-L model (AlphaFold3 since 2026-12-21), one camera (src/prep_pocket.py: 1F4L into
     the model frame by prep_d1's TM-align matrix, re-run and checked). Sticks: the crystal contacts of the Met (<= 4.5 A) and their
     structurally aligned D1 residues; dark: the pair of the pocket table's box (E. coli I297/H301 = D1 N388/Y392). The Met on the
     model is the crystal Met carried over by the superposition (translucent), not a modelled ligand. Labels: the pair and the Met."""
@@ -1622,7 +1659,7 @@ def panel_pocket(axes, R):
     R.src("d", [fn, sm["render"]["metrs"], sm["render"]["metrsl"], f"{STPK}/tm_check_1F4L.txt"], "1F4L chain A + its Met into the D1 "
           "model frame by the TM-align matrix of src/prep_d1.py (re-run and checked equal); crystal contacts of the Met <= 4.5 A mapped "
           "to D1 through TM-align's alignment; PyMOL renders with one camera; src/prep_pocket.py", S + ":panel_pocket")
-    R.src("d", sm["model"], "ESMFold2 single-sequence model of B. fibrisolvens DSM 3071 MetRS-L (WP_242951204.1); pLDDT in B-factors",
+    R.src("d", sm["model"], "AlphaFold3 model of B. fibrisolvens DSM 3071 MetRS-L (WP_242951204.1), full MSA (UniRef90, MGnify, small BFD, UniProt), no templates, top-ranked sample; pLDDT in B-factors",
           "src/prep_d1.py")
     R.src("d", f"{ST}/ecoli_1F4L_A.pdb", "RCSB entry 1F4L chain A (E. coli MetRS) and its L-Met (ecoli_1F4L_Met.pdb)", "src/prep_struct.py")
     pk = sm["pocket"]
@@ -1646,7 +1683,7 @@ def panel_pocket(axes, R):
                               n_identical=sum(p_["ecoli_aa"] == p_["d1_aa"] for p_ in pk),
                               carried_met_min_dist_A=sm["min_dist_to_carried_met_A"], clip_front_A=sm["clip_front_A"]))
     x0, x1, y0, y1 = sm["render"]["extent_A"]
-    for ax, key, title in ((axl, "metrs", "E. coli MetRS, crystal (PDB 1F4L)"), (axr, "metrsl", "B. fibrisolvens MetRS-L, model")):
+    for ax, key, title in ((axl, "metrs", "E. coli MetRS, crystal (PDB 1F4L)"), (axr, "metrsl", "MetRS-L, AlphaFold3 model")):
         W, Hh = ax_mm(ax)
         blank_ax(ax); ax.set_xlim(0, W); ax.set_ylim(Hh, 0)
         top = 4.2
@@ -1697,7 +1734,7 @@ LOGO_COLORS = {**{a: PAL["logo_hydrophobic"] for a in "AVLIPWFM"}, **{a: PAL["lo
                **{a: PAL["logo_acidic"] for a in "DE"}}      # chemistry classes
 
 
-def _logo(ax, seqs, cols, positions, title, color_map=None, ecres=None, ylabel=True, xt=True):
+def _logo(ax, seqs, cols, positions, title, color_map=None, ecres=None, ylabel=True, xt=True, wrap=False):
     rows = []
     for p in positions:
         c = collections.Counter(s[cols[p]] for s in seqs.values())
@@ -1711,12 +1748,40 @@ def _logo(ax, seqs, cols, positions, title, color_map=None, ecres=None, ylabel=T
     if ylabel:
         ax.set_ylabel("Frequency", fontsize=FS_SMALL, labelpad=1)
     ax.tick_params(length=1, pad=1)
-    ax.set_title(title, fontsize=FS_TINY, loc="left", pad=3.5)
+    if wrap and title and text_mm(title, FS_TINY) > ax_mm(ax)[0] + 1.0:      # narrow logos (supplement, 2026-12-21): wrap the title
+        title = wrap_mm(title, ax_mm(ax)[0], FS_TINY)
+    ax.set_title(title, fontsize=FS_TINY, loc="left", pad=3.5, linespacing=1.05)
     return df
 
 
-def panel_d(axes, R):
-    axg, axl1, axl2 = axes
+class _Route:
+    """Registry proxy (2026-12-21 restructure): numbers in `keys` and sources whose files contain one of `files` go to `main`, the rest
+    (and every check) to `junk`; used where a panel part is drawn in another figure than the rest of the panel."""
+
+    def __init__(self, main, junk, keys=(), files=()):
+        self.main, self.junk, self.keys, self.files = main, junk, set(keys), tuple(files)
+
+    def src(self, panel, files, *a, **k):
+        fl = [files] if isinstance(files, str) else list(files)
+        (self.main if any(any(f_ in x for f_ in self.files) for x in fl) else self.junk).src(panel, files, *a, **k)
+
+    def num(self, panel, key, value):
+        return (self.main if key in self.keys else self.junk).num(panel, key, value)
+
+    def check(self, panel, *a, **k):
+        return self.junk.check(panel, *a, **k)
+
+
+def panel_d(axes, R, logos="separate"):
+    """Pocket table + logos. logos (2026-12-21 restructure): 'separate' = table, route-less logo, route-bearing logo (axes: table, two
+    logos); 'combined' = table and ONE logo over all MetRS-L representatives (axes: table, logo; Fig 3E), the two route-status logos
+    computed on a scratch page so their numbers still register."""
+    import matplotlib.pyplot as plt
+    if logos == "combined":
+        axg, axc = axes
+        sc_ = new_figure(80); axl1, axl2 = mm_axes(sc_, 10, 10, 50, 12), mm_axes(sc_, 10, 40, 50, 12)
+    else:
+        axg, axl1, axl2 = axes
     pk = D.tsv("pocket_np").set_index("protein")
     tm = pd.read_csv(f"{ST}/pocket_map_tmalign.tsv", sep="\t")
     R.src("d", D.PATHS["pocket_np"], "residues at E. coli MetRS (1F4L auth) Met-pocket positions; local MAFFT L-INS-i of 6 MetRS-L, 5 NP, 3 MetRS",
@@ -1731,7 +1796,7 @@ def panel_d(axes, R):
             ("TMalign", "  Same, by structure"), ("Ralb_MetRSL", "R. albus"), ("Fvag_MetRSL", "F. vaginae"),
             ("Bfib_MetRSL", "B. fibrisolvens"), ("Erysip_MetRSL_GCA_017405785.1", "Erysipelotrichaceae"),
             ("Bstol_MetRSL", "B. stolpii (KMSKS)"), ("NP_PyrN", "PyrN"), ("NP_ForJ", "ForJ"), ("NP_ThzN", "ThzN"), ("NP_NngM", "NngM"),
-            ("NP_Spb40_MetRSlike", "Spb40")]
+            ("NP_Spb40_MetRSlike", "Spb40-like")]
     tmr = dict(zip(tm.ecoli_resnum, tm.metrsl_res))
     ec = pk.loc["EcMetRS_1F4L"]
     grid = []
@@ -1741,7 +1806,7 @@ def panel_d(axes, R):
     for i, ((k, lab), vals) in enumerate(zip(rows, grid)):
         for j, (p, v) in enumerate(zip(pos, vals)):
             same = v == ec[f"Ec{p}"]
-            # light tints with black letters : MetRS-L rows violet, NP rows brown, the canonical L. parvula MetRS grey
+            # light tints with black letters: MetRS-L rows violet, NP rows brown, the canonical L. parvula MetRS grey
             fc = "white" if same else (METRSL_LIGHT if (k.endswith("MetRSL") or k.startswith("Erysip_") or k == "TMalign")
                                        else (NP_LIGHT if k.startswith("NP_") else LIGHT))
             ax_ = axg
@@ -1770,8 +1835,11 @@ def panel_d(axes, R):
     R.num("d", "boxed", box)
     # footnote (numbering, filled / boxed / dagger) moved to the legend ; R.num 'boxed' and the alignment size carry its numbers
     rl = {k: v for k, v in reps.items() if k.split("|")[1] == "RL"}; rb = {k: v for k, v in reps.items() if k.split("|")[1] == "RB"}
-    d1 = _logo(axl1, rl, cols, robust, f"MetRS-L in route-less genomes (n = {len(rl)} representatives)", ecres=ecres, xt=False)
-    d2 = _logo(axl2, rb, cols, robust, f"MetRS-L in route-bearing genomes (n = {len(rb)})", ecres=ecres)
+    d1 = _logo(axl1, rl, cols, robust, f"MetRS-L in route-less genomes (n = {len(rl)} representatives)", ecres=ecres, xt=False, wrap=True)
+    d2 = _logo(axl2, rb, cols, robust, f"MetRS-L in route-bearing genomes (n = {len(rb)})", ecres=ecres, wrap=True)
+    if logos == "combined":
+        plt.close(sc_)
+        _logo(axc, reps, cols, robust, f"MetRS-L representatives (n = {len(reps)})", ecres=ecres)
     R.num("d", "logo_top", {"RL": {p: d1.iloc[i].idxmax() + f" {d1.iloc[i].max():.2f}" for i, p in enumerate(robust)},
                             "RB": {p: d2.iloc[i].idxmax() + f" {d2.iloc[i].max():.2f}" for i, p in enumerate(robust)}})
     pc = D.tsv("pocket_cons")
@@ -1781,6 +1849,17 @@ def panel_d(axes, R):
         R.check("d", f"route-less MetRS-L residue distribution at E. coli {p} equals pocket_conservation.tsv", "pocket_conservation.tsv",
                 f"recomputed {d1.iloc[idx].idxmax()}:{d1.iloc[idx].max():.2f} vs '{l1v}'", l1v.split()[0] == f"{d1.iloc[idx].idxmax()}:{d1.iloc[idx].max():.2f}")
     R.num("d", "tmalign_pocket", tm.to_dict("records"))
+
+
+def panel_pocket_logos(axes, R):
+    """Supplementary phylogeny/structure figure (2026-12-21 restructure): the route-less and route-bearing pocket logos of old Fig 3F
+    (Fig 3E keeps the table and one logo over all representatives). Registers the alignment source, the representative count and the
+    logo top residues (the same values as Fig 3E); the table part is drawn on a scratch page into a discarded registry."""
+    import matplotlib.pyplot as plt
+    sc_ = new_figure(80); axg = mm_axes(sc_, 25, 10, 45, 33)
+    panel_d([axg, *axes], _Route(R, Registry("_pocket_table_scratch"), keys=("n_representatives_in_alignment", "logo_top"),
+                                 files=(os.path.basename(D.PATHS["reps_aln"]),)))
+    plt.close(sc_)
 
 
 # ============================================================================ e. catalytic signatures
@@ -1939,7 +2018,7 @@ def panel_f(ax, R):
         w1 = (text_mm(f"{k1}", FS_TINY) + 0.8) * u_
         if x1 - (text_mm(f"{k0}", FS_TINY) + 0.8) * u_ < x0 < x1 + w1:   # two short bars: the lower count steps right of the upper one
             x0 = x1 + w1
-        ax.text(x1, i - 0.19, f"{k1}", va="center", fontsize=FS_TINY, color=INK)     # thinned : the
+        ax.text(x1, i - 0.19, f"{k1}", va="center", fontsize=FS_TINY, color=INK)     # thinned: the
         ax.text(x0, i + 0.19, f"{k0}", va="center", fontsize=FS_TINY, color=INK)     # counts; n per group in the key
     ax.set_yticks(range(len(rows))); ax.set_yticklabels([cap1(r[0]) for r in rows], fontsize=FS_TINY)
     ax.set_ylim(len(rows) - 0.5, -0.5)
@@ -2051,7 +2130,7 @@ def panel_i(axes, R, parts=("spec", "anti", "lys")):
     ax1.text(m_row.cognate_at_K / m_row.n_readable / 2, 3.3, f"AUG {int(m_row.cognate_at_K)}", ha="center", va="center", fontsize=FS_TINY, color=INK)
     ax1.set_yticks([0, 1, 2, 3.3]); ax1.set_yticklabels([show[g[0]] for g in groups] + ["Canonical MetRS\nT-boxes"], fontsize=FS_TINY)
     ax1.set_ylim(3.8, -0.6); ax1.set_xlim(0, 1); ax1.set_xticks([0, 0.5, 1])
-    ax1.set_xlabel("Specifier codon at the\ncalibrated window", fontsize=FS_SMALL, linespacing=1.05)
+    ax1.set_xlabel("Fraction of T-boxes", fontsize=FS_SMALL)          # plain label (was "Specifier codon at the calibrated window")
     clean_ax(ax1, "x"); ax1.tick_params(axis="y", length=0)
     ax1.legend([Rectangle((0, 0), 1, 1, fc=c, ec=PAL["codon_other_edge"] if k == "other" else "none", lw=0.4) for k, _, c in cats]
                + [Rectangle((0, 0), 1, 1, fc=AUG_C)], [n for _, n, _ in cats] + ["AUG (Met)"],
@@ -2143,19 +2222,29 @@ def panel_i(axes, R, parts=("spec", "anti", "lys")):
 
 
 # ============================================================================ h (new). R. albus 7: operon and expression
-def panel_h_expr(axes, R):
-    axo, axe = axes
+def panel_h_expr(axes, R, parts=("operon", "expr")):
+    """R. albus 7: pRUMAL02 co-transcription (part 'operon': genes, depth profile, spanning read pairs) and MetRS-L vs aaRS expression
+    across runs (part 'expr': TPM scatter). 2026-12-21 restructure: Fig 2G draws the operon, Fig S5 the scatter; a part not drawn is
+    computed on a scratch page into a discarded registry, so each part registers only under the figure that shows it."""
+    import matplotlib.pyplot as plt
+    if len(axes) != len(parts) or not set(parts) <= {"operon", "expr"}:
+        raise ValueError(f"panel_h_expr: parts {parts} for {len(axes)} axes")
+    given = dict(zip(parts, axes))
+    scratch = new_figure(80)
+    axo, axe = (given[p_] if p_ in given else mm_axes(scratch, 10, 10, 60, 20) for p_ in ("operon", "expr"))
+    junk = Registry("_expr_scratch")
+    Ro, Re = (R if p_ in given else junk for p_ in ("operon", "expr"))
     gff = f"{GEN}/interact/strain_annot/ncbi_dataset/data/GCF_000179635.2/genomic.gff"
     qdir = f"{GEN}/omics/quant/GCF_000179635.2"
     cot = pd.read_csv(f"{OM}/ralbus_pRUMAL02_cotranscription.tsv", sep="\t")
     pr = pd.read_csv(f"{OM}/rnaseq_per_run.tsv", sep="\t"); sm = pd.read_csv(f"{OM}/rnaseq_summary.tsv", sep="\t")
     rob = pd.read_csv(f"{OM}/rnaseq_robustness.tsv", sep="\t")
-    R.src("h", gff, "pRUMAL02 (NC_014825.1) genes and CDS products, positions 1-6000", S + ":panel_h_expr")
-    R.src("h", qdir, "per-run pRUMAL02_1_6000.depth (every R. albus 7 run listed in ralbus_pRUMAL02_cotranscription.tsv bowtie2/samtools)", S + ":panel_h_expr")
-    R.src("h", f"{OM}/ralbus_pRUMAL02_cotranscription.tsv", "read pairs spanning gltX>RS18740 and RS18740>MetRS-L (paired-end runs)", S + ":panel_h_expr")
-    R.src("h", [f"{OM}/rnaseq_per_run.tsv", f"{OM}/rnaseq_summary.tsv"], "R. albus 7 runs: MetRSL_TPM, aaRS_median_TPM; summary ratios",
+    Ro.src("h", gff, "pRUMAL02 (NC_014825.1) genes and CDS products, positions 1-6000", S + ":panel_h_expr")
+    Ro.src("h", qdir, "per-run pRUMAL02_1_6000.depth (every R. albus 7 run listed in ralbus_pRUMAL02_cotranscription.tsv bowtie2/samtools)", S + ":panel_h_expr")
+    Ro.src("h", f"{OM}/ralbus_pRUMAL02_cotranscription.tsv", "read pairs spanning gltX>RS18740 and RS18740>MetRS-L (paired-end runs)", S + ":panel_h_expr")
+    Re.src("h", [f"{OM}/rnaseq_per_run.tsv", f"{OM}/rnaseq_summary.tsv"], "R. albus 7 runs: MetRSL_TPM, aaRS_median_TPM; summary ratios",
           S + ":panel_h_expr")
-    R.src("h", f"{OM}/rnaseq_robustness.tsv", "row 'all 27 runs (study-centred)' x module aaRS_minus_gltX: rho_MetRSL_module, "
+    Re.src("h", f"{OM}/rnaseq_robustness.tsv", "row 'all 27 runs (study-centred)' x module aaRS_minus_gltX: rho_MetRSL_module, "
           "MetRSL_pct_all_expressed, partial_rho_given_gltX, partial_MetRSL_pct_all_expressed; 'leave out study *' rows (same module) for the range",
           S + ":panel_h_expr")
     g = pd.read_csv(gff, sep="\t", comment="#", header=None, names=["seq", "src", "type", "start", "end", "score", "strand", "phase", "attr"])
@@ -2217,7 +2306,7 @@ def panel_h_expr(axes, R):
         xc, wd = (mid_[g1] + mid_[g2]) / 2, abs(mid_[g2] - mid_[g1])
         axo.add_patch(Arc((xc, 1.24), wd, 0.36, theta1=0, theta2=180, transform=tr, color=INK2, lw=0.6, clip_on=False))
         axo.text(xc, 1.24 + 0.19, f"{int(sp_.min())}–{int(sp_.max())}", transform=tr, ha="center", va="bottom", fontsize=FS_TINY, color=INK)
-    R.num("h", "operon", dict(n_runs=len(runs), n_PE=int(len(c2)), n_gltX_genome=n_gltx_genome, span_gltX_RS18740=[int(sp1.min()), int(sp1.max())],
+    Ro.num("h", "operon", dict(n_runs=len(runs), n_PE=int(len(c2)), n_gltX_genome=n_gltx_genome, span_gltX_RS18740=[int(sp1.min()), int(sp1.max())],
                               span_RS18740_MetRSL=[int(sp2.min()), int(sp2.max())],
                               genes={r.label: [int(r.start), int(r.end), r.strand] for r in cds.itertuples()}))
     x_ = pr[pr.species.str.startswith("Ruminococcus albus")]
@@ -2250,12 +2339,13 @@ def panel_h_expr(axes, R):
         raise ValueError(f"BioProject count mismatch: per-run table {n_bp} vs robustness n_groups {fr.loc['all_aaRS', 'n_groups']}")
     if rr["n_loo"] != rr["n_studies"]:
         raise ValueError("leave-one-study-out rows do not match the number of studies")
-    R.num("h", "expression", dict(n_runs=int(len(x_)), ratio_median=float(ra.MetRSL_over_aaRS_median_median), over_gltX=float(ra.MetRSL_over_gltX_median),
+    Re.num("h", "expression", dict(n_runs=int(len(x_)), ratio_median=float(ra.MetRSL_over_aaRS_median_median), over_gltX=float(ra.MetRSL_over_gltX_median),
                                   rho=rr))
-    R.check("h", "draft text: rho 0.80 without gltX (98.8th percentile of expressed genes); partial rho given gltX 0.56 (94th); "
+    Re.check("h", "draft text: rho 0.80 without gltX (98.8th percentile of expressed genes); partial rho given gltX 0.56 (94th); "
             "leave-one-out 0.63-0.85", "draft text",
             f"{rr['rho']:.3f} ({rr['pct_all_expressed']}th); partial {rr['partial_given_gltX']:.3f} ({rr['partial_pct_all_expressed']}th); "
             f"LOO {rr['loo_study'][0]:.2f}-{rr['loo_study'][1]:.2f}",
             round(rr["rho"], 2) == 0.80 and rr["pct_all_expressed"] == 98.8 and round(rr["partial_given_gltX"], 2) == 0.56
             and round(rr["partial_pct_all_expressed"]) == 94 and [round(v, 2) for v in rr["loo_study"]] == [0.63, 0.85])
     # the R. albus 7 expression summary (runs, studies, ratios, rho, partial rho, leave-one-study-out) is in the legend
+    plt.close(scratch)

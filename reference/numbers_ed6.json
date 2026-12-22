@@ -1758,14 +1758,14 @@
   "cys3his": {
    "SG_SG_A": [
     3.62,
-    3.97
+    3.98
    ],
-   "H186_ND1_to_SG_A": 3.51,
+   "H186_ND1_to_SG_A": 3.28,
    "pLDDT": [
-    92.0,
-    87.0,
-    91.0,
-    88.4
+    80.7,
+    72.9,
+    74.5,
+    66.7
    ],
    "KASSS": {
     "C167": [
@@ -1805,9 +1805,9 @@
    }
   },
   "d1": {
-   "model_kind": "ESMFold2 single-sequence (esmfold2)",
-   "mean_plddt": 93.77,
-   "ptm": 0.96,
+   "model_kind": "AlphaFold3 full MSA, no templates (seed-1_sample-1)",
+   "mean_plddt": 94.55,
+   "ptm": 0.94,
    "n_res": 665,
    "domains": [
     {
@@ -1833,58 +1833,16 @@
    ],
    "placements": {
     "global": {
-     "tm_query": 0.64479,
-     "tm_ref": 0.90699,
-     "rmsd": 2.48,
-     "aligned": 457,
-     "clash_pairs_2p5A": 349,
-     "clash_nucleotides": 18,
-     "clash_protein_residues": 31,
-     "anticodon_arm_clash_pairs": 35,
-     "anticodon_min_dist_R506_A": 2.42,
-     "anticodon_min_dist_D652_A": 4.02,
-     "D4_residues_within_4p5A_of_34_36": [
-      497,
-      498,
-      499,
-      502,
-      503,
-      506,
-      507,
-      567,
-      568,
-      571,
-      575,
-      652,
-      656
-     ],
-     "end_nt": 74,
-     "end_nt_min_dist_HIGH_A": 24.73,
-     "clash_pairs_by_tRNA_region": {
-      "acceptor stem 1-7/66-72": 143,
-      "D arm 8-26": 5,
-      "anticodon arm 27-43": 35,
-      "variable loop 44-48": 0,
-      "T arm 49-65": 3,
-      "3' end 73-76": 163
-     },
-     "clash_pairs_by_domain": {
-      "D3_Rossmann_C_KMSKS": 256,
-      "D2_insertion": 55,
-      "D4_Cterm": 38
-     }
-    },
-    "D4": {
-     "tm_query": 0.78316,
-     "tm_ref": 0.32267,
-     "rmsd": 2.46,
-     "aligned": 161,
-     "clash_pairs_2p5A": 348,
-     "clash_nucleotides": 14,
-     "clash_protein_residues": 26,
-     "anticodon_arm_clash_pairs": 49,
-     "anticodon_min_dist_R506_A": 1.36,
-     "anticodon_min_dist_D652_A": 1.86,
+     "tm_query": 0.64808,
+     "tm_ref": 0.9123,
+     "rmsd": 2.42,
+     "aligned": 458,
+     "clash_pairs_2p5A": 180,
+     "clash_nucleotides": 12,
+     "clash_protein_residues": 18,
+     "anticodon_arm_clash_pairs": 41,
+     "anticodon_min_dist_R506_A": 1.49,
+     "anticodon_min_dist_D652_A": 3.67,
      "D4_residues_within_4p5A_of_34_36": [
       497,
       498,
@@ -1894,9 +1852,51 @@
       506,
       507,
       510,
-      511,
       567,
       568,
+      571,
+      572,
+      575,
+      652,
+      656
+     ],
+     "end_nt": 74,
+     "end_nt_min_dist_HIGH_A": 24.95,
+     "clash_pairs_by_tRNA_region": {
+      "acceptor stem 1-7/66-72": 56,
+      "D arm 8-26": 3,
+      "anticodon arm 27-43": 41,
+      "variable loop 44-48": 0,
+      "T arm 49-65": 0,
+      "3' end 73-76": 80
+     },
+     "clash_pairs_by_domain": {
+      "D3_Rossmann_C_KMSKS": 138,
+      "D4_Cterm": 41,
+      "D2_insertion": 1
+     }
+    },
+    "D4": {
+     "tm_query": 0.77775,
+     "tm_ref": 0.32144,
+     "rmsd": 2.54,
+     "aligned": 161,
+     "clash_pairs_2p5A": 148,
+     "clash_nucleotides": 13,
+     "clash_protein_residues": 19,
+     "anticodon_arm_clash_pairs": 52,
+     "anticodon_min_dist_R506_A": 1.5,
+     "anticodon_min_dist_D652_A": 1.84,
+     "D4_residues_within_4p5A_of_34_36": [
+      497,
+      498,
+      499,
+      502,
+      503,
+      506,
+      507,
+      510,
+      567,
       649,
       650,
       652,
@@ -1905,24 +1905,24 @@
       656
      ],
      "end_nt": 74,
-     "end_nt_min_dist_HIGH_A": 24.37,
+     "end_nt_min_dist_HIGH_A": 25.02,
      "clash_pairs_by_tRNA_region": {
-      "acceptor stem 1-7/66-72": 117,
-      "D arm 8-26": 17,
-      "anticodon arm 27-43": 49,
+      "acceptor stem 1-7/66-72": 29,
+      "D arm 8-26": 4,
+      "anticodon arm 27-43": 52,
       "variable loop 44-48": 0,
       "T arm 49-65": 0,
-      "3' end 73-76": 165
+      "3' end 73-76": 63
      },
      "clash_pairs_by_domain": {
-      "D3_Rossmann_C_KMSKS": 202,
-      "D2_insertion": 80,
-      "D4_Cterm": 66
+      "D3_Rossmann_C_KMSKS": 91,
+      "D4_Cterm": 55,
+      "D2_insertion": 2
      }
     }
    },
-   "chosen": "global",
-   "choice_basis": "total clashes within 5% (tie): fewer anticodon-arm clashes",
+   "chosen": "D4",
+   "choice_basis": "fewer protein-tRNA clashes",
    "ref_2CSX": {
     "protein_chain": "B",
     "tRNA_chain": "D",
@@ -1936,31 +1936,35 @@
     "end_nt": 74
    },
    "met": {
-    "tm_query": 0.69803,
-    "tm_ref": 0.8399,
-    "rmsd": 3.43,
-    "aligned": 515,
+    "tm_query": 0.72369,
+    "tm_ref": 0.87113,
+    "rmsd": 3.35,
+    "aligned": 532,
     "min_dist_A": {
-     "N388": 3.47,
-     "Y392": 1.55,
-     "D65": 3.24,
-     "W344": 3.47,
-     "M23": 4.1,
-     "H31": 8.6,
-     "H34": 5.57,
-     "K433": 8.42
+     "N388": 3.11,
+     "Y392": 1.27,
+     "D65": 3.15,
+     "W344": 3.59,
+     "M23": 4.0,
+     "H31": 10.62,
+     "H34": 6.05,
+     "K433": 11.2
     },
     "min_dist_all_atoms_A": {
-     "N388": 3.47,
-     "Y392": 1.55,
-     "D65": 3.24,
-     "W344": 3.47,
-     "M23": 2.35,
-     "H31": 8.6,
-     "H34": 5.57,
-     "K433": 8.42
+     "N388": 3.11,
+     "Y392": 1.27,
+     "D65": 3.15,
+     "W344": 3.59,
+     "M23": 2.63,
+     "H31": 10.61,
+     "H34": 6.05,
+     "K433": 11.2
     },
-    "clash_pairs_2p5A": 4
+    "clash_pairs_2p5A": 4,
+    "overlap_residues_2p5A": {
+     "S347": 2.01,
+     "Y392": 1.27
+    }
    },
    "d1_to_ecoli": {
     "H31": "H21",
@@ -1975,15 +1979,132 @@
     "M23": "L13"
    },
    "view": {
-    "spin_deg": -180,
-    "tilt_deg": 15,
-    "visibility": {
-     "catalytic": 0.5,
-     "pocket": 0.214,
-     "anticodon": 0.538,
-     "anticodon_bases": 0.581,
-     "met": 0.444
+    "camera": "the ESMFold2 render's display frame (Kabsch fit of 1995 backbone atoms onto data/structures/esmfold2_render_frames/struct_d1/disp_d1.pdb)",
+    "fit_rmsd_A": 2.45,
+    "search_result_not_used": {
+     "spin_deg": 165,
+     "tilt_deg": 0,
+     "visibility": {
+      "catalytic": 0.7,
+      "pocket": 0.286,
+      "anticodon": 0.308,
+      "anticodon_bases": 0.29,
+      "met": 0.556
+     }
     }
+   }
+  }
+ },
+ "e": {
+  "K335_column": {
+   "KASSS_type": {
+    "S": 258,
+    "T": 1
+   },
+   "KASSS_type_n": 259,
+   "KASSmotif": {
+    "S": 243
+   },
+   "KASSmotif_n": 243,
+   "KMSKS_type": {
+    "K": 48
+   },
+   "KMSKS_type_n": 48,
+   "D1_struct": {
+    "K332": "K433",
+    "K335": "S436"
+   }
+  },
+  "subtypes": {
+   "KASSS": 259,
+   "KMSKS": 48
+  },
+  "ecoli_reference": "HLGH / KMSKS",
+  "subtype_census": {
+   "carriers": 3058,
+   "by_status": {
+    "RL": 343,
+    "RB": 1623,
+    "NA": 1092
+   },
+   "subtypes": {
+    "KASSS-type": {
+     "RL": 265,
+     "RB": 1526,
+     "NA": 950
+    },
+    "KMSKS-type": {
+     "RL": 70,
+     "RB": 74,
+     "NA": 118
+    },
+    "neither_motif": {
+     "RL": 8,
+     "RB": 23,
+     "NA": 24
+    }
+   },
+   "NA_high_quality_unresolved": 7,
+   "NA_not_high_quality": 1085,
+   "rb_kasss_n": 1526,
+   "rb_kasss_top5": [
+    [
+     "Coriobacteriaceae",
+     693
+    ],
+    [
+     "Eggerthellaceae",
+     188
+    ],
+    [
+     "Ruminococcaceae",
+     152
+    ],
+    [
+     "Atopobiaceae",
+     111
+    ],
+    [
+     "Lachnospiraceae",
+     109
+    ]
+   ],
+   "bacteriovoracaceae": {
+    "KASSS-type": {
+     "RL": 1,
+     "RB": 0,
+     "NA": 1
+    },
+    "KMSKS-type": {
+     "RL": 65,
+     "RB": 2,
+     "NA": 40
+    }
+   }
+  }
+ },
+ "f": {
+  "n_representatives_in_alignment": 307,
+  "logo_top": {
+   "RL": {
+    "12": "G 1.00",
+    "13": "M 0.95",
+    "14": "P 1.00",
+    "15": "Y 0.98",
+    "52": "D 1.00",
+    "253": "W 1.00",
+    "297": "N 1.00",
+    "301": "Y 1.00"
+   },
+   "RB": {
+    "12": "G 0.99",
+    "13": "M 1.00",
+    "14": "P 0.99",
+    "15": "Y 0.94",
+    "52": "D 1.00",
+    "253": "W 1.00",
+    "297": "N 0.99",
+    "301": "Y 1.00"
    }
   }
  }

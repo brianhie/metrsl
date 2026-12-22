@@ -8,11 +8,17 @@ Compared, for every file in reference/:
   crosschecks.tsv      all cross-checks with their status
   SOURCES.tsv          the per-panel source table (rows in any order)
   LEGENDS.md           the figure legends, section by section (every "## <figure> | <title>" section); the header is ignored
+and, for every file under the data bundle's reference/ directory (data/reference/<prep step>/...), the same file regenerated
+by the prep step in the cache (cache/<prep step>/...): the outputs of prep_scan_audit.py that the loss-clade tiers and the scan
+statistics of the paper come from (JSON parsed; tables cell by cell, gzipped tables line by line).
+The data root and the cache are $GLNTRNA_DATA and $GLNTRNA_CACHE, as for make_all.sh (default: ./data and ./cache).
 Exit status 0 when every output matches, 1 otherwise. Usage: python verify.py [--rtol 1e-9] [--report verify_report.tsv]
 """
 import argparse
 import csv
 import difflib
+import gzip
+import itertools
 import json
 import math
 import os
@@ -23,6 +29,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REF = os.path.join(HERE, "reference")
 OUT = os.path.join(HERE, "figures", "src", "out")
 FIG = os.path.join(HERE, "figures")
+DATA = os.path.abspath(os.environ.get("GLNTRNA_DATA") or os.path.join(HERE, "data"))
+CACHE = os.path.abspath(os.environ.get("GLNTRNA_CACHE") or os.path.join(HERE, "cache"))
+DATA_REF = os.path.join(DATA, "reference")
 
 
 def generated_path(name):
@@ -78,6 +87,18 @@ def tsv_diffs(a, b, limit=8):
     return out, n
 
 
+def gz_tsv_diffs(a, b, limit=8):
+    """Two gzipped tables, line by line, without loading them."""
+    out, n = [], 0
+    with gzip.open(a, "rt", newline="") as fa, gzip.open(b, "rt", newline="") as fb:
+        for i, (x, y) in enumerate(itertools.zip_longest(fa, fb), 1):
+            if x != y:
+                n += 1
+                if len(out) < limit:
+                    out.append((f"line {i}", (x or "<end of file>").rstrip("\n")[:300], (y or "<end of file>").rstrip("\n")[:300]))
+    return out, n
+
+
 def legend_sections(text):
     secs = {}
     for s in re.split(r"\n(?=## )", text):
@@ -95,13 +116,20 @@ def main():
     names = sorted(os.listdir(REF))
     if not names:
         sys.exit(f"no reference files in {REF}")
+    items = [(name, os.path.join(REF, name), generated_path(name)) for name in names]
+    if not os.path.isdir(DATA_REF):
+        sys.exit(f"no {DATA_REF}: the data bundle's reference copies of the prep outputs are missing (see README.md)")
+    for root, dns, fns in os.walk(DATA_REF):
+        dns.sort()
+        for fn in sorted(fns):
+            sub = os.path.relpath(os.path.join(root, fn), DATA_REF)
+            items.append((f"data/reference/{sub}", os.path.join(DATA_REF, sub), os.path.join(CACHE, sub)))
     same, differ, rows = [], [], []
-    for name in names:
-        ref, gen = os.path.join(REF, name), generated_path(name)
+    for name, ref, gen in items:
         if not os.path.exists(gen):
             differ.append(name)
             rows.append((name, "missing", "", "", ""))
-            print(f"MISSING  {name}  (expected {os.path.relpath(gen, HERE)})")
+            print(f"MISSING  {name}  (expected {gen})")
             continue
         if name.endswith(".json"):
             d = json_diffs(json.load(open(ref)), json.load(open(gen)), a.rtol)
@@ -111,6 +139,8 @@ def main():
             d, n = tsv_diffs(a_[:1] + sorted(a_[1:]), b_[:1] + sorted(b_[1:]))   # some rows come from path-sorted lists)
         elif name.endswith(".tsv"):
             d, n = tsv_diffs(tsv_rows(ref), tsv_rows(gen))
+        elif name.endswith(".tsv.gz"):
+            d, n = gz_tsv_diffs(ref, gen)
         elif name == "LEGENDS.md":
             r, g = legend_sections(open(ref).read()), legend_sections(open(gen).read())
             d = []
@@ -121,7 +151,7 @@ def main():
                     d.append((k, "\n".join(ud[2:8])[:600], ""))
             n = len(d)
         else:
-            continue
+            sys.exit(f"{ref}: no comparison defined for this file type")
         if n == 0:
             same.append(name)
             print(f"ok       {name}")
