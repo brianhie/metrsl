@@ -2,7 +2,7 @@
 
 This package regenerates every main and supplementary figure of the paper (Figures 1-4 and S1-S9), the numbers in the figure legends (`LEGENDS.md`),
 the per-panel source table (`SOURCES.tsv`) and the cross-checks of recomputed numbers, from a downloadable data bundle.
-Every number in a legend is computed by the panel code from the source tables; none is typed by hand.
+Every number in a legend is computed by the panel code from the source tables.
 
 - Data bundle: doi:10.5281/zenodo.25511764
 - Licence: see `LICENSE`
