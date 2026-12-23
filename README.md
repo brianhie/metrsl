@@ -1,12 +1,17 @@
-# A widespread methionyl-tRNA synthetase paralog as a candidate third route to glutaminyl-tRNA: figure code
+# A widespread methionyl-tRNA synthetase paralog as a candidate third route to glutaminyl-tRNA
 
-This package regenerates every main and supplementary figure of the paper (Figures 1-4 and S1-S9), the numbers in the figure legends (`LEGENDS.md`),
+Brian L. Hie
+
+This repository holds the paper and the code that regenerates its figures.
+
+- Paper: [`paper.pdf`](paper.pdf) (preprint, with the supplementary figures and tables)
+- Data: Data S1 to S7 at Zenodo, doi:10.5281/zenodo.25511764
+- Licence: the code is under the MIT licence (`LICENSE`), which does not cover `paper.pdf`
+- Package built: 2026-12-21
+
+The code regenerates every main and supplementary figure of the paper (Figures 1-4 and S1-S9), the numbers in the figure legends (`LEGENDS.md`),
 the per-panel source table (`SOURCES.tsv`) and the cross-checks of recomputed numbers, from a downloadable data bundle.
 Every number in a legend is computed by the panel code from the source tables.
-
-- Data bundle: doi:10.5281/zenodo.25511764
-- Licence: see `LICENSE`
-- Package built: 2026-12-21
 
 ## Quick start
 
@@ -27,6 +32,7 @@ tables and legends equal the reference copies shipped in `reference/`, and the r
 
 | path | what it is |
 |---|---|
+| `paper.pdf` | the paper (preprint), with the supplementary figures and tables |
 | `make_all.sh` | single entry point: prep caches (only the missing ones), every figure, legends, verification |
 | `reproduce_panel.sh` | one standalone panel (`./reproduce_panel.sh fig2 B`), with its own provenance file |
 | `fetch_public.py` | downloads the public third-party inputs listed in `public_files.json` into the data root and checks them |
@@ -290,4 +296,7 @@ pipeline):
 
 ## Citation
 
-Please cite the paper (reference to be added on publication) and the data bundle (doi:10.5281/zenodo.25511764).
+Please cite the paper and the data:
+
+- Hie, B. L. A widespread methionyl-tRNA synthetase paralog as a candidate third route to glutaminyl-tRNA. Preprint (2026). https://github.com/brianhie/metrsl
+- Hie, B. L. Data for "A widespread methionyl-tRNA synthetase paralog as a candidate third route to glutaminyl-tRNA". Zenodo (2026). doi:10.5281/zenodo.25511764
