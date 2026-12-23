@@ -1,12 +1,12 @@
 # A widespread methionyl-tRNA synthetase paralog as a candidate third route to glutaminyl-tRNA
 
-Brian L. Hie
-
 This repository holds the paper and the code that regenerates its figures.
 
 - Paper: [`paper.pdf`](paper.pdf) (preprint, with the supplementary figures and tables)
 - Data: Data S1 to S7 at Zenodo, doi:10.5281/zenodo.25511764
-- Licence: the code is under the MIT licence (`LICENSE`), which does not cover `paper.pdf`
+- Licence: the code is under the MIT licence (`LICENSE`); the paper (`paper.pdf`) is under CC BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/), except third-party material in its figures, which keeps its original terms
+  (see Data sources and credits)
 - Package built: 2026-12-21
 
 The code regenerates every main and supplementary figure of the paper (Figures 1-4 and S1-S9), the numbers in the figure legends (`LEGENDS.md`),
